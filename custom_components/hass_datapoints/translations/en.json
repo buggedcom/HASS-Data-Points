@@ -45,7 +45,7 @@
         },
         "tags": {
           "name": "Tags",
-          "description": "Optional list of tags, such as shower or laundry."
+          "description": "Optional list of tags, such as dishwasher or laundry."
         }
       }
     }

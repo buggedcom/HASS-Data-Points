@@ -7,5 +7,5 @@ export const translations: ComponentTranslations = {
   Tags: "Etiquetas",
   "Optional. Separate tags with commas.":
     "Opcional. Separa las etiquetas con comas.",
-  "shower, laundry": "ducha, colada",
+  "dishwasher, laundry": "lavavajillas, colada",
 };

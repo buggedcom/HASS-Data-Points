@@ -586,7 +586,7 @@ export class HistoryAnnotationDialogController {
               <div class="context-form-field">
                 <label class="context-form-label" for="chart-context-tags">${esc(msg("Tags"))}</label>
                 <div class="context-form-help">${esc(msg("Optional. Separate tags with commas."))}</div>
-                <input id="chart-context-tags" class="context-text-input" type="text" placeholder="${esc(msg("shower, laundry"))}">
+                <input id="chart-context-tags" class="context-text-input" type="text" placeholder="${esc(msg("dishwasher, laundry"))}">
               </div>
             </div>
             <!-- Row 3: Annotation -->

@@ -45,7 +45,7 @@
         },
         "tags": {
           "name": "Étiquettes",
-          "description": "Liste facultative d'étiquettes, par exemple douche ou lessive."
+          "description": "Liste facultative d'étiquettes, par exemple lave-vaisselle ou lessive."
         }
       }
     }

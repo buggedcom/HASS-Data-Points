@@ -45,7 +45,7 @@
         },
         "tags": {
           "name": "Schlagwörter",
-          "description": "Optionale Liste von Schlagwörtern, z. B. Dusche oder Wäsche."
+          "description": "Optionale Liste von Schlagwörtern, z. B. Geschirrspüler oder Wäsche."
         }
       }
     }

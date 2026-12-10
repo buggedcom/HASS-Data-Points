@@ -6,5 +6,5 @@ export const translations: ComponentTranslations = {
     "可选。设置后覆盖一段时间，并显示为阴影带。",
   Tags: "标签",
   "Optional. Separate tags with commas.": "可选。用逗号分隔标签。",
-  "shower, laundry": "淋浴, 洗衣",
+  "dishwasher, laundry": "洗碗机, 洗衣",
 };

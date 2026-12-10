@@ -11,9 +11,9 @@ describe("annotation-range", () => {
       it("THEN it trims, drops empties and de-duplicates case-insensitively", () => {
         expect.assertions(1);
 
-        expect(parseTagsInput(" shower, Shower ,, hot water ")).toEqual([
-          "shower",
-          "hot water",
+        expect(parseTagsInput(" laundry, Laundry ,, dryer ")).toEqual([
+          "laundry",
+          "dryer",
         ]);
       });
     });

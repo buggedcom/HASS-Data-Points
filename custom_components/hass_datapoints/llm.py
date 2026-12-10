@@ -40,7 +40,7 @@ def async_get_tools(
             "cannot see a browser's selected range. Times must include a timezone. "
             "Results include pagination and scan timestamps; missing data is not zero. "
             "record creates an annotation only when the user requests it. "
-            'To label past usage ("that gas bump at 5:20 was my shower"), call '
+            'To label past usage the user describes, call '
             "find_usage_bumps for the entity around that time, confirm the bump with "
             "the user, then call record with its start as date, end as end_date, tags "
             "and the entity_id."

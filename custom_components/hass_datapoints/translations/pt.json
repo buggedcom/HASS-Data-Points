@@ -45,7 +45,7 @@
         },
         "tags": {
           "name": "Etiquetas",
-          "description": "Lista opcional de etiquetas, como duche ou roupa."
+          "description": "Lista opcional de etiquetas, como máquina da loiça ou roupa."
         }
       }
     }

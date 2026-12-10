@@ -45,7 +45,7 @@
         },
         "tags": {
           "name": "Etiquetas",
-          "description": "Lista opcional de etiquetas, como ducha o colada."
+          "description": "Lista opcional de etiquetas, como lavavajillas o colada."
         }
       }
     }

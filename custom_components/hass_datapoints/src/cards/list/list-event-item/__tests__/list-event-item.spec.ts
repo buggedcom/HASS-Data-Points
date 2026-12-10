@@ -115,13 +115,13 @@ describe("list-event-item", () => {
       el = createElement({
         eventRecord: {
           id: "evt-range",
-          message: "Shower",
+          message: "Dishwasher",
           annotation: "",
-          icon: "mdi:shower-head",
+          icon: "mdi:dishwasher",
           color: "#ff7043",
           timestamp: "2026-12-09T23:21:00Z",
           end_timestamp: "2026-12-09T23:33:00Z",
-          tags: ["shower", "gas"],
+          tags: ["dishwasher", "kitchen"],
           entity_ids: [],
         },
       });
@@ -140,7 +140,7 @@ describe("list-event-item", () => {
         const tags = [...el.shadowRoot!.querySelectorAll(".ev-tag")].map(
           (tag) => tag.textContent
         );
-        expect(tags).toEqual(["shower", "gas"]);
+        expect(tags).toEqual(["dishwasher", "kitchen"]);
       });
     });
   });

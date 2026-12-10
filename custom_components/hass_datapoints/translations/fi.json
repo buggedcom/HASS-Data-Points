@@ -45,7 +45,7 @@
         },
         "tags": {
           "name": "Tunnisteet",
-          "description": "Valinnainen luettelo tunnisteista, kuten suihku tai pyykki."
+          "description": "Valinnainen luettelo tunnisteista, kuten astianpesukone tai pyykki."
         }
       }
     }

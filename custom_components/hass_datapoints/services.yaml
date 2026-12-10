@@ -54,7 +54,7 @@ record:
         When the note starts. Defaults to now. A time without a timezone is
         read in Home Assistant's time zone.
       required: false
-      example: "2026-12-09T17:21:00-06:00"
+      example: "2026-01-15T14:00:00+00:00"
       selector:
         datetime:
     end_date:
@@ -63,14 +63,14 @@ record:
         Optional. When set, the note covers a time range from the start time to
         this time and is drawn as a shaded band on charts.
       required: false
-      example: "2026-12-09T17:33:00-06:00"
+      example: "2026-01-15T14:45:00+00:00"
       selector:
         datetime:
     tags:
       name: Tags
-      description: Optional list of tags, such as shower or laundry.
+      description: Optional list of tags, such as dishwasher or laundry.
       required: false
-      example: "shower"
+      example: "dishwasher"
       selector:
         text:
           multiple: true

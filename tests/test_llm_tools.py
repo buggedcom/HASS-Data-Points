@@ -183,7 +183,7 @@ class DescribeChartAnalysis:
 
 
 class DescribeFindUsageBumps:
-    async def test_GIVEN_gas_meter_steps_WHEN_asked_around_a_time_THEN_returns_local_range_and_amount(
+    async def test_GIVEN_meter_steps_WHEN_asked_around_a_time_THEN_returns_local_range_and_amount(
         self, hass, monkeypatch
     ):
         minute = 60000
@@ -196,19 +196,19 @@ class DescribeFindUsageBumps:
             }
 
         monkeypatch.setattr(llm_tools, "async_fetch_analysis_data", fetch)
-        hass.config.time_zone = "America/Chicago"
+        hass.config.time_zone = "Europe/Berlin"
         hass.states.get.return_value = SimpleNamespace(
             attributes={
                 "state_class": "total_increasing",
-                "device_class": "gas",
-                "unit_of_measurement": "ft³",
+                "device_class": "water",
+                "unit_of_measurement": "L",
             }
         )
         result = await call(
             hass,
             "find_usage_bumps",
             {
-                "entity_id": "sensor.gas_meter_reading",
+                "entity_id": "sensor.water_meter",
                 "start_time": START,
                 "end_time": END,
                 "around_time": "2026-01-01T00:25:00+00:00",
@@ -216,10 +216,10 @@ class DescribeFindUsageBumps:
         )
         assert result["mode"] == "counter"
         (bump,) = result["bumps"]
-        assert bump["start"] == "2025-12-31T18:20:00-06:00"
-        assert bump["end"] == "2025-12-31T18:32:00-06:00"
+        assert bump["start"] == "2026-01-01T01:20:00+01:00"
+        assert bump["end"] == "2026-01-01T01:32:00+01:00"
         assert bump["amount"] == 18
-        assert bump["amount_unit"] == "ft³"
+        assert bump["amount_unit"] == "L"
 
     async def test_GIVEN_power_reading_before_an_outage_WHEN_scanned_THEN_bump_ends_at_outage(
         self, hass, monkeypatch
@@ -298,17 +298,17 @@ class DescribeRecordRange:
     ):
         hass.services.async_call = AsyncMock()
         args = {
-            "message": "Shower",
-            "entity_ids": ["sensor.gas_meter_reading"],
-            "date": "2026-12-09T17:21:00-06:00",
-            "end_date": "2026-12-09T17:33:00-06:00",
-            "tags": ["shower"],
+            "message": "Dishwasher",
+            "entity_ids": ["sensor.water_meter"],
+            "date": "2026-01-15T14:00:00+01:00",
+            "end_date": "2026-01-15T14:45:00+01:00",
+            "tags": ["dishwasher"],
         }
         result = await call(hass, "record", args)
         assert result == {"recorded": True}
         sent = hass.services.async_call.call_args.args[2]
-        assert sent["end_date"] == "2026-12-09T17:33:00-06:00"
-        assert sent["tags"] == ["shower"]
+        assert sent["end_date"] == "2026-01-15T14:45:00+01:00"
+        assert sent["tags"] == ["dishwasher"]
 
     async def test_GIVEN_end_without_timezone_WHEN_recorded_THEN_it_is_rejected(
         self, hass
@@ -317,7 +317,7 @@ class DescribeRecordRange:
         with pytest.raises(ValueError, match="timezone"):
             await llm_tools._record(
                 hass,
-                {"message": "Shower", "end_date": "2026-12-09T17:33:00"},
+                {"message": "Dishwasher", "end_date": "2026-01-15T14:45:00"},
                 SimpleNamespace(context=None),
             )
         hass.services.async_call.assert_not_called()

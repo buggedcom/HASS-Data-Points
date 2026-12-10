@@ -301,8 +301,8 @@ describe("chart-renderer", () => {
 
   describe("GIVEN range and point annotation notes", () => {
     const range = {
-      id: "shower",
-      message: "Shower",
+      id: "dishwasher",
+      message: "Dishwasher",
       color: "#ff5722",
       timestamp: "1970-01-01T00:00:02.000Z",
       end_timestamp: "1970-01-01T00:00:04.000Z",
@@ -335,7 +335,7 @@ describe("chart-renderer", () => {
         expect(hits[0].x0).toBe(renderer.xOf(2000, 0, 10000));
         expect(ctx.fillRect).toHaveBeenCalledTimes(1);
         expect(ctx.fillText).toHaveBeenCalledWith(
-          "Shower",
+          "Dishwasher",
           hits[0].x0 + RANGE_LABEL_X_OFFSET,
           renderer.pad.top + RANGE_LABEL_Y_OFFSET
         );

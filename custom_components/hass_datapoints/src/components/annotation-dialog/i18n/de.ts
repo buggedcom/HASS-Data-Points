@@ -7,5 +7,5 @@ export const translations: ComponentTranslations = {
   Tags: "Schlagwörter",
   "Optional. Separate tags with commas.":
     "Optional. Schlagwörter durch Kommas trennen.",
-  "shower, laundry": "Dusche, Wäsche",
+  "dishwasher, laundry": "Geschirrspüler, Wäsche",
 };

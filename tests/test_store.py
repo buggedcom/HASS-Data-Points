@@ -588,12 +588,12 @@ class DescribeAsyncRecordTimeRange:
         self,
     ):
         event = await self.store.async_record(
-            "Shower",
-            date="2026-12-09T17:21:00-06:00",
-            end_date="2026-12-09T17:33:00-06:00",
+            "Dishwasher",
+            date="2026-12-09T17:21:00+01:00",
+            end_date="2026-12-09T17:33:00+01:00",
         )
-        assert event["timestamp"] == "2026-12-09T23:21:00+00:00"
-        assert event["end_timestamp"] == "2026-12-09T23:33:00+00:00"
+        assert event["timestamp"] == "2026-12-09T16:21:00+00:00"
+        assert event["end_timestamp"] == "2026-12-09T16:33:00+00:00"
 
     async def test_GIVEN_end_before_start_WHEN_recorded_THEN_ends_are_swapped(self):
         event = await self.store.async_record(
@@ -621,20 +621,20 @@ class DescribeAsyncRecordTimeRange:
         self,
     ):
         event = await self.store.async_record(
-            "Tagged", tags=[" shower ", "Shower", "", "hot water"]
+            "Tagged", tags=[" laundry ", "Laundry", "", "dryer"]
         )
-        assert event["tags"] == ["shower", "hot water"]
+        assert event["tags"] == ["laundry", "dryer"]
 
     async def test_GIVEN_range_with_tags_WHEN_read_back_THEN_round_trips(self):
         await self.store.async_record(
-            "Shower",
+            "Dishwasher",
             date="2026-12-09T23:21:00+00:00",
             end_date="2026-12-09T23:33:00+00:00",
-            tags=["shower"],
+            tags=["dishwasher"],
         )
         (event,) = await self.store.async_get_events()
         assert event["end_timestamp"] == "2026-12-09T23:33:00+00:00"
-        assert event["tags"] == ["shower"]
+        assert event["tags"] == ["dishwasher"]
 
 
 class DescribeGetEventsOverlappingRange:
@@ -699,15 +699,15 @@ class DescribeRecordWithOffset:
     async def test_GIVEN_point_with_local_offset_WHEN_recorded_THEN_stored_in_utc(
         self,
     ):
-        event = await self.store.async_record("local", date="2026-12-09T17:21:00-06:00")
-        assert event["timestamp"] == "2026-12-09T23:21:00+00:00"
+        event = await self.store.async_record("local", date="2026-12-09T17:21:00+01:00")
+        assert event["timestamp"] == "2026-12-09T16:21:00+00:00"
 
     async def test_GIVEN_point_with_local_offset_WHEN_utc_window_queried_THEN_it_is_found(
         self,
     ):
-        await self.store.async_record("local", date="2026-12-09T17:21:00-06:00")
+        await self.store.async_record("local", date="2026-12-09T17:21:00+01:00")
         events = await self.store.async_get_events(
-            start="2026-12-09T20:00:00.000Z", end="2026-12-10T00:00:00.000Z"
+            start="2026-12-09T16:00:00.000Z", end="2026-12-09T17:00:00.000Z"
         )
         assert [e["message"] for e in events] == ["local"]
 
@@ -731,7 +731,7 @@ class DescribeAsyncUpdateEventTimeRange:
     async def setup(self, mock_store):
         self.store = mock_store
         self.event = await self.store.async_record(
-            "Shower", date="2026-12-09T23:21:00+00:00"
+            "Dishwasher", date="2026-12-09T23:21:00+00:00"
         )
 
     async def test_GIVEN_point_note_WHEN_end_set_THEN_becomes_a_range(self):
@@ -779,9 +779,9 @@ class DescribeAsyncUpdateEventTimeRange:
 
     async def test_GIVEN_note_WHEN_tags_updated_THEN_tags_are_normalised(self):
         updated = await self.store.async_update_event(
-            self.event["id"], tags=["shower", "SHOWER", " gas "]
+            self.event["id"], tags=["laundry", "LAUNDRY", " dryer "]
         )
-        assert updated["tags"] == ["shower", "gas"]
+        assert updated["tags"] == ["laundry", "dryer"]
 
     async def test_GIVEN_unknown_id_WHEN_end_set_THEN_returns_none(self):
         updated = await self.store.async_update_event(
@@ -828,16 +828,16 @@ class DescribeLocalizeNaive:
     def test_GIVEN_naive_picker_value_WHEN_localized_THEN_home_time_zone_is_applied(
         self,
     ):
-        value = localize_naive("2026-12-09 17:21:00", ZoneInfo("America/Chicago"))
-        assert value == "2026-12-09T17:21:00-06:00"
+        value = localize_naive("2026-12-09 17:21:00", ZoneInfo("Europe/Berlin"))
+        assert value == "2026-12-09T17:21:00+01:00"
 
     def test_GIVEN_value_with_offset_WHEN_localized_THEN_it_is_unchanged(self):
-        value = localize_naive("2026-12-09T17:21:00+01:00", ZoneInfo("America/Chicago"))
-        assert value == "2026-12-09T17:21:00+01:00"
+        value = localize_naive("2026-12-09T17:21:00+05:30", ZoneInfo("Europe/Berlin"))
+        assert value == "2026-12-09T17:21:00+05:30"
 
     def test_GIVEN_missing_or_unparseable_value_WHEN_localized_THEN_it_is_unchanged(
         self,
     ):
-        zone = ZoneInfo("America/Chicago")
+        zone = ZoneInfo("Europe/Berlin")
         assert localize_naive(None, zone) is None
         assert localize_naive("soon", zone) == "soon"

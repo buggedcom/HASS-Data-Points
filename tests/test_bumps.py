@@ -32,7 +32,7 @@ class DescribeDetectMode:
 
 
 class DescribeCounterBumps:
-    def test_GIVEN_shower_steps_on_gas_meter_WHEN_scanned_THEN_one_bump_with_total(
+    def test_GIVEN_usage_steps_on_a_meter_WHEN_scanned_THEN_one_bump_with_total(
         self,
     ):
         points = [

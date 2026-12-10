@@ -7,5 +7,5 @@ export const translations: ComponentTranslations = {
   Tags: "Tunnisteet",
   "Optional. Separate tags with commas.":
     "Valinnainen. Erota tunnisteet pilkuilla.",
-  "shower, laundry": "suihku, pyykki",
+  "dishwasher, laundry": "astianpesukone, pyykki",
 };
