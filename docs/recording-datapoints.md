@@ -88,7 +88,7 @@ Shift-drag works with a mouse or trackpad on the history chart in single view. I
 
 ### Labelling past usage with an AI assistant
 
-With the [native MCP tools](./history-and-analysis.md#native-mcp-tools), you can ask about usage after the fact, for example "what used all that water around 2 PM?". The assistant calls `find_usage_bumps`, which returns each burst's start, end, duration and amount. Once you confirm one, it records it with `record`, passing `date`, `end_date`, `tags` and the entity.
+With the [native MCP tools](./history-and-analysis.md#native-mcp-tools), you can ask about usage after the fact, for example "what used all that water around 2 PM?", or label it straight away: "the water use just now was the dishwasher". The assistant calls `find_usage_bumps`, which returns each burst's start, end, duration and amount (the last 3 hours, most recent first, when you don't name a time). It then records the bump with `record`, passing `date`, `end_date`, your label as the message and a tag, and the entity, and tells you the time span and amount.
 
 ---
 

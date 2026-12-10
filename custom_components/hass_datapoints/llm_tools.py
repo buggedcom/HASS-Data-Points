@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from functools import partial
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -37,6 +37,30 @@ def _date(value: str) -> datetime:
     if result.tzinfo is None:
         raise ValueError("Datetime must include a timezone")
     return result
+
+
+RECENT_WINDOW = timedelta(hours=3)
+
+
+def _now() -> datetime:
+    return datetime.now(UTC)
+
+
+def _recent_window(args: dict) -> dict:
+    """Fill in a missing time range for find_usage_bumps.
+
+    Phrases like "the usage just now" give no times. Without ``end_time`` the
+    window ends now; without ``start_time`` it starts RECENT_WINDOW earlier.
+    When the window ends now and no ``around_time`` is given, the most recent
+    bump is ranked first.
+    """
+    filled = dict(args)
+    if "end_time" not in filled:
+        filled["end_time"] = _now().isoformat()
+        filled.setdefault("around_time", filled["end_time"])
+    if "start_time" not in filled:
+        filled["start_time"] = (_date(filled["end_time"]) - RECENT_WINDOW).isoformat()
+    return filled
 
 
 def _range(args: dict) -> dict:
@@ -150,6 +174,7 @@ async def _record(hass, args, context):
 
 
 async def _find_bumps(hass, args, context):
+    args = _recent_window(args)
     bounds = _range(args)
     around = (
         _date(args["around_time"]).timestamp() * 1000 if "around_time" in args else None
@@ -497,7 +522,7 @@ def create_tools() -> list[llm.Tool]:
         ),
         DatapointsTool(
             "find_usage_bumps",
-            "Find bursts of usage in one entity's history, e.g. a gas or water meter step or a power spike: start, end, duration and amount used. Meters (total/total_increasing, gas/energy/water) group nearby increases; power-like sensors find stretches above a baseline. Pass around_time when the user mentions a time; nearest bumps come first. Use it before labelling past usage.",
+            "Find bursts of usage in one entity's history, e.g. a gas or water meter step or a power spike: start, end, duration and amount used. Meters (total/total_increasing, gas/energy/water) group nearby increases; power-like sensors find stretches above a baseline. Without start_time/end_time it scans the last 3 hours and lists the most recent bump first, which suits phrases like 'just now'. Pass around_time when the user mentions a time; nearest bumps come first. Use it before labelling past usage.",
             schemas.BUMPS,
             _find_bumps,
         ),

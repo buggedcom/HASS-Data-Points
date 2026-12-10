@@ -112,14 +112,21 @@ RECORD = p.Schema(
             "end_date",
             description="End of a time-range note, ISO datetime with timezone.",
         ): str,
-        p.Optional("tags", description="Short tags such as dishwasher or laundry."): p.All(
-            [p.All(str, p.Length(min=1, max=64))], p.Length(max=32)
-        ),
+        p.Optional(
+            "tags", description="Short tags such as dishwasher or laundry."
+        ): p.All([p.All(str, p.Length(min=1, max=64))], p.Length(max=32)),
     }
 )
 BUMPS = p.Schema(
     {
-        **RANGE,
+        p.Optional(
+            "start_time",
+            description="ISO datetime with timezone. Defaults to 3 hours before end_time.",
+        ): str,
+        p.Optional(
+            "end_time",
+            description="ISO datetime with timezone. Defaults to now; the most recent bump is then listed first.",
+        ): str,
         p.Required("entity_id"): ENTITY,
         p.Optional(
             "around_time",

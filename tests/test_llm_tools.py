@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
@@ -290,6 +291,34 @@ class DescribeFindUsageBumps:
             {"entity_id": "sensor.meter", "start_time": START, "end_time": END},
         )
         runner.submit.assert_awaited_once()
+
+    async def test_GIVEN_no_time_range_WHEN_scanned_THEN_recent_window_is_used_and_latest_bump_comes_first(
+        self, hass, monkeypatch
+    ):
+        minute = 60000
+        now = datetime.fromtimestamp((T0 + 180 * minute) / 1000, UTC)
+        seen = {}
+        readings = [(30, 100), (32, 104), (34, 108), (36, 112), (160, 112), (162, 113)]
+
+        async def fetch(_hass, entity_id, start, end, statistics=True):
+            seen.update(start=start, end=end)
+            return {
+                "samples": [{"time": T0 + m * minute, "value": v} for m, v in readings],
+                "statistics": [],
+            }
+
+        monkeypatch.setattr(llm_tools, "async_fetch_analysis_data", fetch)
+        monkeypatch.setattr(llm_tools, "_now", lambda: now)
+        hass.config.time_zone = "UTC"
+        hass.states.get.return_value = SimpleNamespace(
+            attributes={"state_class": "total_increasing", "unit_of_measurement": "L"}
+        )
+        result = await call(
+            hass, "find_usage_bumps", {"entity_id": "sensor.water_meter"}
+        )
+        assert datetime.fromisoformat(seen["end"]) == now
+        assert datetime.fromisoformat(seen["start"]) == now - timedelta(hours=3)
+        assert [b["amount"] for b in result["bumps"]] == [1, 12]
 
 
 class DescribeRecordRange:
