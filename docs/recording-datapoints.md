@@ -22,6 +22,9 @@ Use this action wherever you can call a Home Assistant action:
 | `entity_ids` | No       | Entities related to the datapoint. These are the most useful links for chart analysis. |
 | `icon`       | No       | MDI icon used for the datapoint marker and related UI.                                 |
 | `color`      | No       | Marker color. Accepts a hex string or an RGB list.                                     |
+| `date`       | No       | Start time as an ISO date and time. Defaults to now.                                   |
+| `end_date`   | No       | End time. When set, the datapoint covers a time range and is shaded on charts.         |
+| `tags`       | No       | List of short tags, such as `shower` or `laundry`.                                     |
 
 ### Minimal example
 
@@ -58,6 +61,32 @@ data:
     - 0
     - 0
 ```
+
+### Time-range example
+
+Give an `end_date` to label a span of time instead of a single moment. Ranges are drawn as a shaded band on history and sensor charts, and the logbook shows the end time and tags, for example `Shower (until 17:33) [shower]`.
+
+```yaml
+action: hass_datapoints.record
+data:
+  message: "Shower"
+  date: "2026-12-09T17:21:00-06:00"
+  end_date: "2026-12-09T17:33:00-06:00"
+  entity_ids:
+    - sensor.gas_meter_reading
+  tags:
+    - shower
+```
+
+An end before the start is swapped, and an end that cannot be read is ignored, which leaves a single-moment datapoint.
+
+### Labelling a span on the chart
+
+On the history chart, hold **Shift** and drag across the plot. Instead of zooming, the selected span opens the datapoint dialog with the start and end times filled in. Add a message and tags, then save.
+
+### Labelling past usage with an AI assistant
+
+With the [native MCP tools](./history-and-analysis.md#native-mcp-tools), you can ask about usage after the fact, for example "what was that gas bump around 5:20?". The assistant calls `find_usage_bumps`, which returns each burst's start, end, duration and amount. Once you confirm one, it records it with `record`, passing `date`, `end_date`, `tags` and the entity.
 
 ---
 

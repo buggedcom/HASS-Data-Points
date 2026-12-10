@@ -32,6 +32,12 @@ const MCP_TOOLS = [
     p: "Saved cluster summaries and dismissed windows from a monitor's latest scan. No rescan happens; the scan time tells the assistant how fresh it is.",
   },
   {
+    name: "find_usage_bumps",
+    access: "Read-only",
+    h: "Usage bumps",
+    p: "Finds bursts of use in one entity's history, such as a gas or water meter step or a power spike, with start, end, duration and amount, nearest a time you mention first. Label one by recording it as a time range.",
+  },
+  {
     name: "record",
     access: "Writes",
     h: "Record a datapoint",
@@ -84,11 +90,11 @@ function McpTools() {
           </div>
           <h2>Give your AI assistant the same analysis engine.</h2>
           <p className="lead">
-            On Home Assistant 2026.11 or later, Data Points registers six tools
-            with Home Assistant's own Model Context Protocol server. MCP clients
-            discover them automatically and run the panel's trends, comparisons,
-            anomaly detection and aggregates directly on your recorder history,
-            instead of guessing from raw numbers.
+            On Home Assistant 2026.11 or later, Data Points registers seven
+            tools with Home Assistant's own Model Context Protocol server. MCP
+            clients discover them automatically and run the panel's trends,
+            comparisons, anomaly detection and aggregates directly on your
+            recorder history, instead of guessing from raw numbers.
           </p>
         </div>
 
@@ -176,9 +182,9 @@ function McpTools() {
           <div>
             <h4>Read-only by default</h4>
             <p>
-              Five of the six tools only read. Recording is the single write, is
-              marked as such for the client, and happens only when you ask for
-              it.
+              Six of the seven tools only read. Recording is the single write,
+              is marked as such for the client, and happens only when you ask
+              for it.
             </p>
           </div>
           <div>
