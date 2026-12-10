@@ -34,6 +34,18 @@
         "color": {
           "name": "Väri",
           "description": "Merkin heksaväri."
+        },
+        "date": {
+          "name": "Alkamisaika",
+          "description": "Milloin merkintä alkaa (ISO-päivämäärä ja -aika). Oletuksena nyt."
+        },
+        "end_date": {
+          "name": "Päättymisaika",
+          "description": "Valinnainen. Jos asetettu, merkintä kattaa aikavälin alkamisajasta tähän aikaan."
+        },
+        "tags": {
+          "name": "Tunnisteet",
+          "description": "Valinnainen luettelo tunnisteista, kuten suihku tai pyykki."
         }
       }
     }

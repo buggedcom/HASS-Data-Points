@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from homeassistant.core import Event, HomeAssistant, callback
+from homeassistant.util import dt as dt_util
 
 from .const import (
     ATTR_COLOR,
@@ -24,6 +25,16 @@ def async_describe_events(
     def async_describe_hass_datapoints_event(event: Event) -> dict:
         data = event.data
         message = data.get(ATTR_MESSAGE, "Event recorded")
+        end_ts = data.get("end_timestamp")
+        if end_ts:
+            try:
+                end_local = dt_util.as_local(dt_util.parse_datetime(end_ts))
+                message = f"{message} (until {end_local.strftime('%H:%M')})"
+            except (TypeError, ValueError, AttributeError):
+                pass
+        tags = data.get("tags") or []
+        if tags:
+            message = f"{message} [{', '.join(tags)}]"
         entity_ids: list[str] = data.get(ATTR_ENTITY_IDS, [])
         icon = data.get(ATTR_ICON, "mdi:bookmark")
         color = data.get(ATTR_COLOR, "#03a9f4")

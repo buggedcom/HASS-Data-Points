@@ -24,10 +24,12 @@ from .const import (
     ATTR_DATE,
     ATTR_DEV,
     ATTR_DEVICE_IDS,
+    ATTR_END_DATE,
     ATTR_ENTITY_IDS,
     ATTR_ICON,
     ATTR_LABEL_IDS,
     ATTR_MESSAGE,
+    ATTR_TAGS,
     DOMAIN,
     EVENT_RECORDED,
     EVENTS_DB_FILENAME,
@@ -47,7 +49,7 @@ from .const import (
 )
 from .detection_runner import DetectionRunner
 from .monitor_device_sync import async_setup_monitor_device_name_sync
-from .store import DatapointsStore
+from .store import MAX_TAG_LENGTH, MAX_TAGS, DatapointsStore
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -111,6 +113,12 @@ SERVICE_RECORD_SCHEMA = vol.Schema(
             ),
         ),
         vol.Optional(ATTR_DATE): cv.string,
+        vol.Optional(ATTR_END_DATE): cv.string,
+        vol.Optional(ATTR_TAGS): vol.All(
+            cv.ensure_list,
+            vol.Length(max=MAX_TAGS),
+            [vol.All(cv.string, vol.Length(max=MAX_TAG_LENGTH))],
+        ),
         vol.Optional(ATTR_DEV): cv.boolean,
     }
 )
@@ -237,6 +245,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: DatapointsConfigEntry) -
             icon=call.data.get(ATTR_ICON),
             color=color,
             date=call.data.get(ATTR_DATE),
+            end_date=call.data.get(ATTR_END_DATE),
+            tags=call.data.get(ATTR_TAGS),
             dev=call.data.get(ATTR_DEV, False),
             automation_id=automation_id,
         )

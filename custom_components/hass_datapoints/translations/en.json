@@ -34,6 +34,18 @@
         "color": {
           "name": "Color",
           "description": "Hex color for the marker."
+        },
+        "date": {
+          "name": "Start time",
+          "description": "When the note starts (ISO date and time). Defaults to now."
+        },
+        "end_date": {
+          "name": "End time",
+          "description": "Optional. When set, the note covers a time range from the start time to this time."
+        },
+        "tags": {
+          "name": "Tags",
+          "description": "Optional list of tags, such as shower or laundry."
         }
       }
     }

@@ -330,6 +330,12 @@ def _valid_overlap_mode(value: str) -> str:
         vol.Optional("color"): vol.All(
             str, vol.Length(max=_MAX_LEN_COLOR), vol.Match(_RE_HEX_COLOR)
         ),
+        vol.Optional("timestamp"): str,
+        # A string sets the end of a time-range note; null turns it into a point.
+        vol.Optional("end_timestamp"): vol.Any(None, str),
+        vol.Optional("tags"): vol.All(
+            [vol.All(str, vol.Length(max=64))], vol.Length(max=32)
+        ),
     }
 )
 @websocket_api.async_response
@@ -351,6 +357,10 @@ async def ws_update_event(
         label_ids=msg.get("label_ids"),
         icon=msg.get("icon"),
         color=msg.get("color"),
+        timestamp=msg.get("timestamp"),
+        end_timestamp=msg.get("end_timestamp"),
+        clear_end="end_timestamp" in msg and msg["end_timestamp"] is None,
+        tags=msg.get("tags"),
     )
     if updated is not None:
         connection.send_result(msg["id"], {"updated": True, "event": updated})

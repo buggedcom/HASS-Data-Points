@@ -62,6 +62,8 @@ ATTR_LABEL_IDS = "label_ids"
 ATTR_ICON = "icon"
 ATTR_COLOR = "color"
 ATTR_DATE = "date"
+ATTR_END_DATE = "end_date"
+ATTR_TAGS = "tags"
 ATTR_DEV = "dev"
 ATTR_AUTOMATION_ID = "automation_id"
 

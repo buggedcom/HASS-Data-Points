@@ -34,6 +34,18 @@
         "color": {
           "name": "Color",
           "description": "Color hexadecimal del marcador."
+        },
+        "date": {
+          "name": "Hora de inicio",
+          "description": "Cuándo empieza la nota (fecha y hora ISO). Por defecto, ahora."
+        },
+        "end_date": {
+          "name": "Hora de fin",
+          "description": "Opcional. Si se indica, la nota cubre el intervalo desde la hora de inicio hasta esta hora."
+        },
+        "tags": {
+          "name": "Etiquetas",
+          "description": "Lista opcional de etiquetas, como ducha o colada."
         }
       }
     }

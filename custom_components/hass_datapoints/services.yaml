@@ -48,3 +48,29 @@ record:
       example: "#ff5722"
       selector:
         color_rgb:
+    date:
+      name: Start time
+      description: >
+        When the note starts, as an ISO date and time (for example
+        2026-12-09T17:21:00-06:00). Defaults to now.
+      required: false
+      example: "2026-12-09T17:21:00-06:00"
+      selector:
+        datetime:
+    end_date:
+      name: End time
+      description: >
+        Optional. When set, the note covers a time range from the start time to
+        this time and is drawn as a shaded band on charts.
+      required: false
+      example: "2026-12-09T17:33:00-06:00"
+      selector:
+        datetime:
+    tags:
+      name: Tags
+      description: Optional list of tags, such as shower or laundry.
+      required: false
+      example: "shower"
+      selector:
+        text:
+          multiple: true
