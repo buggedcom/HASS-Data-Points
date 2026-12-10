@@ -702,6 +702,23 @@ class DescribeAsyncUpdateEventTimeRange:
         assert updated["timestamp"] == "2026-12-09T23:33:00+00:00"
         assert updated["end_timestamp"] == "2026-12-09T23:40:00+00:00"
 
+    async def test_GIVEN_range_note_WHEN_end_is_malformed_THEN_update_is_refused(
+        self,
+    ):
+        await self.store.async_update_event(
+            self.event["id"], end_timestamp="2026-12-09T23:33:00+00:00"
+        )
+        with pytest.raises(ValueError, match="end_timestamp"):
+            await self.store.async_update_event(
+                self.event["id"], end_timestamp="garbage"
+            )
+        (event,) = await self.store.async_get_events()
+        assert event["end_timestamp"] == "2026-12-09T23:33:00+00:00"
+
+    async def test_GIVEN_note_WHEN_start_is_malformed_THEN_update_is_refused(self):
+        with pytest.raises(ValueError, match="timestamp"):
+            await self.store.async_update_event(self.event["id"], timestamp="soon")
+
     async def test_GIVEN_note_WHEN_tags_updated_THEN_tags_are_normalised(self):
         updated = await self.store.async_update_event(
             self.event["id"], tags=["shower", "SHOWER", " gas "]

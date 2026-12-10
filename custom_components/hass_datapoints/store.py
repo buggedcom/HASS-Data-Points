@@ -577,7 +577,8 @@ class DatapointsStore:
 
         ``timestamp``/``end_timestamp`` move the note; ``clear_end=True`` turns a
         range back into a point. If the resulting range would run backwards the
-        two ends are swapped.
+        two ends are swapped. A malformed ``timestamp`` or ``end_timestamp``
+        raises ``ValueError`` and nothing is changed.
         """
         fields: dict[str, Any] = {}
         if timestamp is not None or end_timestamp is not None or clear_end:
@@ -586,13 +587,18 @@ class DatapointsStore:
             )
             if current is None:
                 return None
-            start_dt = _parse_event_time(timestamp) or _parse_event_time(
-                current["timestamp"]
-            )
+            if timestamp is not None:
+                start_dt = _parse_event_time(timestamp)
+                if start_dt is None:
+                    raise ValueError(f"Invalid timestamp: {timestamp!r}")
+            else:
+                start_dt = _parse_event_time(current["timestamp"])
             if clear_end:
                 end_dt = None
             elif end_timestamp is not None:
                 end_dt = _parse_event_time(end_timestamp)
+                if end_dt is None:
+                    raise ValueError(f"Invalid end_timestamp: {end_timestamp!r}")
             else:
                 end_dt = _parse_event_time(current.get("end_timestamp"))
             if start_dt is not None and end_dt is not None and end_dt < start_dt:

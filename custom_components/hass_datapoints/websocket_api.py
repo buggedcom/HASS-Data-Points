@@ -59,6 +59,7 @@ from .history_utils import (
     parse_interval_seconds,
 )
 from .monitor_entities import monitor_device_identifier
+from .store import MAX_TAG_LENGTH, MAX_TAGS
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -288,6 +289,15 @@ def _valid_uuid(value: str) -> str:
     return value
 
 
+def _valid_iso(value: str) -> str:
+    """Voluptuous validator — raises Invalid if value is not an ISO datetime."""
+    try:
+        datetime.fromisoformat(value)
+    except ValueError as exc:
+        raise vol.Invalid("Must be an ISO datetime") from exc
+    return value
+
+
 def _get_monitor_device(hass: HomeAssistant, monitor_id: str):
     """Return the HA device registry entry for a monitor, or None."""
     from homeassistant.helpers import device_registry as dr  # noqa: PLC0415
@@ -330,11 +340,13 @@ def _valid_overlap_mode(value: str) -> str:
         vol.Optional("color"): vol.All(
             str, vol.Length(max=_MAX_LEN_COLOR), vol.Match(_RE_HEX_COLOR)
         ),
-        vol.Optional("timestamp"): str,
+        vol.Optional("timestamp"): vol.All(str, vol.Length(max=64), _valid_iso),
         # A string sets the end of a time-range note; null turns it into a point.
-        vol.Optional("end_timestamp"): vol.Any(None, str),
+        vol.Optional("end_timestamp"): vol.Any(
+            None, vol.All(str, vol.Length(max=64), _valid_iso)
+        ),
         vol.Optional("tags"): vol.All(
-            [vol.All(str, vol.Length(max=64))], vol.Length(max=32)
+            [vol.All(str, vol.Length(max=MAX_TAG_LENGTH))], vol.Length(max=MAX_TAGS)
         ),
     }
 )
@@ -347,21 +359,25 @@ async def ws_update_event(
     """Update a recorded event by ID."""
     _require_admin(connection, msg)
     store = hass.data[DOMAIN]["store"]
-    updated = await store.async_update_event(
-        event_id=msg["event_id"],
-        message=msg.get("message"),
-        annotation=msg.get("annotation"),
-        entity_ids=msg.get("entity_ids"),
-        device_ids=msg.get("device_ids"),
-        area_ids=msg.get("area_ids"),
-        label_ids=msg.get("label_ids"),
-        icon=msg.get("icon"),
-        color=msg.get("color"),
-        timestamp=msg.get("timestamp"),
-        end_timestamp=msg.get("end_timestamp"),
-        clear_end="end_timestamp" in msg and msg["end_timestamp"] is None,
-        tags=msg.get("tags"),
-    )
+    try:
+        updated = await store.async_update_event(
+            event_id=msg["event_id"],
+            message=msg.get("message"),
+            annotation=msg.get("annotation"),
+            entity_ids=msg.get("entity_ids"),
+            device_ids=msg.get("device_ids"),
+            area_ids=msg.get("area_ids"),
+            label_ids=msg.get("label_ids"),
+            icon=msg.get("icon"),
+            color=msg.get("color"),
+            timestamp=msg.get("timestamp"),
+            end_timestamp=msg.get("end_timestamp"),
+            clear_end="end_timestamp" in msg and msg["end_timestamp"] is None,
+            tags=msg.get("tags"),
+        )
+    except ValueError as err:
+        connection.send_error(msg["id"], "invalid_format", str(err))
+        return
     if updated is not None:
         connection.send_result(msg["id"], {"updated": True, "event": updated})
     else:
