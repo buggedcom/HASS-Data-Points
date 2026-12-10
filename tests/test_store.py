@@ -568,3 +568,182 @@ class DescribeMigration:
         await self.store.async_load()
         # Event count must still be 1, not 2
         assert await self.store.async_get_event_count() == 1
+
+
+# ---------------------------------------------------------------------------
+# Time-range notes and tags
+# ---------------------------------------------------------------------------
+
+
+class DescribeAsyncRecordTimeRange:
+    @pytest.fixture(autouse=True)
+    def setup(self, mock_store):
+        self.store = mock_store
+
+    async def test_GIVEN_start_and_end_WHEN_recorded_THEN_both_are_stored_in_utc(
+        self,
+    ):
+        event = await self.store.async_record(
+            "Shower",
+            date="2026-12-09T17:21:00-06:00",
+            end_date="2026-12-09T17:33:00-06:00",
+        )
+        assert event["timestamp"] == "2026-12-09T23:21:00+00:00"
+        assert event["end_timestamp"] == "2026-12-09T23:33:00+00:00"
+
+    async def test_GIVEN_end_before_start_WHEN_recorded_THEN_ends_are_swapped(self):
+        event = await self.store.async_record(
+            "Backwards",
+            date="2026-12-09T23:33:00+00:00",
+            end_date="2026-12-09T23:21:00+00:00",
+        )
+        assert event["timestamp"] == "2026-12-09T23:21:00+00:00"
+        assert event["end_timestamp"] == "2026-12-09T23:33:00+00:00"
+
+    async def test_GIVEN_invalid_end_WHEN_recorded_THEN_note_stays_a_point(self):
+        event = await self.store.async_record(
+            "Point", date="2026-12-09T23:21:00+00:00", end_date="not a date"
+        )
+        assert event["end_timestamp"] is None
+
+    async def test_GIVEN_no_end_WHEN_recorded_THEN_end_timestamp_is_none_and_tags_empty(
+        self,
+    ):
+        event = await self.store.async_record("Point")
+        assert event["end_timestamp"] is None
+        assert event["tags"] == []
+
+    async def test_GIVEN_messy_tags_WHEN_recorded_THEN_tags_are_trimmed_and_deduplicated(
+        self,
+    ):
+        event = await self.store.async_record(
+            "Tagged", tags=[" shower ", "Shower", "", "hot water"]
+        )
+        assert event["tags"] == ["shower", "hot water"]
+
+    async def test_GIVEN_range_with_tags_WHEN_read_back_THEN_round_trips(self):
+        await self.store.async_record(
+            "Shower",
+            date="2026-12-09T23:21:00+00:00",
+            end_date="2026-12-09T23:33:00+00:00",
+            tags=["shower"],
+        )
+        (event,) = await self.store.async_get_events()
+        assert event["end_timestamp"] == "2026-12-09T23:33:00+00:00"
+        assert event["tags"] == ["shower"]
+
+
+class DescribeGetEventsOverlappingRange:
+    @pytest.fixture(autouse=True)
+    async def setup(self, mock_store):
+        self.store = mock_store
+        await self.store.async_record(
+            "range",
+            date="2026-12-09T10:00:00+00:00",
+            end_date="2026-12-09T12:00:00+00:00",
+        )
+
+    async def test_GIVEN_range_starting_before_window_WHEN_queried_THEN_it_is_included(
+        self,
+    ):
+        events = await self.store.async_get_events(
+            start="2026-12-09T11:00:00+00:00", end="2026-12-09T13:00:00+00:00"
+        )
+        assert [e["message"] for e in events] == ["range"]
+
+    async def test_GIVEN_range_ending_before_window_WHEN_queried_THEN_it_is_excluded(
+        self,
+    ):
+        events = await self.store.async_get_events(
+            start="2026-12-09T12:30:00+00:00", end="2026-12-09T13:00:00+00:00"
+        )
+        assert events == []
+
+    async def test_GIVEN_range_overlapping_window_WHEN_counted_THEN_it_is_counted(
+        self,
+    ):
+        count = await self.store.async_get_events_count_in_range(
+            "2026-12-09T11:00:00+00:00", "2026-12-09T13:00:00+00:00"
+        )
+        assert count == 1
+
+
+class DescribeAsyncUpdateEventTimeRange:
+    @pytest.fixture(autouse=True)
+    async def setup(self, mock_store):
+        self.store = mock_store
+        self.event = await self.store.async_record(
+            "Shower", date="2026-12-09T23:21:00+00:00"
+        )
+
+    async def test_GIVEN_point_note_WHEN_end_set_THEN_becomes_a_range(self):
+        updated = await self.store.async_update_event(
+            self.event["id"], end_timestamp="2026-12-09T23:33:00+00:00"
+        )
+        assert updated["timestamp"] == "2026-12-09T23:21:00+00:00"
+        assert updated["end_timestamp"] == "2026-12-09T23:33:00+00:00"
+
+    async def test_GIVEN_range_note_WHEN_end_cleared_THEN_becomes_a_point(self):
+        await self.store.async_update_event(
+            self.event["id"], end_timestamp="2026-12-09T23:33:00+00:00"
+        )
+        updated = await self.store.async_update_event(self.event["id"], clear_end=True)
+        assert updated["end_timestamp"] is None
+
+    async def test_GIVEN_range_note_WHEN_start_moved_past_end_THEN_ends_are_swapped(
+        self,
+    ):
+        await self.store.async_update_event(
+            self.event["id"], end_timestamp="2026-12-09T23:33:00+00:00"
+        )
+        updated = await self.store.async_update_event(
+            self.event["id"], timestamp="2026-12-09T23:40:00+00:00"
+        )
+        assert updated["timestamp"] == "2026-12-09T23:33:00+00:00"
+        assert updated["end_timestamp"] == "2026-12-09T23:40:00+00:00"
+
+    async def test_GIVEN_note_WHEN_tags_updated_THEN_tags_are_normalised(self):
+        updated = await self.store.async_update_event(
+            self.event["id"], tags=["shower", "SHOWER", " gas "]
+        )
+        assert updated["tags"] == ["shower", "gas"]
+
+    async def test_GIVEN_unknown_id_WHEN_end_set_THEN_returns_none(self):
+        updated = await self.store.async_update_event(
+            "missing", end_timestamp="2026-12-09T23:33:00+00:00"
+        )
+        assert updated is None
+
+
+class DescribeSchemaUpgrade:
+    def test_GIVEN_database_with_original_schema_WHEN_opened_THEN_new_columns_are_added(
+        self, tmp_path
+    ):
+        import sqlite3  # noqa: PLC0415
+
+        from custom_components.hass_datapoints.store import _EventDb  # noqa: PLC0415
+
+        path = str(tmp_path / "old.db")
+        conn = sqlite3.connect(path)
+        conn.execute(
+            "CREATE TABLE events (id TEXT PRIMARY KEY, timestamp TEXT NOT NULL, "
+            "message TEXT NOT NULL, annotation TEXT NOT NULL DEFAULT '', "
+            "entity_ids TEXT NOT NULL DEFAULT '[]', device_ids TEXT NOT NULL DEFAULT '[]', "
+            "area_ids TEXT NOT NULL DEFAULT '[]', label_ids TEXT NOT NULL DEFAULT '[]', "
+            "icon TEXT NOT NULL DEFAULT 'mdi:bookmark', color TEXT NOT NULL DEFAULT '#03a9f4', "
+            "dev INTEGER NOT NULL DEFAULT 0, automation_id TEXT)"
+        )
+        conn.execute(
+            "INSERT INTO events (id, timestamp, message) "
+            "VALUES ('old', '2024-01-01T00:00:00+00:00', 'kept')"
+        )
+        conn.commit()
+        conn.close()
+
+        db = _EventDb(path)
+        event = db.get_by_id("old")
+        db.close()
+
+        assert event["message"] == "kept"
+        assert event["end_timestamp"] is None
+        assert event["tags"] == []

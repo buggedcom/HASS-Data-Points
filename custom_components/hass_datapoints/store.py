@@ -42,14 +42,78 @@ CREATE TABLE IF NOT EXISTS events (
     icon          TEXT NOT NULL DEFAULT 'mdi:bookmark',
     color         TEXT NOT NULL DEFAULT '#03a9f4',
     dev           INTEGER NOT NULL DEFAULT 0,
-    automation_id TEXT
+    automation_id TEXT,
+    end_timestamp TEXT,
+    tags          TEXT NOT NULL DEFAULT '[]'
 );
 CREATE INDEX IF NOT EXISTS idx_events_timestamp     ON events (timestamp);
 CREATE INDEX IF NOT EXISTS idx_events_dev           ON events (dev);
 CREATE INDEX IF NOT EXISTS idx_events_automation_id ON events (automation_id);
 """
 
-_LIST_FIELDS = {"entity_ids", "device_ids", "area_ids", "label_ids"}
+_LIST_FIELDS = {"entity_ids", "device_ids", "area_ids", "label_ids", "tags"}
+
+# Columns added after the original schema. Existing databases are upgraded in
+# place by ``_EventDb._init_db`` (``ALTER TABLE ... ADD COLUMN``).
+_ADDED_COLUMNS: dict[str, str] = {
+    "end_timestamp": "TEXT",
+    "tags": "TEXT NOT NULL DEFAULT '[]'",
+}
+
+_INSERT_COLUMNS = (
+    "id, timestamp, message, annotation, "
+    "entity_ids, device_ids, area_ids, label_ids, "
+    "icon, color, dev, automation_id, end_timestamp, tags"
+)
+_INSERT_PLACEHOLDERS = ", ".join(["?"] * 14)
+_INSERT_SQL = f"INSERT INTO events ({_INSERT_COLUMNS}) VALUES ({_INSERT_PLACEHOLDERS})"
+_INSERT_OR_IGNORE_SQL = (
+    f"INSERT OR IGNORE INTO events ({_INSERT_COLUMNS}) VALUES ({_INSERT_PLACEHOLDERS})"
+)
+
+MAX_TAGS = 32
+MAX_TAG_LENGTH = 64
+
+
+def normalize_tags(tags: Any) -> list[str]:
+    """Return a clean tag list: strings trimmed, empties dropped, de-duplicated.
+
+    De-duplication is case-insensitive and keeps the first spelling seen.
+    Accepts a list of strings or a single comma-separated string.
+    """
+    if tags is None:
+        return []
+    if isinstance(tags, str):
+        tags = tags.split(",")
+    result: list[str] = []
+    seen: set[str] = set()
+    for tag in tags:
+        if not isinstance(tag, str):
+            continue
+        clean = tag.strip()[:MAX_TAG_LENGTH]
+        key = clean.casefold()
+        if not clean or key in seen:
+            continue
+        seen.add(key)
+        result.append(clean)
+        if len(result) >= MAX_TAGS:
+            break
+    return result
+
+
+def _parse_event_time(value: str | None) -> datetime | None:
+    """Parse an ISO timestamp into an aware UTC datetime, or None if invalid."""
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=UTC)
+    if not (1970 <= dt.year <= 2100):
+        return None
+    return dt.astimezone(UTC)
 
 
 def _migrate_event(event: dict[str, Any]) -> None:
@@ -65,6 +129,10 @@ def _migrate_event(event: dict[str, Any]) -> None:
         event["dev"] = False
     if "automation_id" not in event:
         event["automation_id"] = None
+    if "end_timestamp" not in event:
+        event["end_timestamp"] = None
+    if "tags" not in event:
+        event["tags"] = []
 
 
 def _row_to_dict(row: sqlite3.Row) -> dict[str, Any]:
@@ -92,6 +160,8 @@ def _event_to_params(event: dict[str, Any]) -> tuple:
         event.get("color") or "#03a9f4",
         1 if event.get("dev") else 0,
         event.get("automation_id"),
+        event.get("end_timestamp"),
+        json.dumps(normalize_tags(event.get("tags"))),
     )
 
 
@@ -116,6 +186,18 @@ class _EventDb:
         with self._lock, self._conn:
             self._conn.execute("PRAGMA journal_mode=WAL")
             self._conn.executescript(_SCHEMA_SQL)
+            existing = {
+                row[1] for row in self._conn.execute("PRAGMA table_info(events)")
+            }
+            for column, definition in _ADDED_COLUMNS.items():
+                if column not in existing:
+                    self._conn.execute(
+                        f"ALTER TABLE events ADD COLUMN {column} {definition}"
+                    )
+            self._conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_events_end_timestamp "
+                "ON events (end_timestamp)"
+            )
 
     def close(self) -> None:
         """Close the underlying connection. Called once when the entry unloads."""
@@ -125,31 +207,13 @@ class _EventDb:
     def insert(self, event: dict[str, Any]) -> None:
         """Insert a new event row."""
         with self._lock, self._conn:
-            self._conn.execute(
-                """
-                INSERT INTO events
-                    (id, timestamp, message, annotation,
-                     entity_ids, device_ids, area_ids, label_ids,
-                     icon, color, dev, automation_id)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                _event_to_params(event),
-            )
+            self._conn.execute(_INSERT_SQL, _event_to_params(event))
 
     def insert_many(self, events: list[dict[str, Any]]) -> None:
         """Bulk-insert events using INSERT OR IGNORE (idempotent for migration)."""
         params = [_event_to_params(e) for e in events]
         with self._lock, self._conn:
-            self._conn.executemany(
-                """
-                INSERT OR IGNORE INTO events
-                    (id, timestamp, message, annotation,
-                     entity_ids, device_ids, area_ids, label_ids,
-                     icon, color, dev, automation_id)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                params,
-            )
+            self._conn.executemany(_INSERT_OR_IGNORE_SQL, params)
 
     def update(self, event_id: str, fields: dict[str, Any]) -> bool:
         """Update specific fields on an event. Returns True if the row existed."""
@@ -190,7 +254,9 @@ class _EventDb:
         """
         sql = [
             "SELECT * FROM events",
-            "WHERE (? IS NULL OR timestamp >= ?)",
+            # Range notes overlap the window when they end at/after its start
+            # and begin at/before its end; point notes use timestamp for both.
+            "WHERE (? IS NULL OR COALESCE(end_timestamp, timestamp) >= ?)",
             "AND   (? IS NULL OR timestamp <= ?)",
             "ORDER BY timestamp ASC",
         ]
@@ -234,7 +300,9 @@ class _EventDb:
         """Return event count within a time range."""
         with self._lock:
             row = self._conn.execute(
-                "SELECT COUNT(*) FROM events WHERE timestamp >= ? AND (? IS NULL OR timestamp <= ?)",
+                "SELECT COUNT(*) FROM events "
+                "WHERE COALESCE(end_timestamp, timestamp) >= ? "
+                "AND (? IS NULL OR timestamp <= ?)",
                 (start, end, end),
             ).fetchone()
             return row[0]
@@ -370,8 +438,15 @@ class DatapointsStore:
         date: str | None = None,
         dev: bool = False,
         automation_id: str | None = None,
+        end_date: str | None = None,
+        tags: list[str] | str | None = None,
     ) -> dict[str, Any]:
-        """Record a new event and persist it."""
+        """Record a new event and persist it.
+
+        ``end_date`` turns the note into a time range. An unparseable end is
+        ignored (the note stays a point); an end before the start is swapped so
+        the stored range always runs forward. Both ends are stored in UTC.
+        """
         if date:
             try:
                 dt = datetime.fromisoformat(date)
@@ -387,6 +462,15 @@ class DatapointsStore:
         else:
             ts = datetime.now(UTC).isoformat()
 
+        end_ts: str | None = None
+        end_dt = _parse_event_time(end_date)
+        if end_dt is not None:
+            start_dt = _parse_event_time(ts) or datetime.now(UTC)
+            if end_dt < start_dt:
+                start_dt, end_dt = end_dt, start_dt
+            ts = start_dt.isoformat()
+            end_ts = end_dt.isoformat()
+
         event: dict[str, Any] = {
             "id": str(uuid.uuid4()),
             "timestamp": ts,
@@ -400,6 +484,8 @@ class DatapointsStore:
             "color": color or "#03a9f4",
             "dev": dev,
             "automation_id": automation_id,
+            "end_timestamp": end_ts,
+            "tags": normalize_tags(tags),
         }
 
         await self._hass.async_add_executor_job(self._event_db.insert, event)
@@ -482,9 +568,40 @@ class DatapointsStore:
         label_ids: list[str] | None = None,
         icon: str | None = None,
         color: str | None = None,
+        timestamp: str | None = None,
+        end_timestamp: str | None = None,
+        clear_end: bool = False,
+        tags: list[str] | str | None = None,
     ) -> dict[str, Any] | None:
-        """Update an existing event. Returns the updated event or None if not found."""
+        """Update an existing event. Returns the updated event or None if not found.
+
+        ``timestamp``/``end_timestamp`` move the note; ``clear_end=True`` turns a
+        range back into a point. If the resulting range would run backwards the
+        two ends are swapped.
+        """
         fields: dict[str, Any] = {}
+        if timestamp is not None or end_timestamp is not None or clear_end:
+            current = await self._hass.async_add_executor_job(
+                self._event_db.get_by_id, event_id
+            )
+            if current is None:
+                return None
+            start_dt = _parse_event_time(timestamp) or _parse_event_time(
+                current["timestamp"]
+            )
+            if clear_end:
+                end_dt = None
+            elif end_timestamp is not None:
+                end_dt = _parse_event_time(end_timestamp)
+            else:
+                end_dt = _parse_event_time(current.get("end_timestamp"))
+            if start_dt is not None and end_dt is not None and end_dt < start_dt:
+                start_dt, end_dt = end_dt, start_dt
+            if start_dt is not None:
+                fields["timestamp"] = start_dt.isoformat()
+            fields["end_timestamp"] = end_dt.isoformat() if end_dt else None
+        if tags is not None:
+            fields["tags"] = normalize_tags(tags)
         if message is not None:
             fields["message"] = message
         if annotation is not None:
