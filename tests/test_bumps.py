@@ -128,11 +128,32 @@ class DescribeFindBumps:
 
 
 class DescribeCounterBumpsSparseReadings:
-    def test_GIVEN_back_to_back_increases_with_long_gap_WHEN_scanned_THEN_one_bump(
+    def test_GIVEN_change_only_history_with_long_quiet_spell_WHEN_scanned_THEN_two_bumps(
+        self,
+    ):
+        # Home Assistant only records a meter reading when it changes, so the
+        # quiet spell between the two uses has no readings at all.
+        points = [
+            [_at(0), 100],
+            [_at(2), 101],
+            [_at(4), 102],
+            [_at(6), 103],
+            [_at(190), 104],
+            [_at(192), 105],
+            [_at(194), 106],
+        ]
+        bumps = counter_bumps(points, gap_minutes=5)
+        assert [(b["start"], b["end"], b["amount"]) for b in bumps] == [
+            (_at(0), _at(6), 3),
+            (_at(190), _at(194), 3),
+        ]
+
+    def test_GIVEN_increase_after_a_long_gap_WHEN_scanned_THEN_it_starts_a_new_bump(
         self,
     ):
         points = [[_at(0), 0], [_at(1), 2], [_at(9), 10], [_at(10), 11]]
-        (bump,) = counter_bumps(points, gap_minutes=5)
-        assert bump["start"] == _at(0)
-        assert bump["end"] == _at(10)
-        assert bump["amount"] == 11
+        bumps = counter_bumps(points, gap_minutes=5)
+        assert [(b["start"], b["end"], b["amount"]) for b in bumps] == [
+            (_at(0), _at(1), 2),
+            (_at(9), _at(10), 9),
+        ]

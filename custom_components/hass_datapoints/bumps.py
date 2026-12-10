@@ -65,11 +65,11 @@ def counter_bumps(
         # The run starts at the previous reading when that reading is recent;
         # otherwise the usage happened at an unknown point in a long gap, so
         # attribute it to the moment the new reading arrived.
+        # Home Assistant only records a reading when it changes, so nearly
+        # every pair of readings is an increase; the gap check alone decides
+        # whether this step continues the current bump.
         start = t0 if t1 - t0 <= gap_ms else t1
-        # Back-to-back increases (this step starts where the last one ended)
-        # are one continuous use however far apart the readings are.
-        contiguous = current is not None and t0 == current["end"]
-        if current is not None and (contiguous or start - current["end"] <= gap_ms):
+        if current is not None and start - current["end"] <= gap_ms:
             current["end"] = t1
             current["amount"] += delta
             current["steps"] += 1

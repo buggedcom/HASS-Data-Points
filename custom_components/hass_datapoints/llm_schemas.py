@@ -129,9 +129,11 @@ BUMPS = p.Schema(
             "mode",
             description="counter for cumulative meters, level for power/flow; detected from the entity by default.",
         ): p.In(["counter", "level"]),
-        p.Optional("gap_minutes", default=5): p.All(
-            p.Any(int, float), p.Range(min=0.5, max=240)
-        ),
+        p.Optional(
+            "gap_minutes",
+            default=10,
+            description="Readings further apart than this start a new bump. Raise it for meters that report coarse steps.",
+        ): p.All(p.Any(int, float), p.Range(min=0.5, max=240)),
         p.Optional(
             "threshold",
             description="Level mode only: value above which the entity counts as busy.",
