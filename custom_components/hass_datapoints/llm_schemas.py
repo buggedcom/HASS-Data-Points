@@ -104,5 +104,38 @@ RECORD = p.Schema(
         p.Optional("entity_ids"): p.All([ENTITY], p.Length(max=50)),
         p.Optional("icon"): p.All(str, p.Match(r"^mdi:[a-z0-9][a-z0-9\-]*$")),
         p.Optional("color"): p.All(str, p.Match(r"^#[0-9a-fA-F]{6}$")),
+        p.Optional(
+            "date",
+            description="Start of the note, ISO datetime with timezone. Defaults to now.",
+        ): str,
+        p.Optional(
+            "end_date",
+            description="End of a time-range note, ISO datetime with timezone.",
+        ): str,
+        p.Optional("tags", description="Short tags such as shower or laundry."): p.All(
+            [p.All(str, p.Length(min=1, max=64))], p.Length(max=32)
+        ),
+    }
+)
+BUMPS = p.Schema(
+    {
+        **RANGE,
+        p.Required("entity_id"): ENTITY,
+        p.Optional(
+            "around_time",
+            description="ISO datetime the user mentioned; nearest bumps are returned first.",
+        ): str,
+        p.Optional(
+            "mode",
+            description="counter for cumulative meters, level for power/flow; detected from the entity by default.",
+        ): p.In(["counter", "level"]),
+        p.Optional("gap_minutes", default=5): p.All(
+            p.Any(int, float), p.Range(min=0.5, max=240)
+        ),
+        p.Optional(
+            "threshold",
+            description="Level mode only: value above which the entity counts as busy.",
+        ): p.Any(int, float),
+        p.Optional("limit", default=10): p.All(int, p.Range(min=1, max=100)),
     }
 )

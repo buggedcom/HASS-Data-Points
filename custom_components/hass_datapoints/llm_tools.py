@@ -15,6 +15,7 @@ from homeassistant.helpers import llm
 from . import llm_schemas as schemas
 from .aggregation import calculate_aggregate
 from .analysis_data import aggregate_input, async_fetch_analysis_data, numeric_points
+from .bumps import detect_mode, find_bumps
 from .chart_analysis import analyze_series, correlated_spans
 from .const import DOMAIN, KEY_STORE
 from .detection_runner import (
@@ -139,10 +140,67 @@ async def _findings(hass, args, context):
 
 
 async def _record(hass, args, context):
+    for key in ("date", "end_date"):
+        if key in args:
+            _date(args[key])
     await hass.services.async_call(
         DOMAIN, "record", args, blocking=True, context=context.context
     )
     return {"recorded": True}
+
+
+async def _find_bumps(hass, args, context):
+    bounds = _range(args)
+    around = (
+        _date(args["around_time"]).timestamp() * 1000 if "around_time" in args else None
+    )
+    state = hass.states.get(args["entity_id"])
+    attributes = dict(state.attributes) if state else {}
+    mode = args.get("mode") or detect_mode(attributes)
+    data = await async_fetch_analysis_data(
+        hass, args["entity_id"], args["start_time"], args["end_time"], statistics=False
+    )
+    points = [
+        [s["time"], s["value"]]
+        for s in data["samples"]
+        if "value" in s and bounds["start"] <= s["time"] <= bounds["end"]
+    ]
+    bumps = find_bumps(
+        points,
+        mode,
+        gap_minutes=args["gap_minutes"],
+        threshold=args.get("threshold"),
+        around_ms=around,
+    )
+    zone = ZoneInfo(hass.config.time_zone)
+
+    def iso(ms: float) -> str:
+        return datetime.fromtimestamp(ms / 1000, zone).isoformat(timespec="seconds")
+
+    unit = attributes.get("unit_of_measurement")
+    amount_unit = unit if mode == "counter" else (f"{unit}h" if unit else None)
+    items = []
+    for bump in bumps[: args["limit"]]:
+        item = {
+            "start": iso(bump["start"]),
+            "end": iso(bump["end"]),
+            "duration_minutes": bump["duration_minutes"],
+            "amount": round(bump["amount"], 3),
+            "amount_unit": amount_unit,
+        }
+        if "peak" in bump:
+            item["peak"] = round(bump["peak"], 3)
+            item["baseline"] = round(bump["baseline"], 3)
+        items.append(item)
+    return {
+        "entity_id": args["entity_id"],
+        "mode": mode,
+        "unit": unit,
+        "samples": len(points),
+        "bumps": items,
+        "total_found": len(bumps),
+        "note": "To label one, confirm with the user, then call record with its start as date, end as end_date, tags and the entity_id.",
+    }
 
 
 def _calculate_rows(rows: list, cancel=None) -> dict:
@@ -431,8 +489,14 @@ def create_tools() -> list[llm.Tool]:
             _aggregate,
         ),
         DatapointsTool(
+            "find_usage_bumps",
+            "Find bursts of usage in one entity's history, e.g. a gas or water meter step or a power spike: start, end, duration and amount used. Meters (total/total_increasing, gas/energy/water) group nearby increases; power-like sensors find stretches above a baseline. Pass around_time when the user mentions a time; nearest bumps come first. Use it before labelling past usage.",
+            schemas.BUMPS,
+            _find_bumps,
+        ),
+        DatapointsTool(
             "record",
-            "Create a Data Points annotation when requested by the user. This writes a new record; repeating the call creates another record.",
+            "Create a Data Points annotation when requested by the user. Give date and end_date to label a time range (e.g. a bump from find_usage_bumps) and tags to categorise it. This writes a new record; repeating the call creates another record.",
             schemas.RECORD,
             _record,
             read_only=False,
