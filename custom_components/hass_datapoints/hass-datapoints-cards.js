@@ -2349,7 +2349,7 @@
 			"Optional. Set it to cover a span of time, shown as a shaded band.": "Valinnainen. Aseta kattamaan aikaväli, joka näytetään varjostettuna kaistana.",
 			Tags: "Tunnisteet",
 			"Optional. Separate tags with commas.": "Valinnainen. Erota tunnisteet pilkuilla.",
-			"shower, laundry": "suihku, pyykki"
+			"dishwasher, laundry": "astianpesukone, pyykki"
 		};
 	}));
 	//#endregion
@@ -3160,7 +3160,7 @@
 			"Optional. Set it to cover a span of time, shown as a shaded band.": "Facultatif. Définissez-la pour couvrir une période, affichée comme une bande ombrée.",
 			Tags: "Étiquettes",
 			"Optional. Separate tags with commas.": "Facultatif. Séparez les étiquettes par des virgules.",
-			"shower, laundry": "douche, lessive"
+			"dishwasher, laundry": "lave-vaisselle, lessive"
 		};
 	}));
 	//#endregion
@@ -3971,7 +3971,7 @@
 			"Optional. Set it to cover a span of time, shown as a shaded band.": "Optional. Für einen Zeitraum setzen; wird als schattiertes Band angezeigt.",
 			Tags: "Schlagwörter",
 			"Optional. Separate tags with commas.": "Optional. Schlagwörter durch Kommas trennen.",
-			"shower, laundry": "Dusche, Wäsche"
+			"dishwasher, laundry": "Geschirrspüler, Wäsche"
 		};
 	}));
 	//#endregion
@@ -4782,7 +4782,7 @@
 			"Optional. Set it to cover a span of time, shown as a shaded band.": "Opcional. Indícala para cubrir un intervalo, que se muestra como una banda sombreada.",
 			Tags: "Etiquetas",
 			"Optional. Separate tags with commas.": "Opcional. Separa las etiquetas con comas.",
-			"shower, laundry": "ducha, colada"
+			"dishwasher, laundry": "lavavajillas, colada"
 		};
 	}));
 	//#endregion
@@ -5593,7 +5593,7 @@
 			"Optional. Set it to cover a span of time, shown as a shaded band.": "Opcional. Defina-a para abranger um período, mostrado como uma faixa sombreada.",
 			Tags: "Etiquetas",
 			"Optional. Separate tags with commas.": "Opcional. Separe as etiquetas com vírgulas.",
-			"shower, laundry": "duche, roupa"
+			"dishwasher, laundry": "máquina da loiça, roupa"
 		};
 	}));
 	//#endregion
@@ -6404,7 +6404,7 @@
 			"Optional. Set it to cover a span of time, shown as a shaded band.": "可选。设置后覆盖一段时间，并显示为阴影带。",
 			Tags: "标签",
 			"Optional. Separate tags with commas.": "可选。用逗号分隔标签。",
-			"shower, laundry": "淋浴, 洗衣"
+			"dishwasher, laundry": "洗碗机, 洗衣"
 		};
 	}));
 	//#endregion
@@ -20496,14 +20496,14 @@
 	}
 	/**
 	* Return ISO start/end strings for a note from two `datetime-local` values.
-	* The end is omitted when blank or unparseable; the two are swapped when the
-	* end comes first so the range always runs forward.
+	* The end is omitted when blank, unparseable or equal to the start; the two
+	* are swapped when the end comes first so the range always runs forward.
 	*/
 	function resolveRangeDates(startValue, endValue) {
 		const start = parseLocalDateTime(startValue);
 		const end = parseLocalDateTime(endValue);
 		if (!start) return end ? { end_date: end.toISOString() } : {};
-		if (!end) return { date: start.toISOString() };
+		if (!end || end.getTime() === start.getTime()) return { date: start.toISOString() };
 		const [first, second] = end.getTime() < start.getTime() ? [end, start] : [start, end];
 		return {
 			date: first.toISOString(),
@@ -21361,7 +21361,7 @@
               <div class="context-form-field">
                 <label class="context-form-label" for="chart-context-tags">${esc(msg("Tags"))}</label>
                 <div class="context-form-help">${esc(msg("Optional. Separate tags with commas."))}</div>
-                <input id="chart-context-tags" class="context-text-input" type="text" placeholder="${esc(msg("shower, laundry"))}">
+                <input id="chart-context-tags" class="context-text-input" type="text" placeholder="${esc(msg("dishwasher, laundry"))}">
               </div>
             </div>
             <!-- Row 3: Annotation -->
