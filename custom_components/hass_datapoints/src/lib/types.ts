@@ -90,6 +90,9 @@ export interface EventRecord {
   icon: Nullable<string>;
   color: string;
   timestamp: string;
+  /** Set when the note covers a time range rather than a single moment. */
+  end_timestamp?: Nullable<string>;
+  tags?: string[];
   entity_id: Nullable<string>;
   device_id: Nullable<string>;
   area_id: Nullable<string>;

@@ -114,6 +114,20 @@ export const styles = css`
     gap: 8px;
     flex-wrap: wrap;
   }
+  .ev-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--secondary-text-color);
+    background: color-mix(
+      in srgb,
+      var(--secondary-text-color) 12%,
+      transparent
+    );
+  }
 
   .ev-history-link {
     display: inline-flex;

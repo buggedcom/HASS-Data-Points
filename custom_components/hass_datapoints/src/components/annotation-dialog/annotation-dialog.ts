@@ -10,6 +10,11 @@ import {
   labelName,
 } from "@/lib/ha/entity-name";
 import { esc } from "@/lib/util/format";
+import { msg } from "@/lib/i18n/localize";
+import {
+  parseTagsInput,
+  resolveRangeDates,
+} from "@/lib/domain/annotation-range";
 import { invalidateEventsCache } from "@/lib/data/events-api";
 import {
   mergeTargetSelections,
@@ -48,6 +53,8 @@ type HaButtonElement = Element & { disabled?: boolean };
 
 type HoverState = {
   timeMs: number;
+  /** Set when a span was selected (Shift-drag) to create a time-range note. */
+  endTimeMs?: number;
   annotationPrefill?: {
     linkedTarget?: unknown;
     color?: string;
@@ -424,12 +431,25 @@ export class HistoryAnnotationDialogController {
     if (annotation) {
       payload.annotation = annotation;
     }
+    const endDateEl = this._panelEl.querySelector(
+      "#chart-context-end-date"
+    ) as Nullable<HaInputElement>;
+    const tagsEl = this._panelEl.querySelector(
+      "#chart-context-tags"
+    ) as Nullable<HaInputElement>;
     const dateVal = (dateEl?.value || "").trim();
-    if (dateVal) {
-      const parsedDate = new Date(dateVal);
-      payload.date = Number.isFinite(parsedDate.getTime())
-        ? parsedDate.toISOString()
-        : dateVal;
+    const range = resolveRangeDates(dateVal, endDateEl?.value || "");
+    if (range.date) {
+      payload.date = range.date;
+    } else if (dateVal) {
+      payload.date = dateVal;
+    }
+    if (range.end_date) {
+      payload.end_date = range.end_date;
+    }
+    const tags = parseTagsInput(tagsEl?.value || "");
+    if (tags.length) {
+      payload.tags = tags;
     }
     const icon = iconPicker?.value;
     if (icon) {
@@ -508,6 +528,7 @@ export class HistoryAnnotationDialogController {
         .context-form-row { display: grid; gap: 16px; align-items: start; }
         .context-form-row-message-date { grid-template-columns: minmax(0, 1fr) 220px; }
         .context-form-row-icon-color { grid-template-columns: 220px auto; }
+        .context-form-row-range-tags { grid-template-columns: 220px minmax(0, 1fr); }
         .context-form-field { display: grid; gap: 6px; min-width: 0; }
         .context-form-label { font-size: 0.9rem; font-weight: 600; color: var(--primary-text-color); }
         .context-form-help { font-size: 0.8rem; color: var(--secondary-text-color); line-height: 1.45; }
@@ -535,6 +556,7 @@ export class HistoryAnnotationDialogController {
         .context-form-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-left: auto; }
         @media (max-width: 600px) {
           .context-form-row-message-date,
+          .context-form-row-range-tags,
           .context-form-row-icon-color { grid-template-columns: minmax(0, 1fr); }
         }
       </style>
@@ -554,19 +576,32 @@ export class HistoryAnnotationDialogController {
                 <input id="chart-context-date" class="context-text-input context-date-input" type="datetime-local" value="${esc(this.formatDate(hover.timeMs))}">
               </div>
             </div>
-            <!-- Row 2: Annotation -->
+            <!-- Row 2: End time (time-range notes) + Tags -->
+            <div class="context-form-row context-form-row-range-tags">
+              <div class="context-form-field">
+                <label class="context-form-label" for="chart-context-end-date">${esc(msg("End time"))}</label>
+                <div class="context-form-help">${esc(msg("Optional. Set it to cover a span of time, shown as a shaded band."))}</div>
+                <input id="chart-context-end-date" class="context-text-input context-date-input" type="datetime-local" value="${hover.endTimeMs ? esc(this.formatDate(hover.endTimeMs)) : ""}">
+              </div>
+              <div class="context-form-field">
+                <label class="context-form-label" for="chart-context-tags">${esc(msg("Tags"))}</label>
+                <div class="context-form-help">${esc(msg("Optional. Separate tags with commas."))}</div>
+                <input id="chart-context-tags" class="context-text-input" type="text" placeholder="${esc(msg("shower, laundry"))}">
+              </div>
+            </div>
+            <!-- Row 3: Annotation -->
             <div class="context-form-field">
               <label class="context-form-label" for="chart-context-annotation">Annotation</label>
               <div class="context-form-help">Add any longer context, outcome, or note you want to keep with this data point.</div>
               <textarea id="chart-context-annotation" class="context-annotation-input" placeholder="Detailed note shown on chart hover..."></textarea>
             </div>
-            <!-- Row 3: Linked targets -->
+            <!-- Row 4: Linked targets -->
             <div class="context-form-field">
               <label class="context-form-label">Linked targets</label>
               <div id="chart-context-linked-targets"></div>
               <ha-selector id="chart-context-target"></ha-selector>
             </div>
-            <!-- Row 4: Icon + Color -->
+            <!-- Row 5: Icon + Color -->
             <div class="context-form-row context-form-row-icon-color">
               <div class="context-form-field">
                 <label class="context-form-label" for="chart-context-icon">Icon</label>

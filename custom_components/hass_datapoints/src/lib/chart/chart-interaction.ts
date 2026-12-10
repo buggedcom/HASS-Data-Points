@@ -281,6 +281,12 @@ interface AttachLineChartRangeZoomOptions {
   onPreview?: (selection: Nullable<ZoomRangeSelection>) => void;
   onZoom?: (selection: ZoomRangeSelection) => void;
   onReset?: () => void;
+  /**
+   * Called instead of `onZoom` when the drag started with Shift held, so the
+   * selected span can be labelled as a time-range note. When omitted,
+   * Shift-drag zooms like a plain drag.
+   */
+  onRangeSelect?: (selection: ZoomRangeSelection) => void;
 }
 
 type FrameHandle = Nullable<number>;
@@ -2522,10 +2528,12 @@ export function attachLineChartRangeZoom(
   let startX = 0;
   let currentX = 0;
   let dragging = false;
+  let labelling = false;
 
   const hideSelection = () => {
     selection.hidden = true;
     selection.classList.remove("visible");
+    selection.classList.remove("labelling");
   };
 
   const clientXToTime = (clientX: number): number => {
@@ -2560,9 +2568,14 @@ export function attachLineChartRangeZoom(
     selection.style.height = `${renderer.ch}px`;
     selection.hidden = false;
     selection.classList.add("visible");
+    selection.classList.toggle("labelling", labelling);
   };
 
   const emitPreview = (): void => {
+    if (labelling) {
+      // A labelling drag selects a span to annotate; it must not preview a zoom.
+      return;
+    }
     if (!dragging || Math.abs(currentX - startX) < 8) {
       options.onPreview?.(null);
       return;
@@ -2643,7 +2656,11 @@ export function attachLineChartRangeZoom(
       clientXToTime(rectLeft + startX),
       clientXToTime(rectLeft + endX)
     );
-    options.onZoom?.({ startTime, endTime });
+    if (labelling) {
+      options.onRangeSelect?.({ startTime, endTime });
+    } else {
+      options.onZoom?.({ startTime, endTime });
+    }
     resetDragging(false);
   };
 
@@ -2664,6 +2681,7 @@ export function attachLineChartRangeZoom(
     );
     currentX = startX;
     dragging = false;
+    labelling = ev.shiftKey && typeof options.onRangeSelect === "function";
     interactionState._chartZoomDragging = false;
     options.onPreview?.(null);
     window.addEventListener("pointermove", onPointerMove);

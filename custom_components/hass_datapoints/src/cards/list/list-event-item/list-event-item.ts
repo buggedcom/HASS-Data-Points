@@ -9,7 +9,7 @@ import type {
   EventRecordFull,
 } from "@/cards/list/types";
 import { contrastColor } from "@/lib/util/color";
-import { fmtDateTime } from "@/lib/util/format";
+import { fmtDateTime, fmtDateTimeRange } from "@/lib/util/format";
 import {
   areaIcon,
   areaName,
@@ -95,6 +95,10 @@ export class CardListEventItem extends LitElement {
       : this.context.language.hideChartMarker;
     const isEditing = this.context.editing;
     const isSimple = !annText && !hasRelated;
+    const timeLabel = ev.end_timestamp
+      ? fmtDateTimeRange(ev.timestamp, ev.end_timestamp)
+      : fmtDateTime(ev.timestamp);
+    const tags = Array.isArray(ev.tags) ? ev.tags : [];
 
     return html`
       <div
@@ -165,12 +169,11 @@ export class CardListEventItem extends LitElement {
                   }}
                 >
                   <ha-icon icon="mdi:history"></ha-icon>
-                  <span
-                    class="ev-time-below"
-                    title=${fmtDateTime(ev.timestamp) as string}
-                    >${fmtDateTime(ev.timestamp)}</span
+                  <span class="ev-time-below" title=${timeLabel}
+                    >${timeLabel}</span
                   >
                 </button>
+                ${tags.map((tag) => html`<span class="ev-tag">${tag}</span>`)}
               </div>
             </div>
             ${showActions

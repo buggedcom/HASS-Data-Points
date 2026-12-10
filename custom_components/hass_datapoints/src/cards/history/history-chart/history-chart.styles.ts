@@ -331,6 +331,12 @@ export const styles = `
   .chart-zoom-selection.visible {
     opacity: 1;
   }
+  /* Shift-drag selects a span to label rather than to zoom into. */
+  .chart-zoom-selection.labelling {
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--accent-color, #ff9800) 85%, transparent);
+    background: color-mix(in srgb, var(--accent-color, #ff9800) 16%, transparent);
+  }
   .chart-add-annotation {
     position: absolute;
     width: 24px;
