@@ -41,6 +41,18 @@ describe("annotation-range", () => {
       });
     });
 
+    describe("WHEN the end equals the start", () => {
+      it("THEN it is a point and no end is sent", () => {
+        expect.assertions(1);
+
+        const start = new Date("2026-12-09T17:21");
+
+        expect(
+          resolveRangeDates("2026-12-09T17:21", "2026-12-09T17:21")
+        ).toEqual({ date: start.toISOString() });
+      });
+    });
+
     describe("WHEN the end comes before the start", () => {
       it("THEN the two are swapped", () => {
         expect.assertions(1);

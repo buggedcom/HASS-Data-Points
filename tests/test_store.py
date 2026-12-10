@@ -712,6 +712,20 @@ class DescribeRecordWithOffset:
         assert [e["message"] for e in events] == ["local"]
 
 
+class DescribeRecordZeroLengthRange:
+    @pytest.fixture(autouse=True)
+    def setup(self, mock_store):
+        self.store = mock_store
+
+    async def test_GIVEN_end_equal_to_start_WHEN_recorded_THEN_it_is_a_point(self):
+        event = await self.store.async_record(
+            "instant",
+            date="2026-12-09T17:21:00+00:00",
+            end_date="2026-12-09T17:21:00+00:00",
+        )
+        assert event["end_timestamp"] is None
+
+
 class DescribeAsyncUpdateEventTimeRange:
     @pytest.fixture(autouse=True)
     async def setup(self, mock_store):

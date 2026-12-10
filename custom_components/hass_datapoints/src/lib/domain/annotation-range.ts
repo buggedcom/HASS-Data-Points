@@ -30,8 +30,8 @@ export function parseTagsInput(value: string): string[] {
 
 /**
  * Return ISO start/end strings for a note from two `datetime-local` values.
- * The end is omitted when blank or unparseable; the two are swapped when the
- * end comes first so the range always runs forward.
+ * The end is omitted when blank, unparseable or equal to the start; the two
+ * are swapped when the end comes first so the range always runs forward.
  */
 export function resolveRangeDates(
   startValue: string,
@@ -42,7 +42,9 @@ export function resolveRangeDates(
   if (!start) {
     return end ? { end_date: end.toISOString() } : {};
   }
-  if (!end) {
+  // A range needs some length: the dialog works in whole minutes, so a short
+  // Shift-drag can give the same start and end, which is just a point.
+  if (!end || end.getTime() === start.getTime()) {
     return { date: start.toISOString() };
   }
   const [first, second] =

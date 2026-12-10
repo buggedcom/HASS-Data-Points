@@ -504,7 +504,8 @@ class DatapointsStore:
             if end_dt < start_dt:
                 start_dt, end_dt = end_dt, start_dt
             ts = start_dt.isoformat()
-            end_ts = end_dt.isoformat()
+            # A range of zero length is just a point.
+            end_ts = end_dt.isoformat() if end_dt != start_dt else None
 
         event: dict[str, Any] = {
             "id": str(uuid.uuid4()),
