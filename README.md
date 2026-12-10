@@ -64,7 +64,7 @@ That makes it much easier to investigate heating behavior, energy usage, sensor 
 - Browse, search, edit, delete, and hide datapoints in a dedicated list card
 - Investigate entity history with target rows, per-target analysis options, and date-window comparisons
 - Create chart annotations directly from the chart while exploring data
-- Label a span of time as a tagged range (Shift-drag on the history chart, or `end_date` on the action), shown as a shaded band
+- Label a span of time as a tagged range (Shift-drag on the history chart in single view with a mouse or trackpad, or `end_date` on the action), shown as a shaded band
 - Backend-powered anomaly detection to highlight suspicious behavior, including rate-of-change (`point_to_point`) detection across eight configurable window sizes
 - Anomaly monitors appear as Home Assistant integration devices, enabling automations to trigger when anomalies are detected
 - Compare a current period against saved historical windows to find drift and regressions
