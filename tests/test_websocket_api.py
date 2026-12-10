@@ -274,6 +274,20 @@ class DescribeWsUpdateEvent:
         args = connection.send_error.call_args[0]
         assert args[1] == "not_found"
 
+    async def test_GIVEN_malformed_time_WHEN_updated_THEN_sends_invalid_format_error(
+        self,
+    ):
+        store = MagicMock()
+        store.async_update_event = AsyncMock(side_effect=ValueError("bad time"))
+        hass = _make_hass(store)
+        connection = _make_connection(is_admin=True)
+        msg = {"id": 1, "event_id": "abc", "end_timestamp": "garbage"}
+
+        await ws_update_event(hass, connection, msg)
+
+        connection.send_result.assert_not_called()
+        assert connection.send_error.call_args[0][1] == "invalid_format"
+
     async def test_GIVEN_non_admin_user_WHEN_updated_THEN_raises_unauthorized(self):
         store = MagicMock()
         store.async_update_event = AsyncMock()

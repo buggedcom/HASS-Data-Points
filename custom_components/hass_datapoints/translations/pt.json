@@ -34,6 +34,18 @@
         "color": {
           "name": "Cor",
           "description": "Cor hexadecimal do marcador."
+        },
+        "date": {
+          "name": "Hora de início",
+          "description": "Quando a nota começa. Por omissão, agora. Uma hora sem fuso horário usa o fuso horário do Home Assistant."
+        },
+        "end_date": {
+          "name": "Hora de fim",
+          "description": "Opcional. Se definida, a nota abrange o intervalo desde a hora de início até esta hora."
+        },
+        "tags": {
+          "name": "Etiquetas",
+          "description": "Lista opcional de etiquetas, como máquina da loiça ou roupa."
         }
       }
     }

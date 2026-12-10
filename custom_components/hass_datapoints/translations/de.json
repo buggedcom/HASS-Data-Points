@@ -34,6 +34,18 @@
         "color": {
           "name": "Farbe",
           "description": "Hex-Farbe für die Markierung."
+        },
+        "date": {
+          "name": "Startzeit",
+          "description": "Beginn der Notiz. Standard ist jetzt. Eine Uhrzeit ohne Zeitzone gilt in der Zeitzone von Home Assistant."
+        },
+        "end_date": {
+          "name": "Endzeit",
+          "description": "Optional. Wenn gesetzt, umfasst die Notiz den Zeitraum von der Startzeit bis zu dieser Zeit."
+        },
+        "tags": {
+          "name": "Schlagwörter",
+          "description": "Optionale Liste von Schlagwörtern, z. B. Geschirrspüler oder Wäsche."
         }
       }
     }

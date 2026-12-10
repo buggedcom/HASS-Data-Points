@@ -34,6 +34,18 @@
         "color": {
           "name": "Couleur",
           "description": "Couleur hexadécimale du marqueur."
+        },
+        "date": {
+          "name": "Heure de début",
+          "description": "Début de la note. Par défaut, maintenant. Une heure sans fuseau horaire utilise le fuseau horaire de Home Assistant."
+        },
+        "end_date": {
+          "name": "Heure de fin",
+          "description": "Facultatif. Si défini, la note couvre la période de l'heure de début jusqu'à cette heure."
+        },
+        "tags": {
+          "name": "Étiquettes",
+          "description": "Liste facultative d'étiquettes, par exemple lave-vaisselle ou lessive."
         }
       }
     }

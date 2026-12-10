@@ -110,6 +110,41 @@ describe("list-event-item", () => {
     });
   });
 
+  describe("GIVEN a time-range event with tags", () => {
+    beforeEach(async () => {
+      el = createElement({
+        eventRecord: {
+          id: "evt-range",
+          message: "Dishwasher",
+          annotation: "",
+          icon: "mdi:dishwasher",
+          color: "#ff7043",
+          timestamp: "2026-12-09T23:21:00Z",
+          end_timestamp: "2026-12-09T23:33:00Z",
+          tags: ["dishwasher", "kitchen"],
+          entity_ids: [],
+        },
+      });
+      await el.updateComplete;
+    });
+
+    describe("WHEN rendered", () => {
+      it("THEN the time shows the start and end of the range", () => {
+        expect.assertions(1);
+        const time = el.shadowRoot!.querySelector(".ev-time-below");
+        expect(time?.textContent).toContain(" – ");
+      });
+
+      it("THEN each tag is shown as a pill", () => {
+        expect.assertions(1);
+        const tags = [...el.shadowRoot!.querySelectorAll(".ev-tag")].map(
+          (tag) => tag.textContent
+        );
+        expect(tags).toEqual(["dishwasher", "kitchen"]);
+      });
+    });
+  });
+
   describe("GIVEN the edit action is clicked", () => {
     beforeEach(async () => {
       el = createElement();

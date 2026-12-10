@@ -15,13 +15,16 @@ Use this action wherever you can call a Home Assistant action:
 
 ### Action fields
 
-| Field        | Required | Description                                                                            |
-| ------------ | -------- | -------------------------------------------------------------------------------------- |
-| `message`    | Yes      | Short label shown in lists, chips, chart tooltips, and the logbook.                    |
-| `annotation` | No       | Longer note or context. Defaults to the message when omitted.                          |
-| `entity_ids` | No       | Entities related to the datapoint. These are the most useful links for chart analysis. |
-| `icon`       | No       | MDI icon used for the datapoint marker and related UI.                                 |
-| `color`      | No       | Marker color. Accepts a hex string or an RGB list.                                     |
+| Field        | Required | Description                                                                             |
+| ------------ | -------- | --------------------------------------------------------------------------------------- |
+| `message`    | Yes      | Short label shown in lists, chips, chart tooltips, and the logbook.                     |
+| `annotation` | No       | Longer note or context. Defaults to the message when omitted.                           |
+| `entity_ids` | No       | Entities related to the datapoint. These are the most useful links for chart analysis.  |
+| `icon`       | No       | MDI icon used for the datapoint marker and related UI.                                  |
+| `color`      | No       | Marker color. Accepts a hex string or an RGB list.                                      |
+| `date`       | No       | Start time. Defaults to now. A time without a timezone uses Home Assistant's time zone. |
+| `end_date`   | No       | End time. When set, the datapoint covers a time range and is shaded on charts.          |
+| `tags`       | No       | List of short tags, such as `dishwasher` or `laundry`.                                  |
 
 ### Minimal example
 
@@ -58,6 +61,34 @@ data:
     - 0
     - 0
 ```
+
+### Time-range example
+
+Give an `end_date` to label a span of time instead of a single moment. Ranges are drawn as a shaded band on history and sensor charts, and the logbook shows the end time and tags, for example `Dishwasher (until 14:45) [dishwasher]`.
+
+```yaml
+action: hass_datapoints.record
+data:
+  message: "Dishwasher"
+  date: "2026-01-15T14:00:00+00:00"
+  end_date: "2026-01-15T14:45:00+00:00"
+  entity_ids:
+    - sensor.water_meter
+  tags:
+    - dishwasher
+```
+
+An end before the start is swapped, and an end that cannot be read is ignored, which leaves a single-moment datapoint.
+
+### Labelling a span on the chart
+
+On the history chart, hold **Shift** and drag across the plot. Instead of zooming, the selected span opens the datapoint dialog with the start and end times filled in. Add a message and tags, then save.
+
+Shift-drag works with a mouse or trackpad on the history chart in single view. It is not available in split view or on touch screens, which have no Shift key. There, add the datapoint from the dialog and set its end time, or use the `hass_datapoints.record` action with `end_date`. A selection shorter than a minute is saved as a single moment.
+
+### Labelling past usage with an AI assistant
+
+With the [native MCP tools](./history-and-analysis.md#native-mcp-tools), you can ask about usage after the fact, for example "what used all that water around 2 PM?", or label it straight away: "the water use just now was the dishwasher". The assistant calls `find_usage_bumps`, which returns each burst's start, end, duration and amount (the last 3 hours, most recent first, when you don't name a time). It then records the bump with `record`, passing `date`, `end_date`, your label as the message and a tag, and the entity, and tells you the time span and amount.
 
 ---
 

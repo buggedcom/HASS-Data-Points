@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+from zoneinfo import ZoneInfo
+
 import pytest
+
+from custom_components.hass_datapoints.store import _overlap_where, localize_naive
 
 # ---------------------------------------------------------------------------
 # async_load
@@ -568,3 +572,272 @@ class DescribeMigration:
         await self.store.async_load()
         # Event count must still be 1, not 2
         assert await self.store.async_get_event_count() == 1
+
+
+# ---------------------------------------------------------------------------
+# Time-range notes and tags
+# ---------------------------------------------------------------------------
+
+
+class DescribeAsyncRecordTimeRange:
+    @pytest.fixture(autouse=True)
+    def setup(self, mock_store):
+        self.store = mock_store
+
+    async def test_GIVEN_start_and_end_WHEN_recorded_THEN_both_are_stored_in_utc(
+        self,
+    ):
+        event = await self.store.async_record(
+            "Dishwasher",
+            date="2026-12-09T17:21:00+01:00",
+            end_date="2026-12-09T17:33:00+01:00",
+        )
+        assert event["timestamp"] == "2026-12-09T16:21:00+00:00"
+        assert event["end_timestamp"] == "2026-12-09T16:33:00+00:00"
+
+    async def test_GIVEN_end_before_start_WHEN_recorded_THEN_ends_are_swapped(self):
+        event = await self.store.async_record(
+            "Backwards",
+            date="2026-12-09T23:33:00+00:00",
+            end_date="2026-12-09T23:21:00+00:00",
+        )
+        assert event["timestamp"] == "2026-12-09T23:21:00+00:00"
+        assert event["end_timestamp"] == "2026-12-09T23:33:00+00:00"
+
+    async def test_GIVEN_invalid_end_WHEN_recorded_THEN_note_stays_a_point(self):
+        event = await self.store.async_record(
+            "Point", date="2026-12-09T23:21:00+00:00", end_date="not a date"
+        )
+        assert event["end_timestamp"] is None
+
+    async def test_GIVEN_no_end_WHEN_recorded_THEN_end_timestamp_is_none_and_tags_empty(
+        self,
+    ):
+        event = await self.store.async_record("Point")
+        assert event["end_timestamp"] is None
+        assert event["tags"] == []
+
+    async def test_GIVEN_messy_tags_WHEN_recorded_THEN_tags_are_trimmed_and_deduplicated(
+        self,
+    ):
+        event = await self.store.async_record(
+            "Tagged", tags=[" laundry ", "Laundry", "", "dryer"]
+        )
+        assert event["tags"] == ["laundry", "dryer"]
+
+    async def test_GIVEN_range_with_tags_WHEN_read_back_THEN_round_trips(self):
+        await self.store.async_record(
+            "Dishwasher",
+            date="2026-12-09T23:21:00+00:00",
+            end_date="2026-12-09T23:33:00+00:00",
+            tags=["dishwasher"],
+        )
+        (event,) = await self.store.async_get_events()
+        assert event["end_timestamp"] == "2026-12-09T23:33:00+00:00"
+        assert event["tags"] == ["dishwasher"]
+
+
+class DescribeGetEventsOverlappingRange:
+    @pytest.fixture(autouse=True)
+    async def setup(self, mock_store):
+        self.store = mock_store
+        await self.store.async_record(
+            "range",
+            date="2026-12-09T10:00:00+00:00",
+            end_date="2026-12-09T12:00:00+00:00",
+        )
+
+    async def test_GIVEN_range_starting_before_window_WHEN_queried_THEN_it_is_included(
+        self,
+    ):
+        events = await self.store.async_get_events(
+            start="2026-12-09T11:00:00+00:00", end="2026-12-09T13:00:00+00:00"
+        )
+        assert [e["message"] for e in events] == ["range"]
+
+    async def test_GIVEN_range_ending_before_window_WHEN_queried_THEN_it_is_excluded(
+        self,
+    ):
+        events = await self.store.async_get_events(
+            start="2026-12-09T12:30:00+00:00", end="2026-12-09T13:00:00+00:00"
+        )
+        assert events == []
+
+    async def test_GIVEN_range_started_before_window_WHEN_counted_THEN_it_is_not_counted(
+        self,
+    ):
+        count = await self.store.async_get_events_count_in_range(
+            "2026-12-09T11:00:00+00:00", "2026-12-09T13:00:00+00:00"
+        )
+        assert count == 0
+
+    async def test_GIVEN_range_starting_in_window_WHEN_counted_THEN_it_is_counted(
+        self,
+    ):
+        count = await self.store.async_get_events_count_in_range(
+            "2026-12-09T09:00:00+00:00", "2026-12-09T11:00:00+00:00"
+        )
+        assert count == 1
+
+    def test_GIVEN_window_start_WHEN_overlap_query_planned_THEN_it_uses_both_indexes(
+        self,
+    ):
+        where, params = _overlap_where("2026-12-09T11:00:00+00:00", None)
+        plan = self.store._event_db._conn.execute(
+            f"EXPLAIN QUERY PLAN SELECT * FROM events {where}", params
+        ).fetchall()
+        details = " ".join(row[-1] for row in plan)
+        assert "idx_events_end_timestamp" in details
+        assert "SCAN events" not in details
+
+
+class DescribeRecordWithOffset:
+    @pytest.fixture(autouse=True)
+    def setup(self, mock_store):
+        self.store = mock_store
+
+    async def test_GIVEN_point_with_local_offset_WHEN_recorded_THEN_stored_in_utc(
+        self,
+    ):
+        event = await self.store.async_record("local", date="2026-12-09T17:21:00+01:00")
+        assert event["timestamp"] == "2026-12-09T16:21:00+00:00"
+
+    async def test_GIVEN_point_with_local_offset_WHEN_utc_window_queried_THEN_it_is_found(
+        self,
+    ):
+        await self.store.async_record("local", date="2026-12-09T17:21:00+01:00")
+        events = await self.store.async_get_events(
+            start="2026-12-09T16:00:00.000Z", end="2026-12-09T17:00:00.000Z"
+        )
+        assert [e["message"] for e in events] == ["local"]
+
+
+class DescribeRecordZeroLengthRange:
+    @pytest.fixture(autouse=True)
+    def setup(self, mock_store):
+        self.store = mock_store
+
+    async def test_GIVEN_end_equal_to_start_WHEN_recorded_THEN_it_is_a_point(self):
+        event = await self.store.async_record(
+            "instant",
+            date="2026-12-09T17:21:00+00:00",
+            end_date="2026-12-09T17:21:00+00:00",
+        )
+        assert event["end_timestamp"] is None
+
+
+class DescribeAsyncUpdateEventTimeRange:
+    @pytest.fixture(autouse=True)
+    async def setup(self, mock_store):
+        self.store = mock_store
+        self.event = await self.store.async_record(
+            "Dishwasher", date="2026-12-09T23:21:00+00:00"
+        )
+
+    async def test_GIVEN_point_note_WHEN_end_set_THEN_becomes_a_range(self):
+        updated = await self.store.async_update_event(
+            self.event["id"], end_timestamp="2026-12-09T23:33:00+00:00"
+        )
+        assert updated["timestamp"] == "2026-12-09T23:21:00+00:00"
+        assert updated["end_timestamp"] == "2026-12-09T23:33:00+00:00"
+
+    async def test_GIVEN_range_note_WHEN_end_cleared_THEN_becomes_a_point(self):
+        await self.store.async_update_event(
+            self.event["id"], end_timestamp="2026-12-09T23:33:00+00:00"
+        )
+        updated = await self.store.async_update_event(self.event["id"], clear_end=True)
+        assert updated["end_timestamp"] is None
+
+    async def test_GIVEN_range_note_WHEN_start_moved_past_end_THEN_ends_are_swapped(
+        self,
+    ):
+        await self.store.async_update_event(
+            self.event["id"], end_timestamp="2026-12-09T23:33:00+00:00"
+        )
+        updated = await self.store.async_update_event(
+            self.event["id"], timestamp="2026-12-09T23:40:00+00:00"
+        )
+        assert updated["timestamp"] == "2026-12-09T23:33:00+00:00"
+        assert updated["end_timestamp"] == "2026-12-09T23:40:00+00:00"
+
+    async def test_GIVEN_range_note_WHEN_end_is_malformed_THEN_update_is_refused(
+        self,
+    ):
+        await self.store.async_update_event(
+            self.event["id"], end_timestamp="2026-12-09T23:33:00+00:00"
+        )
+        with pytest.raises(ValueError, match="end_timestamp"):
+            await self.store.async_update_event(
+                self.event["id"], end_timestamp="garbage"
+            )
+        (event,) = await self.store.async_get_events()
+        assert event["end_timestamp"] == "2026-12-09T23:33:00+00:00"
+
+    async def test_GIVEN_note_WHEN_start_is_malformed_THEN_update_is_refused(self):
+        with pytest.raises(ValueError, match="timestamp"):
+            await self.store.async_update_event(self.event["id"], timestamp="soon")
+
+    async def test_GIVEN_note_WHEN_tags_updated_THEN_tags_are_normalised(self):
+        updated = await self.store.async_update_event(
+            self.event["id"], tags=["laundry", "LAUNDRY", " dryer "]
+        )
+        assert updated["tags"] == ["laundry", "dryer"]
+
+    async def test_GIVEN_unknown_id_WHEN_end_set_THEN_returns_none(self):
+        updated = await self.store.async_update_event(
+            "missing", end_timestamp="2026-12-09T23:33:00+00:00"
+        )
+        assert updated is None
+
+
+class DescribeSchemaUpgrade:
+    def test_GIVEN_database_with_original_schema_WHEN_opened_THEN_new_columns_are_added(
+        self, tmp_path
+    ):
+        import sqlite3  # noqa: PLC0415
+
+        from custom_components.hass_datapoints.store import _EventDb  # noqa: PLC0415
+
+        path = str(tmp_path / "old.db")
+        conn = sqlite3.connect(path)
+        conn.execute(
+            "CREATE TABLE events (id TEXT PRIMARY KEY, timestamp TEXT NOT NULL, "
+            "message TEXT NOT NULL, annotation TEXT NOT NULL DEFAULT '', "
+            "entity_ids TEXT NOT NULL DEFAULT '[]', device_ids TEXT NOT NULL DEFAULT '[]', "
+            "area_ids TEXT NOT NULL DEFAULT '[]', label_ids TEXT NOT NULL DEFAULT '[]', "
+            "icon TEXT NOT NULL DEFAULT 'mdi:bookmark', color TEXT NOT NULL DEFAULT '#03a9f4', "
+            "dev INTEGER NOT NULL DEFAULT 0, automation_id TEXT)"
+        )
+        conn.execute(
+            "INSERT INTO events (id, timestamp, message) "
+            "VALUES ('old', '2024-01-01T00:00:00+00:00', 'kept')"
+        )
+        conn.commit()
+        conn.close()
+
+        db = _EventDb(path)
+        event = db.get_by_id("old")
+        db.close()
+
+        assert event["message"] == "kept"
+        assert event["end_timestamp"] is None
+        assert event["tags"] == []
+
+
+class DescribeLocalizeNaive:
+    def test_GIVEN_naive_picker_value_WHEN_localized_THEN_home_time_zone_is_applied(
+        self,
+    ):
+        value = localize_naive("2026-12-09 17:21:00", ZoneInfo("Europe/Berlin"))
+        assert value == "2026-12-09T17:21:00+01:00"
+
+    def test_GIVEN_value_with_offset_WHEN_localized_THEN_it_is_unchanged(self):
+        value = localize_naive("2026-12-09T17:21:00+05:30", ZoneInfo("Europe/Berlin"))
+        assert value == "2026-12-09T17:21:00+05:30"
+
+    def test_GIVEN_missing_or_unparseable_value_WHEN_localized_THEN_it_is_unchanged(
+        self,
+    ):
+        zone = ZoneInfo("Europe/Berlin")
+        assert localize_naive(None, zone) is None
+        assert localize_naive("soon", zone) == "soon"

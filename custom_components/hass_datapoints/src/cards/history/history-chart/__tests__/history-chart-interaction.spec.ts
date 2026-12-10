@@ -198,6 +198,76 @@ describe("history-chart interaction layer", () => {
     });
   });
 
+  describe("GIVEN a single-canvas chart with zoom and range labelling attached", () => {
+    function attachZoom() {
+      const canvas = createCanvas();
+      const renderer = createRenderer();
+      const onZoom = vi.fn();
+      const onRangeSelect = vi.fn();
+      attachLineChartRangeZoom(el, canvas, renderer, 0, 100, {
+        onZoom,
+        onRangeSelect,
+      });
+      return { canvas, onZoom, onRangeSelect };
+    }
+
+    function drag(canvas: HTMLCanvasElement, shiftKey: boolean) {
+      canvas.dispatchEvent(
+        new PointerEvent("pointerdown", {
+          pointerId: 1,
+          button: 0,
+          clientX: 110,
+          clientY: 80,
+          shiftKey,
+        })
+      );
+      window.dispatchEvent(
+        new PointerEvent("pointermove", {
+          pointerId: 1,
+          clientX: 290,
+          clientY: 80,
+          shiftKey,
+        })
+      );
+      window.dispatchEvent(
+        new PointerEvent("pointerup", {
+          pointerId: 1,
+          clientX: 290,
+          clientY: 80,
+          shiftKey,
+        })
+      );
+    }
+
+    describe("WHEN the user drags across the plot with Shift held", () => {
+      it("THEN the span is handed to the range-select handler instead of zooming", () => {
+        expect.assertions(3);
+        const { canvas, onZoom, onRangeSelect } = attachZoom();
+
+        drag(canvas, true);
+
+        expect(onZoom).not.toHaveBeenCalled();
+        expect(onRangeSelect).toHaveBeenCalledTimes(1);
+        expect(onRangeSelect).toHaveBeenCalledWith({
+          startTime: 25,
+          endTime: 75,
+        });
+      });
+    });
+
+    describe("WHEN the user drags across the plot without Shift", () => {
+      it("THEN it zooms as before", () => {
+        expect.assertions(2);
+        const { canvas, onZoom, onRangeSelect } = attachZoom();
+
+        drag(canvas, false);
+
+        expect(onRangeSelect).not.toHaveBeenCalled();
+        expect(onZoom).toHaveBeenCalledWith({ startTime: 25, endTime: 75 });
+      });
+    });
+  });
+
   describe("GIVEN a split-view chart with hover attached", () => {
     function attachSplit() {
       const renderer = createRenderer();

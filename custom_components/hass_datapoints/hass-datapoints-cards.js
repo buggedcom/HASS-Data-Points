@@ -2222,10 +2222,10 @@
 	];
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/action/i18n/fi.ts
-	var fi_exports$32 = /* @__PURE__ */ __exportAll({ translations: () => translations$191 });
-	var translations$191;
-	var init_fi$32 = __esmMin((() => {
-		translations$191 = {
+	var fi_exports$33 = /* @__PURE__ */ __exportAll({ translations: () => translations$197 });
+	var translations$197;
+	var init_fi$33 = __esmMin((() => {
+		translations$197 = {
 			General: "Yleiset",
 			"Related items": "Liittyvät kohteet",
 			"Datapoint Appearance": "Datapisteen ulkoasu",
@@ -2242,10 +2242,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/history/history-chart/i18n/fi.ts
-	var fi_exports$31 = /* @__PURE__ */ __exportAll({ translations: () => translations$190 });
-	var translations$190;
-	var init_fi$31 = __esmMin((() => {
-		translations$190 = {
+	var fi_exports$32 = /* @__PURE__ */ __exportAll({ translations: () => translations$196 });
+	var translations$196;
+	var init_fi$32 = __esmMin((() => {
+		translations$196 = {
 			"Date window:": "Aikaikkuna:",
 			"Actual:": "Todellinen:",
 			"Anomaly detection timed out for part of this chart.": "Poikkeamien tunnistus aikakatkaistiin osalle tästä kaaviosta.",
@@ -2256,10 +2256,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/history/i18n/fi.ts
-	var fi_exports$30 = /* @__PURE__ */ __exportAll({ translations: () => translations$189 });
-	var translations$189;
-	var init_fi$30 = __esmMin((() => {
-		translations$189 = {
+	var fi_exports$31 = /* @__PURE__ */ __exportAll({ translations: () => translations$195 });
+	var translations$195;
+	var init_fi$31 = __esmMin((() => {
+		translations$195 = {
 			General: "Yleiset",
 			Entity: "Entiteetti",
 			"Multiple entities": "Useita entiteettejä",
@@ -2276,10 +2276,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/list/i18n/fi.ts
-	var fi_exports$29 = /* @__PURE__ */ __exportAll({ translations: () => translations$188 });
-	var translations$188;
-	var init_fi$29 = __esmMin((() => {
-		translations$188 = {
+	var fi_exports$30 = /* @__PURE__ */ __exportAll({ translations: () => translations$194 });
+	var translations$194;
+	var init_fi$30 = __esmMin((() => {
+		translations$194 = {
 			"Search datapoints…": "Hae datapisteitä…",
 			"Delete record": "Poista tietue",
 			Delete: "Poista",
@@ -2297,10 +2297,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/quick/i18n/fi.ts
-	var fi_exports$28 = /* @__PURE__ */ __exportAll({ translations: () => translations$187 });
-	var translations$187;
-	var init_fi$28 = __esmMin((() => {
-		translations$187 = {
+	var fi_exports$29 = /* @__PURE__ */ __exportAll({ translations: () => translations$193 });
+	var translations$193;
+	var init_fi$29 = __esmMin((() => {
+		translations$193 = {
 			General: "Yleiset",
 			"Icon & colour": "Kuvake ja väri",
 			"Related items": "Liittyvät kohteet",
@@ -2318,10 +2318,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/sensor/i18n/fi.ts
-	var fi_exports$27 = /* @__PURE__ */ __exportAll({ translations: () => translations$186 });
-	var translations$186;
-	var init_fi$27 = __esmMin((() => {
-		translations$186 = {
+	var fi_exports$28 = /* @__PURE__ */ __exportAll({ translations: () => translations$192 });
+	var translations$192;
+	var init_fi$28 = __esmMin((() => {
+		translations$192 = {
 			Entity: "Entiteetti",
 			Display: "Näyttö",
 			"Records list": "Tietueiden luettelo",
@@ -2340,11 +2340,24 @@
 		};
 	}));
 	//#endregion
+	//#region custom_components/hass_datapoints/src/components/annotation-dialog/i18n/fi.ts
+	var fi_exports$27 = /* @__PURE__ */ __exportAll({ translations: () => translations$191 });
+	var translations$191;
+	var init_fi$27 = __esmMin((() => {
+		translations$191 = {
+			"End time": "Päättymisaika",
+			"Optional. Set it to cover a span of time, shown as a shaded band.": "Valinnainen. Aseta kattamaan aikaväli, joka näytetään varjostettuna kaistana.",
+			Tags: "Tunnisteet",
+			"Optional. Separate tags with commas.": "Valinnainen. Erota tunnisteet pilkuilla.",
+			"dishwasher, laundry": "astianpesukone, pyykki"
+		};
+	}));
+	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/chart/i18n/fi.ts
-	var fi_exports$26 = /* @__PURE__ */ __exportAll({ translations: () => translations$185 });
-	var translations$185;
+	var fi_exports$26 = /* @__PURE__ */ __exportAll({ translations: () => translations$190 });
+	var translations$190;
 	var init_fi$26 = __esmMin((() => {
-		translations$185 = {
+		translations$190 = {
 			"Add datapoint at {0}": "Lisää datapiste klo {0}",
 			Pinned: "Kiinnitetty",
 			"Unpin tooltip": "Irrota työkaluvihje",
@@ -2382,10 +2395,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/domain/i18n/fi.ts
-	var fi_exports$25 = /* @__PURE__ */ __exportAll({ translations: () => translations$184 });
-	var translations$184;
+	var fi_exports$25 = /* @__PURE__ */ __exportAll({ translations: () => translations$189 });
+	var translations$189;
 	var init_fi$25 = __esmMin((() => {
-		translations$184 = {
+		translations$189 = {
 			"Previous period": "Edellinen jakso",
 			"Next period": "Seuraava jakso",
 			"2 periods back": "2 jaksoa taaksepäin",
@@ -2406,10 +2419,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/ha/i18n/fi.ts
-	var fi_exports$24 = /* @__PURE__ */ __exportAll({ translations: () => translations$183 });
-	var translations$183;
+	var fi_exports$24 = /* @__PURE__ */ __exportAll({ translations: () => translations$188 });
+	var translations$188;
 	var init_fi$24 = __esmMin((() => {
-		translations$183 = {
+		translations$188 = {
 			"Confirm delete": "Vahvista poisto",
 			"Are you sure you want to delete this item?": "Oletko varma, että haluat poistaa tämän kohteen?",
 			Cancel: "Peruuta",
@@ -2424,10 +2437,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/history-page/i18n/fi.ts
-	var fi_exports$23 = /* @__PURE__ */ __exportAll({ translations: () => translations$182 });
-	var translations$182;
+	var fi_exports$23 = /* @__PURE__ */ __exportAll({ translations: () => translations$187 });
+	var translations$187;
 	var init_fi$23 = __esmMin((() => {
-		translations$182 = {
+		translations$187 = {
 			"entity_id={0}": "entity_id={0}",
 			"device_id={0}": "device_id={0}",
 			"area_id={0}": "area_id={0}",
@@ -2525,20 +2538,20 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/timeline/i18n/fi.ts
-	var fi_exports$22 = /* @__PURE__ */ __exportAll({ translations: () => translations$181 });
-	var translations$181;
+	var fi_exports$22 = /* @__PURE__ */ __exportAll({ translations: () => translations$186 });
+	var translations$186;
 	var init_fi$22 = __esmMin((() => {
-		translations$181 = {
+		translations$186 = {
 			Wk: "Vk",
 			"Week of": "Viikko"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-aggregate-group/i18n/fi.ts
-	var fi_exports$21 = /* @__PURE__ */ __exportAll({ translations: () => translations$180 });
-	var translations$180;
+	var fi_exports$21 = /* @__PURE__ */ __exportAll({ translations: () => translations$185 });
+	var translations$185;
 	var init_fi$21 = __esmMin((() => {
-		translations$180 = {
+		translations$185 = {
 			"Aggregate series": "Koosteet",
 			"Count changes to a state": "Laske muutokset tilaan",
 			"Count all state changes": "Laske kaikki tilamuutokset",
@@ -2583,10 +2596,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-anomaly-group/i18n/fi.ts
-	var fi_exports$20 = /* @__PURE__ */ __exportAll({ translations: () => translations$179 });
-	var translations$179;
+	var fi_exports$20 = /* @__PURE__ */ __exportAll({ translations: () => translations$184 });
+	var translations$184;
 	var init_fi$20 = __esmMin((() => {
-		translations$179 = {
+		translations$184 = {
 			Direction: "Suunta",
 			Both: "Molemmat",
 			Above: "Yläpuolella",
@@ -2634,10 +2647,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-delta-group/i18n/fi.ts
-	var fi_exports$19 = /* @__PURE__ */ __exportAll({ translations: () => translations$178 });
-	var translations$178;
+	var fi_exports$19 = /* @__PURE__ */ __exportAll({ translations: () => translations$183 });
+	var translations$183;
 	var init_fi$19 = __esmMin((() => {
-		translations$178 = {
+		translations$183 = {
 			"Show delta vs selected date window": "Näytä delta vs. valittu aikaikkuna",
 			"Select a date window tab to enable delta analysis.": "Valitse aikaikkuna-välilehti ottaaksesi delta-analyysin käyttöön.",
 			"Show delta in tooltip": "Näytä delta työkaluvihjeessä",
@@ -2646,10 +2659,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-rate-group/i18n/fi.ts
-	var fi_exports$18 = /* @__PURE__ */ __exportAll({ translations: () => translations$177 });
-	var translations$177;
+	var fi_exports$18 = /* @__PURE__ */ __exportAll({ translations: () => translations$182 });
+	var translations$182;
 	var init_fi$18 = __esmMin((() => {
-		translations$177 = {
+		translations$182 = {
 			"Show rate of change": "Näytä muutosnopeus",
 			"Show rate of change crosshairs": "Näytä muutosnopeuden tähtäin",
 			"Rate window": "Muutosikkuna",
@@ -2661,10 +2674,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-sample-group/i18n/fi.ts
-	var fi_exports$17 = /* @__PURE__ */ __exportAll({ translations: () => translations$176 });
-	var translations$176;
+	var fi_exports$17 = /* @__PURE__ */ __exportAll({ translations: () => translations$181 });
+	var translations$181;
 	var init_fi$17 = __esmMin((() => {
-		translations$176 = {
+		translations$181 = {
 			Downsampling: "Alasnäytteistys",
 			Interval: "Väli",
 			Aggregate: "Kooste",
@@ -2696,20 +2709,20 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-summary-group/i18n/fi.ts
-	var fi_exports$16 = /* @__PURE__ */ __exportAll({ translations: () => translations$175 });
-	var translations$175;
+	var fi_exports$16 = /* @__PURE__ */ __exportAll({ translations: () => translations$180 });
+	var translations$180;
 	var init_fi$16 = __esmMin((() => {
-		translations$175 = {
+		translations$180 = {
 			"Show min / max / mean": "Näytä min / max / keskiarvo",
 			"Show range shading": "Näytä aluevarjostus"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-threshold-group/i18n/fi.ts
-	var fi_exports$15 = /* @__PURE__ */ __exportAll({ translations: () => translations$174 });
-	var translations$174;
+	var fi_exports$15 = /* @__PURE__ */ __exportAll({ translations: () => translations$179 });
+	var translations$179;
 	var init_fi$15 = __esmMin((() => {
-		translations$174 = {
+		translations$179 = {
 			"Show threshold analysis": "Näytä kynnysanalyysi",
 			"Shade threshold area": "Varjosta kynnysalue",
 			Threshold: "Kynnys",
@@ -2720,10 +2733,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-trend-group/i18n/fi.ts
-	var fi_exports$14 = /* @__PURE__ */ __exportAll({ translations: () => translations$173 });
-	var translations$173;
+	var fi_exports$14 = /* @__PURE__ */ __exportAll({ translations: () => translations$178 });
+	var translations$178;
 	var init_fi$14 = __esmMin((() => {
-		translations$173 = {
+		translations$178 = {
 			"Show trend lines": "Näytä trendiviivat",
 			"Show trend crosshairs": "Näytä trenditähtäin",
 			"Trend method": "Trendimenetelmä",
@@ -2741,10 +2754,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/anomaly-monitor-wizard/i18n/fi.ts
-	var fi_exports$13 = /* @__PURE__ */ __exportAll({ translations: () => translations$172 });
-	var translations$172;
+	var fi_exports$13 = /* @__PURE__ */ __exportAll({ translations: () => translations$177 });
+	var translations$177;
 	var init_fi$13 = __esmMin((() => {
-		translations$172 = {
+		translations$177 = {
 			"Add all series from chart": "Lisää kaikki sarjat kaaviosta",
 			"Add from current chart": "Lisää nykyisestä kaaviosta",
 			"Create anomaly monitor": "Luo poikkeamamonitori",
@@ -2754,10 +2767,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/anomaly-monitors-panel/i18n/fi.ts
-	var fi_exports$12 = /* @__PURE__ */ __exportAll({ translations: () => translations$171 });
-	var translations$171;
+	var fi_exports$12 = /* @__PURE__ */ __exportAll({ translations: () => translations$176 });
+	var translations$176;
 	var init_fi$12 = __esmMin((() => {
-		translations$171 = {
+		translations$176 = {
 			Unverified: "Vahvistamaton",
 			Retry: "Yritä uudelleen",
 			"Anomaly activity timed out.": "Poikkeama-aktiivisuuden haku aikakatkaistiin.",
@@ -2778,20 +2791,20 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/comparison-tab-rail/i18n/fi.ts
-	var fi_exports$11 = /* @__PURE__ */ __exportAll({ translations: () => translations$170 });
-	var translations$170;
+	var fi_exports$11 = /* @__PURE__ */ __exportAll({ translations: () => translations$175 });
+	var translations$175;
 	var init_fi$11 = __esmMin((() => {
-		translations$170 = {
+		translations$175 = {
 			"Add date window": "Lisää aikaikkuna",
 			"No data yet for this period": "Tälle jaksolle ei ole vielä tietoja"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/date-window-dialog/i18n/fi.ts
-	var fi_exports$10 = /* @__PURE__ */ __exportAll({ translations: () => translations$169 });
-	var translations$169;
+	var fi_exports$10 = /* @__PURE__ */ __exportAll({ translations: () => translations$174 });
+	var translations$174;
 	var init_fi$10 = __esmMin((() => {
-		translations$169 = {
+		translations$174 = {
 			Name: "Nimi",
 			Start: "Alku",
 			End: "Loppu",
@@ -2818,10 +2831,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/sidebar-options/sections/i18n/fi.ts
-	var fi_exports$9 = /* @__PURE__ */ __exportAll({ translations: () => translations$168 });
-	var translations$168;
+	var fi_exports$9 = /* @__PURE__ */ __exportAll({ translations: () => translations$173 });
+	var translations$173;
 	var init_fi$9 = __esmMin((() => {
-		translations$168 = {
+		translations$173 = {
 			Datapoints: "Datapisteet",
 			"Choose which annotation datapoints appear on the chart.": "Valitse, mitkä huomautusten datapisteet näkyvät kaaviossa.",
 			"Linked to selected targets": "Linkitetty valittuihin kohteisiin",
@@ -2831,10 +2844,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/target-row/i18n/fi.ts
-	var fi_exports$8 = /* @__PURE__ */ __exportAll({ translations: () => translations$167 });
-	var translations$167;
+	var fi_exports$8 = /* @__PURE__ */ __exportAll({ translations: () => translations$172 });
+	var translations$172;
 	var init_fi$8 = __esmMin((() => {
-		translations$167 = {
+		translations$172 = {
 			"Analysis configured": "Analyysi määritetty",
 			"Configure analysis": "Määritä analyysi",
 			"Stepped series": "Porrastettu sarja",
@@ -2846,17 +2859,17 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/target-row-list/i18n/fi.ts
-	var fi_exports$7 = /* @__PURE__ */ __exportAll({ translations: () => translations$166 });
-	var translations$166;
+	var fi_exports$7 = /* @__PURE__ */ __exportAll({ translations: () => translations$171 });
+	var translations$171;
 	var init_fi$7 = __esmMin((() => {
-		translations$166 = {};
+		translations$171 = {};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/ai-query-brief-dialog/i18n/fi.ts
-	var fi_exports$6 = /* @__PURE__ */ __exportAll({ translations: () => translations$165 });
-	var translations$165;
+	var fi_exports$6 = /* @__PURE__ */ __exportAll({ translations: () => translations$170 });
+	var translations$170;
 	var init_fi$6 = __esmMin((() => {
-		translations$165 = {
+		translations$170 = {
 			"AI query brief": "AI-kyselytiivistelma",
 			"This brief is intended for another AI to fetch raw Home Assistant history and hass_datapoints anomaly details. Review it, then copy it into your AI tool of choice.": "Tama tiivistelma on tarkoitettu toiselle AI:lle Home Assistantin raakadat historian ja hass_datapointsin poikkeamien lisatietojen hakemista varten. Tarkista se ja kopioi sitten haluamaasi AI-tyokaluun.",
 			"Copy-ready brief": "Kopiointivalmis tiivistelma",
@@ -2868,10 +2881,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/history-targets/i18n/fi.ts
-	var fi_exports$5 = /* @__PURE__ */ __exportAll({ translations: () => translations$164 });
-	var translations$164;
+	var fi_exports$5 = /* @__PURE__ */ __exportAll({ translations: () => translations$169 });
+	var translations$169;
 	var init_fi$5 = __esmMin((() => {
-		translations$164 = {
+		translations$169 = {
 			Targets: "Kohteet",
 			"Each row controls one chart series.": "Jokainen rivi ohjaa yhtä kaaviosarjaa.",
 			"Add target": "Lisää kohde",
@@ -2880,10 +2893,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/panel-shell/i18n/fi.ts
-	var fi_exports$4 = /* @__PURE__ */ __exportAll({ translations: () => translations$163 });
-	var translations$163;
+	var fi_exports$4 = /* @__PURE__ */ __exportAll({ translations: () => translations$168 });
+	var translations$168;
 	var init_fi$4 = __esmMin((() => {
-		translations$163 = {
+		translations$168 = {
 			"Loading Datapoints…": "Ladataan Datapoints…",
 			Datapoints: "Datapoints",
 			"Page options": "Sivun asetukset",
@@ -2898,10 +2911,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/range-toolbar/i18n/fi.ts
-	var fi_exports$3 = /* @__PURE__ */ __exportAll({ translations: () => translations$162 });
-	var translations$162;
+	var fi_exports$3 = /* @__PURE__ */ __exportAll({ translations: () => translations$167 });
+	var translations$167;
 	var init_fi$3 = __esmMin((() => {
-		translations$162 = {
+		translations$167 = {
 			"Toggle sidebar": "Vaihda sivupalkki",
 			Start: "Alku",
 			End: "Loppu",
@@ -2926,26 +2939,27 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/series-preview-dialog/i18n/fi.ts
-	var fi_exports$2 = /* @__PURE__ */ __exportAll({ translations: () => translations$161 });
-	var translations$161;
+	var fi_exports$2 = /* @__PURE__ */ __exportAll({ translations: () => translations$166 });
+	var translations$166;
 	var init_fi$2 = __esmMin((() => {
-		translations$161 = {
+		translations$166 = {
 			Close: "Sulje",
 			"Open in chart": "Avaa kaaviossa"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/i18n/fi.ts
-	var fi_exports$1 = /* @__PURE__ */ __exportAll({ translations: () => translations$160 });
-	var translations$160;
+	var fi_exports$1 = /* @__PURE__ */ __exportAll({ translations: () => translations$165 });
+	var translations$165;
 	var init_fi$1 = __esmMin((() => {
-		translations$160 = { "Selected range": "Valittu aikaväli" };
+		translations$165 = { "Selected range": "Valittu aikaväli" };
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/i18n/locales/fi.ts
 	var fi_exports = /* @__PURE__ */ __exportAll({ templates: () => templates$5 });
 	var modules$5, merged$5, templates$5;
 	var init_fi = __esmMin((() => {
+		init_fi$33();
 		init_fi$32();
 		init_fi$31();
 		init_fi$30();
@@ -2979,12 +2993,13 @@
 		init_fi$2();
 		init_fi$1();
 		modules$5 = /* #__PURE__ */ Object.assign({
-			"../../../cards/action/i18n/fi.ts": fi_exports$32,
-			"../../../cards/history/history-chart/i18n/fi.ts": fi_exports$31,
-			"../../../cards/history/i18n/fi.ts": fi_exports$30,
-			"../../../cards/list/i18n/fi.ts": fi_exports$29,
-			"../../../cards/quick/i18n/fi.ts": fi_exports$28,
-			"../../../cards/sensor/i18n/fi.ts": fi_exports$27,
+			"../../../cards/action/i18n/fi.ts": fi_exports$33,
+			"../../../cards/history/history-chart/i18n/fi.ts": fi_exports$32,
+			"../../../cards/history/i18n/fi.ts": fi_exports$31,
+			"../../../cards/list/i18n/fi.ts": fi_exports$30,
+			"../../../cards/quick/i18n/fi.ts": fi_exports$29,
+			"../../../cards/sensor/i18n/fi.ts": fi_exports$28,
+			"../../../components/annotation-dialog/i18n/fi.ts": fi_exports$27,
 			"../../chart/i18n/fi.ts": fi_exports$26,
 			"../../domain/i18n/fi.ts": fi_exports$25,
 			"../../ha/i18n/fi.ts": fi_exports$24,
@@ -3018,10 +3033,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/action/i18n/fr.ts
-	var fr_exports$32 = /* @__PURE__ */ __exportAll({ translations: () => translations$159 });
-	var translations$159;
-	var init_fr$32 = __esmMin((() => {
-		translations$159 = {
+	var fr_exports$33 = /* @__PURE__ */ __exportAll({ translations: () => translations$164 });
+	var translations$164;
+	var init_fr$33 = __esmMin((() => {
+		translations$164 = {
 			General: "Général",
 			"Related items": "Éléments liés",
 			"Datapoint Appearance": "Apparence du point de données",
@@ -3038,10 +3053,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/history/history-chart/i18n/fr.ts
-	var fr_exports$31 = /* @__PURE__ */ __exportAll({ translations: () => translations$158 });
-	var translations$158;
-	var init_fr$31 = __esmMin((() => {
-		translations$158 = {
+	var fr_exports$32 = /* @__PURE__ */ __exportAll({ translations: () => translations$163 });
+	var translations$163;
+	var init_fr$32 = __esmMin((() => {
+		translations$163 = {
 			"Date window:": "Fenêtre de dates :",
 			"Actual:": "Réel :",
 			"Anomaly detection timed out for part of this chart.": "La détection d’anomalies a expiré pour une partie de ce graphique.",
@@ -3052,10 +3067,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/history/i18n/fr.ts
-	var fr_exports$30 = /* @__PURE__ */ __exportAll({ translations: () => translations$157 });
-	var translations$157;
-	var init_fr$30 = __esmMin((() => {
-		translations$157 = {
+	var fr_exports$31 = /* @__PURE__ */ __exportAll({ translations: () => translations$162 });
+	var translations$162;
+	var init_fr$31 = __esmMin((() => {
+		translations$162 = {
 			General: "Général",
 			Entity: "Entité",
 			"Multiple entities": "Plusieurs entités",
@@ -3072,10 +3087,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/list/i18n/fr.ts
-	var fr_exports$29 = /* @__PURE__ */ __exportAll({ translations: () => translations$156 });
-	var translations$156;
-	var init_fr$29 = __esmMin((() => {
-		translations$156 = {
+	var fr_exports$30 = /* @__PURE__ */ __exportAll({ translations: () => translations$161 });
+	var translations$161;
+	var init_fr$30 = __esmMin((() => {
+		translations$161 = {
 			"Search datapoints…": "Rechercher des points de données…",
 			"Delete record": "Supprimer l’enregistrement",
 			Delete: "Supprimer",
@@ -3093,10 +3108,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/quick/i18n/fr.ts
-	var fr_exports$28 = /* @__PURE__ */ __exportAll({ translations: () => translations$155 });
-	var translations$155;
-	var init_fr$28 = __esmMin((() => {
-		translations$155 = {
+	var fr_exports$29 = /* @__PURE__ */ __exportAll({ translations: () => translations$160 });
+	var translations$160;
+	var init_fr$29 = __esmMin((() => {
+		translations$160 = {
 			General: "Général",
 			"Icon & colour": "Icône et couleur",
 			"Related items": "Éléments liés",
@@ -3114,10 +3129,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/sensor/i18n/fr.ts
-	var fr_exports$27 = /* @__PURE__ */ __exportAll({ translations: () => translations$154 });
-	var translations$154;
-	var init_fr$27 = __esmMin((() => {
-		translations$154 = {
+	var fr_exports$28 = /* @__PURE__ */ __exportAll({ translations: () => translations$159 });
+	var translations$159;
+	var init_fr$28 = __esmMin((() => {
+		translations$159 = {
 			Entity: "Entité",
 			Display: "Affichage",
 			"Records list": "Liste des enregistrements",
@@ -3136,11 +3151,24 @@
 		};
 	}));
 	//#endregion
+	//#region custom_components/hass_datapoints/src/components/annotation-dialog/i18n/fr.ts
+	var fr_exports$27 = /* @__PURE__ */ __exportAll({ translations: () => translations$158 });
+	var translations$158;
+	var init_fr$27 = __esmMin((() => {
+		translations$158 = {
+			"End time": "Heure de fin",
+			"Optional. Set it to cover a span of time, shown as a shaded band.": "Facultatif. Définissez-la pour couvrir une période, affichée comme une bande ombrée.",
+			Tags: "Étiquettes",
+			"Optional. Separate tags with commas.": "Facultatif. Séparez les étiquettes par des virgules.",
+			"dishwasher, laundry": "lave-vaisselle, lessive"
+		};
+	}));
+	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/chart/i18n/fr.ts
-	var fr_exports$26 = /* @__PURE__ */ __exportAll({ translations: () => translations$153 });
-	var translations$153;
+	var fr_exports$26 = /* @__PURE__ */ __exportAll({ translations: () => translations$157 });
+	var translations$157;
 	var init_fr$26 = __esmMin((() => {
-		translations$153 = {
+		translations$157 = {
 			"Add datapoint at {0}": "Ajouter un point de données à {0}",
 			Pinned: "Épinglé",
 			"Unpin tooltip": "Désépingler l’info-bulle",
@@ -3178,10 +3206,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/domain/i18n/fr.ts
-	var fr_exports$25 = /* @__PURE__ */ __exportAll({ translations: () => translations$152 });
-	var translations$152;
+	var fr_exports$25 = /* @__PURE__ */ __exportAll({ translations: () => translations$156 });
+	var translations$156;
 	var init_fr$25 = __esmMin((() => {
-		translations$152 = {
+		translations$156 = {
 			"Previous period": "Période précédente",
 			"Next period": "Période suivante",
 			"2 periods back": "2 périodes avant",
@@ -3202,10 +3230,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/ha/i18n/fr.ts
-	var fr_exports$24 = /* @__PURE__ */ __exportAll({ translations: () => translations$151 });
-	var translations$151;
+	var fr_exports$24 = /* @__PURE__ */ __exportAll({ translations: () => translations$155 });
+	var translations$155;
 	var init_fr$24 = __esmMin((() => {
-		translations$151 = {
+		translations$155 = {
 			"Confirm delete": "Confirmer la suppression",
 			"Are you sure you want to delete this item?": "Voulez-vous vraiment supprimer cet élément ?",
 			Cancel: "Annuler",
@@ -3220,10 +3248,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/history-page/i18n/fr.ts
-	var fr_exports$23 = /* @__PURE__ */ __exportAll({ translations: () => translations$150 });
-	var translations$150;
+	var fr_exports$23 = /* @__PURE__ */ __exportAll({ translations: () => translations$154 });
+	var translations$154;
 	var init_fr$23 = __esmMin((() => {
-		translations$150 = {
+		translations$154 = {
 			"entity_id={0}": "entity_id={0}",
 			"device_id={0}": "device_id={0}",
 			"area_id={0}": "area_id={0}",
@@ -3321,20 +3349,20 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/timeline/i18n/fr.ts
-	var fr_exports$22 = /* @__PURE__ */ __exportAll({ translations: () => translations$149 });
-	var translations$149;
+	var fr_exports$22 = /* @__PURE__ */ __exportAll({ translations: () => translations$153 });
+	var translations$153;
 	var init_fr$22 = __esmMin((() => {
-		translations$149 = {
+		translations$153 = {
 			Wk: "Sem.",
 			"Week of": "Semaine du"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-aggregate-group/i18n/fr.ts
-	var fr_exports$21 = /* @__PURE__ */ __exportAll({ translations: () => translations$148 });
-	var translations$148;
+	var fr_exports$21 = /* @__PURE__ */ __exportAll({ translations: () => translations$152 });
+	var translations$152;
 	var init_fr$21 = __esmMin((() => {
-		translations$148 = {
+		translations$152 = {
 			"Aggregate series": "Séries agrégées",
 			"Count changes to a state": "Compter les passages à un état",
 			"Count all state changes": "Compter tous les changements d'état",
@@ -3379,10 +3407,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-anomaly-group/i18n/fr.ts
-	var fr_exports$20 = /* @__PURE__ */ __exportAll({ translations: () => translations$147 });
-	var translations$147;
+	var fr_exports$20 = /* @__PURE__ */ __exportAll({ translations: () => translations$151 });
+	var translations$151;
 	var init_fr$20 = __esmMin((() => {
-		translations$147 = {
+		translations$151 = {
 			Direction: "Sens",
 			Both: "Les deux",
 			Above: "Au-dessus",
@@ -3430,10 +3458,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-delta-group/i18n/fr.ts
-	var fr_exports$19 = /* @__PURE__ */ __exportAll({ translations: () => translations$146 });
-	var translations$146;
+	var fr_exports$19 = /* @__PURE__ */ __exportAll({ translations: () => translations$150 });
+	var translations$150;
 	var init_fr$19 = __esmMin((() => {
-		translations$146 = {
+		translations$150 = {
 			"Show delta vs selected date window": "Afficher le delta par rapport à la fenêtre de dates sélectionnée",
 			"Select a date window tab to enable delta analysis.": "Sélectionnez un onglet de fenêtre de dates pour activer l’analyse delta.",
 			"Show delta in tooltip": "Afficher le delta dans l’infobulle",
@@ -3442,10 +3470,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-rate-group/i18n/fr.ts
-	var fr_exports$18 = /* @__PURE__ */ __exportAll({ translations: () => translations$145 });
-	var translations$145;
+	var fr_exports$18 = /* @__PURE__ */ __exportAll({ translations: () => translations$149 });
+	var translations$149;
 	var init_fr$18 = __esmMin((() => {
-		translations$145 = {
+		translations$149 = {
 			"Show rate of change": "Afficher le taux de variation",
 			"Show rate of change crosshairs": "Afficher les repères du taux de variation",
 			"Rate window": "Fenêtre de variation",
@@ -3457,10 +3485,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-sample-group/i18n/fr.ts
-	var fr_exports$17 = /* @__PURE__ */ __exportAll({ translations: () => translations$144 });
-	var translations$144;
+	var fr_exports$17 = /* @__PURE__ */ __exportAll({ translations: () => translations$148 });
+	var translations$148;
 	var init_fr$17 = __esmMin((() => {
-		translations$144 = {
+		translations$148 = {
 			Downsampling: "Rééchantillonnage",
 			Interval: "Intervalle",
 			Aggregate: "Agrégat",
@@ -3492,20 +3520,20 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-summary-group/i18n/fr.ts
-	var fr_exports$16 = /* @__PURE__ */ __exportAll({ translations: () => translations$143 });
-	var translations$143;
+	var fr_exports$16 = /* @__PURE__ */ __exportAll({ translations: () => translations$147 });
+	var translations$147;
 	var init_fr$16 = __esmMin((() => {
-		translations$143 = {
+		translations$147 = {
 			"Show min / max / mean": "Afficher min / max / moyenne",
 			"Show range shading": "Afficher l’ombrage de la plage"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-threshold-group/i18n/fr.ts
-	var fr_exports$15 = /* @__PURE__ */ __exportAll({ translations: () => translations$142 });
-	var translations$142;
+	var fr_exports$15 = /* @__PURE__ */ __exportAll({ translations: () => translations$146 });
+	var translations$146;
 	var init_fr$15 = __esmMin((() => {
-		translations$142 = {
+		translations$146 = {
 			"Show threshold analysis": "Afficher l’analyse de seuil",
 			"Shade threshold area": "Ombrer la zone du seuil",
 			Threshold: "Seuil",
@@ -3516,10 +3544,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-trend-group/i18n/fr.ts
-	var fr_exports$14 = /* @__PURE__ */ __exportAll({ translations: () => translations$141 });
-	var translations$141;
+	var fr_exports$14 = /* @__PURE__ */ __exportAll({ translations: () => translations$145 });
+	var translations$145;
 	var init_fr$14 = __esmMin((() => {
-		translations$141 = {
+		translations$145 = {
 			"Show trend lines": "Afficher les lignes de tendance",
 			"Show trend crosshairs": "Afficher les repères de tendance",
 			"Trend method": "Méthode de tendance",
@@ -3537,10 +3565,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/anomaly-monitor-wizard/i18n/fr.ts
-	var fr_exports$13 = /* @__PURE__ */ __exportAll({ translations: () => translations$140 });
-	var translations$140;
+	var fr_exports$13 = /* @__PURE__ */ __exportAll({ translations: () => translations$144 });
+	var translations$144;
 	var init_fr$13 = __esmMin((() => {
-		translations$140 = {
+		translations$144 = {
 			"Add all series from chart": "Ajouter toutes les séries du graphique",
 			"Add from current chart": "Ajouter depuis le graphique actuel",
 			"Create anomaly monitor": "Créer un moniteur d'anomalies",
@@ -3550,10 +3578,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/anomaly-monitors-panel/i18n/fr.ts
-	var fr_exports$12 = /* @__PURE__ */ __exportAll({ translations: () => translations$139 });
-	var translations$139;
+	var fr_exports$12 = /* @__PURE__ */ __exportAll({ translations: () => translations$143 });
+	var translations$143;
 	var init_fr$12 = __esmMin((() => {
-		translations$139 = {
+		translations$143 = {
 			Unverified: "Non vérifié",
 			Retry: "Réessayer",
 			"Anomaly activity timed out.": "L’activité des anomalies a expiré.",
@@ -3574,20 +3602,20 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/comparison-tab-rail/i18n/fr.ts
-	var fr_exports$11 = /* @__PURE__ */ __exportAll({ translations: () => translations$138 });
-	var translations$138;
+	var fr_exports$11 = /* @__PURE__ */ __exportAll({ translations: () => translations$142 });
+	var translations$142;
 	var init_fr$11 = __esmMin((() => {
-		translations$138 = {
+		translations$142 = {
 			"Add date window": "Ajouter une fenêtre de dates",
 			"No data yet for this period": "Pas encore de données pour cette période"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/date-window-dialog/i18n/fr.ts
-	var fr_exports$10 = /* @__PURE__ */ __exportAll({ translations: () => translations$137 });
-	var translations$137;
+	var fr_exports$10 = /* @__PURE__ */ __exportAll({ translations: () => translations$141 });
+	var translations$141;
 	var init_fr$10 = __esmMin((() => {
-		translations$137 = {
+		translations$141 = {
 			Name: "Nom",
 			Start: "Début",
 			End: "Fin",
@@ -3614,10 +3642,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/sidebar-options/sections/i18n/fr.ts
-	var fr_exports$9 = /* @__PURE__ */ __exportAll({ translations: () => translations$136 });
-	var translations$136;
+	var fr_exports$9 = /* @__PURE__ */ __exportAll({ translations: () => translations$140 });
+	var translations$140;
 	var init_fr$9 = __esmMin((() => {
-		translations$136 = {
+		translations$140 = {
 			Datapoints: "Points de données",
 			"Choose which annotation datapoints appear on the chart.": "Choisissez quels points de données d’annotation apparaissent sur le graphique.",
 			"Linked to selected targets": "Liés aux cibles sélectionnées",
@@ -3627,10 +3655,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/target-row/i18n/fr.ts
-	var fr_exports$8 = /* @__PURE__ */ __exportAll({ translations: () => translations$135 });
-	var translations$135;
+	var fr_exports$8 = /* @__PURE__ */ __exportAll({ translations: () => translations$139 });
+	var translations$139;
 	var init_fr$8 = __esmMin((() => {
-		translations$135 = {
+		translations$139 = {
 			"Analysis configured": "Analyse configurée",
 			"Configure analysis": "Configurer l’analyse",
 			"Stepped series": "Série en escalier",
@@ -3642,17 +3670,17 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/target-row-list/i18n/fr.ts
-	var fr_exports$7 = /* @__PURE__ */ __exportAll({ translations: () => translations$134 });
-	var translations$134;
+	var fr_exports$7 = /* @__PURE__ */ __exportAll({ translations: () => translations$138 });
+	var translations$138;
 	var init_fr$7 = __esmMin((() => {
-		translations$134 = {};
+		translations$138 = {};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/ai-query-brief-dialog/i18n/fr.ts
-	var fr_exports$6 = /* @__PURE__ */ __exportAll({ translations: () => translations$133 });
-	var translations$133;
+	var fr_exports$6 = /* @__PURE__ */ __exportAll({ translations: () => translations$137 });
+	var translations$137;
 	var init_fr$6 = __esmMin((() => {
-		translations$133 = {
+		translations$137 = {
 			"AI query brief": "Brief de requete IA",
 			"This brief is intended for another AI to fetch raw Home Assistant history and hass_datapoints anomaly details. Review it, then copy it into your AI tool of choice.": "Ce brief est destine a une autre IA afin de recuperer l'historique brut de Home Assistant et les details d'anomalie de hass_datapoints. Relisez-le, puis copiez-le dans l'outil IA de votre choix.",
 			"Copy-ready brief": "Brief pret a copier",
@@ -3664,10 +3692,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/history-targets/i18n/fr.ts
-	var fr_exports$5 = /* @__PURE__ */ __exportAll({ translations: () => translations$132 });
-	var translations$132;
+	var fr_exports$5 = /* @__PURE__ */ __exportAll({ translations: () => translations$136 });
+	var translations$136;
 	var init_fr$5 = __esmMin((() => {
-		translations$132 = {
+		translations$136 = {
 			Targets: "Cibles",
 			"Each row controls one chart series.": "Chaque ligne contrôle une série du graphique.",
 			"Add target": "Ajouter une cible",
@@ -3676,10 +3704,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/panel-shell/i18n/fr.ts
-	var fr_exports$4 = /* @__PURE__ */ __exportAll({ translations: () => translations$131 });
-	var translations$131;
+	var fr_exports$4 = /* @__PURE__ */ __exportAll({ translations: () => translations$135 });
+	var translations$135;
 	var init_fr$4 = __esmMin((() => {
-		translations$131 = {
+		translations$135 = {
 			"Loading Datapoints…": "Chargement des points de données…",
 			Datapoints: "Points de données",
 			"Page options": "Options de la page",
@@ -3694,10 +3722,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/range-toolbar/i18n/fr.ts
-	var fr_exports$3 = /* @__PURE__ */ __exportAll({ translations: () => translations$130 });
-	var translations$130;
+	var fr_exports$3 = /* @__PURE__ */ __exportAll({ translations: () => translations$134 });
+	var translations$134;
 	var init_fr$3 = __esmMin((() => {
-		translations$130 = {
+		translations$134 = {
 			"Toggle sidebar": "Basculer la barre latérale",
 			Start: "Début",
 			End: "Fin",
@@ -3722,26 +3750,27 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/series-preview-dialog/i18n/fr.ts
-	var fr_exports$2 = /* @__PURE__ */ __exportAll({ translations: () => translations$129 });
-	var translations$129;
+	var fr_exports$2 = /* @__PURE__ */ __exportAll({ translations: () => translations$133 });
+	var translations$133;
 	var init_fr$2 = __esmMin((() => {
-		translations$129 = {
+		translations$133 = {
 			Close: "Fermer",
 			"Open in chart": "Ouvrir dans le graphique"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/i18n/fr.ts
-	var fr_exports$1 = /* @__PURE__ */ __exportAll({ translations: () => translations$128 });
-	var translations$128;
+	var fr_exports$1 = /* @__PURE__ */ __exportAll({ translations: () => translations$132 });
+	var translations$132;
 	var init_fr$1 = __esmMin((() => {
-		translations$128 = { "Selected range": "Période sélectionnée" };
+		translations$132 = { "Selected range": "Période sélectionnée" };
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/i18n/locales/fr.ts
 	var fr_exports = /* @__PURE__ */ __exportAll({ templates: () => templates$4 });
 	var modules$4, merged$4, templates$4;
 	var init_fr = __esmMin((() => {
+		init_fr$33();
 		init_fr$32();
 		init_fr$31();
 		init_fr$30();
@@ -3775,12 +3804,13 @@
 		init_fr$2();
 		init_fr$1();
 		modules$4 = /* #__PURE__ */ Object.assign({
-			"../../../cards/action/i18n/fr.ts": fr_exports$32,
-			"../../../cards/history/history-chart/i18n/fr.ts": fr_exports$31,
-			"../../../cards/history/i18n/fr.ts": fr_exports$30,
-			"../../../cards/list/i18n/fr.ts": fr_exports$29,
-			"../../../cards/quick/i18n/fr.ts": fr_exports$28,
-			"../../../cards/sensor/i18n/fr.ts": fr_exports$27,
+			"../../../cards/action/i18n/fr.ts": fr_exports$33,
+			"../../../cards/history/history-chart/i18n/fr.ts": fr_exports$32,
+			"../../../cards/history/i18n/fr.ts": fr_exports$31,
+			"../../../cards/list/i18n/fr.ts": fr_exports$30,
+			"../../../cards/quick/i18n/fr.ts": fr_exports$29,
+			"../../../cards/sensor/i18n/fr.ts": fr_exports$28,
+			"../../../components/annotation-dialog/i18n/fr.ts": fr_exports$27,
 			"../../chart/i18n/fr.ts": fr_exports$26,
 			"../../domain/i18n/fr.ts": fr_exports$25,
 			"../../ha/i18n/fr.ts": fr_exports$24,
@@ -3814,10 +3844,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/action/i18n/de.ts
-	var de_exports$32 = /* @__PURE__ */ __exportAll({ translations: () => translations$127 });
-	var translations$127;
-	var init_de$32 = __esmMin((() => {
-		translations$127 = {
+	var de_exports$33 = /* @__PURE__ */ __exportAll({ translations: () => translations$131 });
+	var translations$131;
+	var init_de$33 = __esmMin((() => {
+		translations$131 = {
 			General: "Allgemein",
 			"Related items": "Verknüpfte Elemente",
 			"Datapoint Appearance": "Darstellung des Datenpunkts",
@@ -3834,10 +3864,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/history/history-chart/i18n/de.ts
-	var de_exports$31 = /* @__PURE__ */ __exportAll({ translations: () => translations$126 });
-	var translations$126;
-	var init_de$31 = __esmMin((() => {
-		translations$126 = {
+	var de_exports$32 = /* @__PURE__ */ __exportAll({ translations: () => translations$130 });
+	var translations$130;
+	var init_de$32 = __esmMin((() => {
+		translations$130 = {
 			"Date window:": "Datumsfenster:",
 			"Actual:": "Tatsächlich:",
 			"Anomaly detection timed out for part of this chart.": "Die Anomalieerkennung hat für einen Teil dieses Diagramms das Zeitlimit überschritten.",
@@ -3848,10 +3878,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/history/i18n/de.ts
-	var de_exports$30 = /* @__PURE__ */ __exportAll({ translations: () => translations$125 });
-	var translations$125;
-	var init_de$30 = __esmMin((() => {
-		translations$125 = {
+	var de_exports$31 = /* @__PURE__ */ __exportAll({ translations: () => translations$129 });
+	var translations$129;
+	var init_de$31 = __esmMin((() => {
+		translations$129 = {
 			General: "Allgemein",
 			Entity: "Entität",
 			"Multiple entities": "Mehrere Entitäten",
@@ -3868,10 +3898,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/list/i18n/de.ts
-	var de_exports$29 = /* @__PURE__ */ __exportAll({ translations: () => translations$124 });
-	var translations$124;
-	var init_de$29 = __esmMin((() => {
-		translations$124 = {
+	var de_exports$30 = /* @__PURE__ */ __exportAll({ translations: () => translations$128 });
+	var translations$128;
+	var init_de$30 = __esmMin((() => {
+		translations$128 = {
 			"Search datapoints…": "Datenpunkte suchen…",
 			"Delete record": "Eintrag löschen",
 			Delete: "Löschen",
@@ -3889,10 +3919,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/quick/i18n/de.ts
-	var de_exports$28 = /* @__PURE__ */ __exportAll({ translations: () => translations$123 });
-	var translations$123;
-	var init_de$28 = __esmMin((() => {
-		translations$123 = {
+	var de_exports$29 = /* @__PURE__ */ __exportAll({ translations: () => translations$127 });
+	var translations$127;
+	var init_de$29 = __esmMin((() => {
+		translations$127 = {
 			General: "Allgemein",
 			"Icon & colour": "Symbol und Farbe",
 			"Related items": "Verknüpfte Elemente",
@@ -3910,10 +3940,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/sensor/i18n/de.ts
-	var de_exports$27 = /* @__PURE__ */ __exportAll({ translations: () => translations$122 });
-	var translations$122;
-	var init_de$27 = __esmMin((() => {
-		translations$122 = {
+	var de_exports$28 = /* @__PURE__ */ __exportAll({ translations: () => translations$126 });
+	var translations$126;
+	var init_de$28 = __esmMin((() => {
+		translations$126 = {
 			Entity: "Entität",
 			Display: "Anzeige",
 			"Records list": "Eintragsliste",
@@ -3932,11 +3962,24 @@
 		};
 	}));
 	//#endregion
+	//#region custom_components/hass_datapoints/src/components/annotation-dialog/i18n/de.ts
+	var de_exports$27 = /* @__PURE__ */ __exportAll({ translations: () => translations$125 });
+	var translations$125;
+	var init_de$27 = __esmMin((() => {
+		translations$125 = {
+			"End time": "Endzeit",
+			"Optional. Set it to cover a span of time, shown as a shaded band.": "Optional. Für einen Zeitraum setzen; wird als schattiertes Band angezeigt.",
+			Tags: "Schlagwörter",
+			"Optional. Separate tags with commas.": "Optional. Schlagwörter durch Kommas trennen.",
+			"dishwasher, laundry": "Geschirrspüler, Wäsche"
+		};
+	}));
+	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/chart/i18n/de.ts
-	var de_exports$26 = /* @__PURE__ */ __exportAll({ translations: () => translations$121 });
-	var translations$121;
+	var de_exports$26 = /* @__PURE__ */ __exportAll({ translations: () => translations$124 });
+	var translations$124;
 	var init_de$26 = __esmMin((() => {
-		translations$121 = {
+		translations$124 = {
 			"Add datapoint at {0}": "Datenpunkt um {0} hinzufügen",
 			Pinned: "Angeheftet",
 			"Unpin tooltip": "Tooltip lösen",
@@ -3974,10 +4017,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/domain/i18n/de.ts
-	var de_exports$25 = /* @__PURE__ */ __exportAll({ translations: () => translations$120 });
-	var translations$120;
+	var de_exports$25 = /* @__PURE__ */ __exportAll({ translations: () => translations$123 });
+	var translations$123;
 	var init_de$25 = __esmMin((() => {
-		translations$120 = {
+		translations$123 = {
 			"Previous period": "Vorheriger Zeitraum",
 			"Next period": "Nächster Zeitraum",
 			"2 periods back": "2 Zeiträume zurück",
@@ -3998,10 +4041,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/ha/i18n/de.ts
-	var de_exports$24 = /* @__PURE__ */ __exportAll({ translations: () => translations$119 });
-	var translations$119;
+	var de_exports$24 = /* @__PURE__ */ __exportAll({ translations: () => translations$122 });
+	var translations$122;
 	var init_de$24 = __esmMin((() => {
-		translations$119 = {
+		translations$122 = {
 			"Confirm delete": "Löschen bestätigen",
 			"Are you sure you want to delete this item?": "Möchten Sie dieses Element wirklich löschen?",
 			Cancel: "Abbrechen",
@@ -4016,10 +4059,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/history-page/i18n/de.ts
-	var de_exports$23 = /* @__PURE__ */ __exportAll({ translations: () => translations$118 });
-	var translations$118;
+	var de_exports$23 = /* @__PURE__ */ __exportAll({ translations: () => translations$121 });
+	var translations$121;
 	var init_de$23 = __esmMin((() => {
-		translations$118 = {
+		translations$121 = {
 			"entity_id={0}": "entity_id={0}",
 			"device_id={0}": "device_id={0}",
 			"area_id={0}": "area_id={0}",
@@ -4117,20 +4160,20 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/timeline/i18n/de.ts
-	var de_exports$22 = /* @__PURE__ */ __exportAll({ translations: () => translations$117 });
-	var translations$117;
+	var de_exports$22 = /* @__PURE__ */ __exportAll({ translations: () => translations$120 });
+	var translations$120;
 	var init_de$22 = __esmMin((() => {
-		translations$117 = {
+		translations$120 = {
 			Wk: "KW",
 			"Week of": "Woche von"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-aggregate-group/i18n/de.ts
-	var de_exports$21 = /* @__PURE__ */ __exportAll({ translations: () => translations$116 });
-	var translations$116;
+	var de_exports$21 = /* @__PURE__ */ __exportAll({ translations: () => translations$119 });
+	var translations$119;
 	var init_de$21 = __esmMin((() => {
-		translations$116 = {
+		translations$119 = {
 			"Aggregate series": "Aggregierte Serien",
 			"Count changes to a state": "Wechsel in einen Zustand zählen",
 			"Count all state changes": "Alle Zustandswechsel zählen",
@@ -4175,10 +4218,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-anomaly-group/i18n/de.ts
-	var de_exports$20 = /* @__PURE__ */ __exportAll({ translations: () => translations$115 });
-	var translations$115;
+	var de_exports$20 = /* @__PURE__ */ __exportAll({ translations: () => translations$118 });
+	var translations$118;
 	var init_de$20 = __esmMin((() => {
-		translations$115 = {
+		translations$118 = {
 			Direction: "Richtung",
 			Both: "Beide",
 			Above: "Oberhalb",
@@ -4226,10 +4269,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-delta-group/i18n/de.ts
-	var de_exports$19 = /* @__PURE__ */ __exportAll({ translations: () => translations$114 });
-	var translations$114;
+	var de_exports$19 = /* @__PURE__ */ __exportAll({ translations: () => translations$117 });
+	var translations$117;
 	var init_de$19 = __esmMin((() => {
-		translations$114 = {
+		translations$117 = {
 			"Show delta vs selected date window": "Delta gegenüber dem ausgewählten Datumsfenster anzeigen",
 			"Select a date window tab to enable delta analysis.": "Wählen Sie einen Tab für ein Datumsfenster, um die Delta-Analyse zu aktivieren.",
 			"Show delta in tooltip": "Delta im Tooltip anzeigen",
@@ -4238,10 +4281,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-rate-group/i18n/de.ts
-	var de_exports$18 = /* @__PURE__ */ __exportAll({ translations: () => translations$113 });
-	var translations$113;
+	var de_exports$18 = /* @__PURE__ */ __exportAll({ translations: () => translations$116 });
+	var translations$116;
 	var init_de$18 = __esmMin((() => {
-		translations$113 = {
+		translations$116 = {
 			"Show rate of change": "Änderungsrate anzeigen",
 			"Show rate of change crosshairs": "Fadenkreuz für Änderungsrate anzeigen",
 			"Rate window": "Ratenfenster",
@@ -4253,10 +4296,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-sample-group/i18n/de.ts
-	var de_exports$17 = /* @__PURE__ */ __exportAll({ translations: () => translations$112 });
-	var translations$112;
+	var de_exports$17 = /* @__PURE__ */ __exportAll({ translations: () => translations$115 });
+	var translations$115;
 	var init_de$17 = __esmMin((() => {
-		translations$112 = {
+		translations$115 = {
 			Downsampling: "Downsampling",
 			Interval: "Intervall",
 			Aggregate: "Aggregation",
@@ -4288,20 +4331,20 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-summary-group/i18n/de.ts
-	var de_exports$16 = /* @__PURE__ */ __exportAll({ translations: () => translations$111 });
-	var translations$111;
+	var de_exports$16 = /* @__PURE__ */ __exportAll({ translations: () => translations$114 });
+	var translations$114;
 	var init_de$16 = __esmMin((() => {
-		translations$111 = {
+		translations$114 = {
 			"Show min / max / mean": "Min / Max / Mittelwert anzeigen",
 			"Show range shading": "Bereichsschattierung anzeigen"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-threshold-group/i18n/de.ts
-	var de_exports$15 = /* @__PURE__ */ __exportAll({ translations: () => translations$110 });
-	var translations$110;
+	var de_exports$15 = /* @__PURE__ */ __exportAll({ translations: () => translations$113 });
+	var translations$113;
 	var init_de$15 = __esmMin((() => {
-		translations$110 = {
+		translations$113 = {
 			"Show threshold analysis": "Schwellwertanalyse anzeigen",
 			"Shade threshold area": "Schwellwertbereich schattieren",
 			Threshold: "Schwellenwert",
@@ -4312,10 +4355,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-trend-group/i18n/de.ts
-	var de_exports$14 = /* @__PURE__ */ __exportAll({ translations: () => translations$109 });
-	var translations$109;
+	var de_exports$14 = /* @__PURE__ */ __exportAll({ translations: () => translations$112 });
+	var translations$112;
 	var init_de$14 = __esmMin((() => {
-		translations$109 = {
+		translations$112 = {
 			"Show trend lines": "Trendlinien anzeigen",
 			"Show trend crosshairs": "Fadenkreuz für Trend anzeigen",
 			"Trend method": "Trendmethode",
@@ -4333,10 +4376,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/anomaly-monitor-wizard/i18n/de.ts
-	var de_exports$13 = /* @__PURE__ */ __exportAll({ translations: () => translations$108 });
-	var translations$108;
+	var de_exports$13 = /* @__PURE__ */ __exportAll({ translations: () => translations$111 });
+	var translations$111;
 	var init_de$13 = __esmMin((() => {
-		translations$108 = {
+		translations$111 = {
 			"Add all series from chart": "Alle Reihen aus dem Diagramm hinzufügen",
 			"Add from current chart": "Aus aktuellem Diagramm hinzufügen",
 			"Create anomaly monitor": "Anomaliemonitor erstellen",
@@ -4346,10 +4389,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/anomaly-monitors-panel/i18n/de.ts
-	var de_exports$12 = /* @__PURE__ */ __exportAll({ translations: () => translations$107 });
-	var translations$107;
+	var de_exports$12 = /* @__PURE__ */ __exportAll({ translations: () => translations$110 });
+	var translations$110;
 	var init_de$12 = __esmMin((() => {
-		translations$107 = {
+		translations$110 = {
 			Unverified: "Unbestätigt",
 			Retry: "Erneut versuchen",
 			"Anomaly activity timed out.": "Die Anomalieaktivität hat das Zeitlimit überschritten.",
@@ -4370,20 +4413,20 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/comparison-tab-rail/i18n/de.ts
-	var de_exports$11 = /* @__PURE__ */ __exportAll({ translations: () => translations$106 });
-	var translations$106;
+	var de_exports$11 = /* @__PURE__ */ __exportAll({ translations: () => translations$109 });
+	var translations$109;
 	var init_de$11 = __esmMin((() => {
-		translations$106 = {
+		translations$109 = {
 			"Add date window": "Datumsfenster hinzufügen",
 			"No data yet for this period": "Für diesen Zeitraum liegen noch keine Daten vor"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/date-window-dialog/i18n/de.ts
-	var de_exports$10 = /* @__PURE__ */ __exportAll({ translations: () => translations$105 });
-	var translations$105;
+	var de_exports$10 = /* @__PURE__ */ __exportAll({ translations: () => translations$108 });
+	var translations$108;
 	var init_de$10 = __esmMin((() => {
-		translations$105 = {
+		translations$108 = {
 			Name: "Name",
 			Start: "Start",
 			End: "Ende",
@@ -4410,10 +4453,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/sidebar-options/sections/i18n/de.ts
-	var de_exports$9 = /* @__PURE__ */ __exportAll({ translations: () => translations$104 });
-	var translations$104;
+	var de_exports$9 = /* @__PURE__ */ __exportAll({ translations: () => translations$107 });
+	var translations$107;
 	var init_de$9 = __esmMin((() => {
-		translations$104 = {
+		translations$107 = {
 			Datapoints: "Datenpunkte",
 			"Choose which annotation datapoints appear on the chart.": "Wählen Sie aus, welche Anmerkungs-Datenpunkte im Diagramm angezeigt werden.",
 			"Linked to selected targets": "Mit ausgewählten Zielen verknüpft",
@@ -4423,10 +4466,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/target-row/i18n/de.ts
-	var de_exports$8 = /* @__PURE__ */ __exportAll({ translations: () => translations$103 });
-	var translations$103;
+	var de_exports$8 = /* @__PURE__ */ __exportAll({ translations: () => translations$106 });
+	var translations$106;
 	var init_de$8 = __esmMin((() => {
-		translations$103 = {
+		translations$106 = {
 			"Analysis configured": "Analyse konfiguriert",
 			"Configure analysis": "Analyse konfigurieren",
 			"Stepped series": "Stufenserie",
@@ -4438,17 +4481,17 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/target-row-list/i18n/de.ts
-	var de_exports$7 = /* @__PURE__ */ __exportAll({ translations: () => translations$102 });
-	var translations$102;
+	var de_exports$7 = /* @__PURE__ */ __exportAll({ translations: () => translations$105 });
+	var translations$105;
 	var init_de$7 = __esmMin((() => {
-		translations$102 = {};
+		translations$105 = {};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/ai-query-brief-dialog/i18n/de.ts
-	var de_exports$6 = /* @__PURE__ */ __exportAll({ translations: () => translations$101 });
-	var translations$101;
+	var de_exports$6 = /* @__PURE__ */ __exportAll({ translations: () => translations$104 });
+	var translations$104;
 	var init_de$6 = __esmMin((() => {
-		translations$101 = {
+		translations$104 = {
 			"AI query brief": "KI-Abfragebriefing",
 			"This brief is intended for another AI to fetch raw Home Assistant history and hass_datapoints anomaly details. Review it, then copy it into your AI tool of choice.": "Dieses Briefing ist fuer eine andere KI gedacht, damit sie rohe Home-Assistant-Verlaeufe und hass_datapoints-Anomaliedetails abrufen kann. Pruefe es und kopiere es dann in dein KI-Werkzeug deiner Wahl.",
 			"Copy-ready brief": "Kopierfertiges Briefing",
@@ -4460,10 +4503,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/history-targets/i18n/de.ts
-	var de_exports$5 = /* @__PURE__ */ __exportAll({ translations: () => translations$100 });
-	var translations$100;
+	var de_exports$5 = /* @__PURE__ */ __exportAll({ translations: () => translations$103 });
+	var translations$103;
 	var init_de$5 = __esmMin((() => {
-		translations$100 = {
+		translations$103 = {
 			Targets: "Ziele",
 			"Each row controls one chart series.": "Jede Zeile steuert eine Diagrammserie.",
 			"Add target": "Ziel hinzufügen",
@@ -4472,10 +4515,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/panel-shell/i18n/de.ts
-	var de_exports$4 = /* @__PURE__ */ __exportAll({ translations: () => translations$99 });
-	var translations$99;
+	var de_exports$4 = /* @__PURE__ */ __exportAll({ translations: () => translations$102 });
+	var translations$102;
 	var init_de$4 = __esmMin((() => {
-		translations$99 = {
+		translations$102 = {
 			"Loading Datapoints…": "Datenpunkte werden geladen…",
 			Datapoints: "Datenpunkte",
 			"Page options": "Seitenoptionen",
@@ -4490,10 +4533,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/range-toolbar/i18n/de.ts
-	var de_exports$3 = /* @__PURE__ */ __exportAll({ translations: () => translations$98 });
-	var translations$98;
+	var de_exports$3 = /* @__PURE__ */ __exportAll({ translations: () => translations$101 });
+	var translations$101;
 	var init_de$3 = __esmMin((() => {
-		translations$98 = {
+		translations$101 = {
 			"Toggle sidebar": "Seitenleiste umschalten",
 			Start: "Start",
 			End: "Ende",
@@ -4518,26 +4561,27 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/series-preview-dialog/i18n/de.ts
-	var de_exports$2 = /* @__PURE__ */ __exportAll({ translations: () => translations$97 });
-	var translations$97;
+	var de_exports$2 = /* @__PURE__ */ __exportAll({ translations: () => translations$100 });
+	var translations$100;
 	var init_de$2 = __esmMin((() => {
-		translations$97 = {
+		translations$100 = {
 			Close: "Schliessen",
 			"Open in chart": "Im Diagramm öffnen"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/i18n/de.ts
-	var de_exports$1 = /* @__PURE__ */ __exportAll({ translations: () => translations$96 });
-	var translations$96;
+	var de_exports$1 = /* @__PURE__ */ __exportAll({ translations: () => translations$99 });
+	var translations$99;
 	var init_de$1 = __esmMin((() => {
-		translations$96 = { "Selected range": "Ausgewählter Zeitraum" };
+		translations$99 = { "Selected range": "Ausgewählter Zeitraum" };
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/i18n/locales/de.ts
 	var de_exports = /* @__PURE__ */ __exportAll({ templates: () => templates$3 });
 	var modules$3, merged$3, templates$3;
 	var init_de = __esmMin((() => {
+		init_de$33();
 		init_de$32();
 		init_de$31();
 		init_de$30();
@@ -4571,12 +4615,13 @@
 		init_de$2();
 		init_de$1();
 		modules$3 = /* #__PURE__ */ Object.assign({
-			"../../../cards/action/i18n/de.ts": de_exports$32,
-			"../../../cards/history/history-chart/i18n/de.ts": de_exports$31,
-			"../../../cards/history/i18n/de.ts": de_exports$30,
-			"../../../cards/list/i18n/de.ts": de_exports$29,
-			"../../../cards/quick/i18n/de.ts": de_exports$28,
-			"../../../cards/sensor/i18n/de.ts": de_exports$27,
+			"../../../cards/action/i18n/de.ts": de_exports$33,
+			"../../../cards/history/history-chart/i18n/de.ts": de_exports$32,
+			"../../../cards/history/i18n/de.ts": de_exports$31,
+			"../../../cards/list/i18n/de.ts": de_exports$30,
+			"../../../cards/quick/i18n/de.ts": de_exports$29,
+			"../../../cards/sensor/i18n/de.ts": de_exports$28,
+			"../../../components/annotation-dialog/i18n/de.ts": de_exports$27,
 			"../../chart/i18n/de.ts": de_exports$26,
 			"../../domain/i18n/de.ts": de_exports$25,
 			"../../ha/i18n/de.ts": de_exports$24,
@@ -4610,10 +4655,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/action/i18n/es.ts
-	var es_exports$32 = /* @__PURE__ */ __exportAll({ translations: () => translations$95 });
-	var translations$95;
-	var init_es$32 = __esmMin((() => {
-		translations$95 = {
+	var es_exports$33 = /* @__PURE__ */ __exportAll({ translations: () => translations$98 });
+	var translations$98;
+	var init_es$33 = __esmMin((() => {
+		translations$98 = {
 			General: "General",
 			"Related items": "Elementos relacionados",
 			"Datapoint Appearance": "Apariencia del punto de datos",
@@ -4630,10 +4675,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/history/history-chart/i18n/es.ts
-	var es_exports$31 = /* @__PURE__ */ __exportAll({ translations: () => translations$94 });
-	var translations$94;
-	var init_es$31 = __esmMin((() => {
-		translations$94 = {
+	var es_exports$32 = /* @__PURE__ */ __exportAll({ translations: () => translations$97 });
+	var translations$97;
+	var init_es$32 = __esmMin((() => {
+		translations$97 = {
 			"Date window:": "Ventana de fechas:",
 			"Actual:": "Real:",
 			"Anomaly detection timed out for part of this chart.": "Se agotó el tiempo de la detección de anomalías en parte de este gráfico.",
@@ -4644,10 +4689,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/history/i18n/es.ts
-	var es_exports$30 = /* @__PURE__ */ __exportAll({ translations: () => translations$93 });
-	var translations$93;
-	var init_es$30 = __esmMin((() => {
-		translations$93 = {
+	var es_exports$31 = /* @__PURE__ */ __exportAll({ translations: () => translations$96 });
+	var translations$96;
+	var init_es$31 = __esmMin((() => {
+		translations$96 = {
 			General: "General",
 			Entity: "Entidad",
 			"Multiple entities": "Varias entidades",
@@ -4664,10 +4709,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/list/i18n/es.ts
-	var es_exports$29 = /* @__PURE__ */ __exportAll({ translations: () => translations$92 });
-	var translations$92;
-	var init_es$29 = __esmMin((() => {
-		translations$92 = {
+	var es_exports$30 = /* @__PURE__ */ __exportAll({ translations: () => translations$95 });
+	var translations$95;
+	var init_es$30 = __esmMin((() => {
+		translations$95 = {
 			"Search datapoints…": "Buscar puntos de datos…",
 			"Delete record": "Eliminar registro",
 			Delete: "Eliminar",
@@ -4685,10 +4730,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/quick/i18n/es.ts
-	var es_exports$28 = /* @__PURE__ */ __exportAll({ translations: () => translations$91 });
-	var translations$91;
-	var init_es$28 = __esmMin((() => {
-		translations$91 = {
+	var es_exports$29 = /* @__PURE__ */ __exportAll({ translations: () => translations$94 });
+	var translations$94;
+	var init_es$29 = __esmMin((() => {
+		translations$94 = {
 			General: "General",
 			"Icon & colour": "Icono y color",
 			"Related items": "Elementos relacionados",
@@ -4706,10 +4751,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/sensor/i18n/es.ts
-	var es_exports$27 = /* @__PURE__ */ __exportAll({ translations: () => translations$90 });
-	var translations$90;
-	var init_es$27 = __esmMin((() => {
-		translations$90 = {
+	var es_exports$28 = /* @__PURE__ */ __exportAll({ translations: () => translations$93 });
+	var translations$93;
+	var init_es$28 = __esmMin((() => {
+		translations$93 = {
 			Entity: "Entidad",
 			Display: "Visualización",
 			"Records list": "Lista de registros",
@@ -4728,11 +4773,24 @@
 		};
 	}));
 	//#endregion
+	//#region custom_components/hass_datapoints/src/components/annotation-dialog/i18n/es.ts
+	var es_exports$27 = /* @__PURE__ */ __exportAll({ translations: () => translations$92 });
+	var translations$92;
+	var init_es$27 = __esmMin((() => {
+		translations$92 = {
+			"End time": "Hora de fin",
+			"Optional. Set it to cover a span of time, shown as a shaded band.": "Opcional. Indícala para cubrir un intervalo, que se muestra como una banda sombreada.",
+			Tags: "Etiquetas",
+			"Optional. Separate tags with commas.": "Opcional. Separa las etiquetas con comas.",
+			"dishwasher, laundry": "lavavajillas, colada"
+		};
+	}));
+	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/chart/i18n/es.ts
-	var es_exports$26 = /* @__PURE__ */ __exportAll({ translations: () => translations$89 });
-	var translations$89;
+	var es_exports$26 = /* @__PURE__ */ __exportAll({ translations: () => translations$91 });
+	var translations$91;
 	var init_es$26 = __esmMin((() => {
-		translations$89 = {
+		translations$91 = {
 			"Add datapoint at {0}": "Añadir punto de datos a las {0}",
 			Pinned: "Fijado",
 			"Unpin tooltip": "Desfijar información",
@@ -4770,10 +4828,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/domain/i18n/es.ts
-	var es_exports$25 = /* @__PURE__ */ __exportAll({ translations: () => translations$88 });
-	var translations$88;
+	var es_exports$25 = /* @__PURE__ */ __exportAll({ translations: () => translations$90 });
+	var translations$90;
 	var init_es$25 = __esmMin((() => {
-		translations$88 = {
+		translations$90 = {
 			"Previous period": "Periodo anterior",
 			"Next period": "Periodo siguiente",
 			"2 periods back": "2 periodos atrás",
@@ -4794,10 +4852,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/ha/i18n/es.ts
-	var es_exports$24 = /* @__PURE__ */ __exportAll({ translations: () => translations$87 });
-	var translations$87;
+	var es_exports$24 = /* @__PURE__ */ __exportAll({ translations: () => translations$89 });
+	var translations$89;
 	var init_es$24 = __esmMin((() => {
-		translations$87 = {
+		translations$89 = {
 			"Confirm delete": "Confirmar eliminación",
 			"Are you sure you want to delete this item?": "¿Seguro que quieres eliminar este elemento?",
 			Cancel: "Cancelar",
@@ -4812,10 +4870,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/history-page/i18n/es.ts
-	var es_exports$23 = /* @__PURE__ */ __exportAll({ translations: () => translations$86 });
-	var translations$86;
+	var es_exports$23 = /* @__PURE__ */ __exportAll({ translations: () => translations$88 });
+	var translations$88;
 	var init_es$23 = __esmMin((() => {
-		translations$86 = {
+		translations$88 = {
 			"entity_id={0}": "entity_id={0}",
 			"device_id={0}": "device_id={0}",
 			"area_id={0}": "area_id={0}",
@@ -4913,20 +4971,20 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/timeline/i18n/es.ts
-	var es_exports$22 = /* @__PURE__ */ __exportAll({ translations: () => translations$85 });
-	var translations$85;
+	var es_exports$22 = /* @__PURE__ */ __exportAll({ translations: () => translations$87 });
+	var translations$87;
 	var init_es$22 = __esmMin((() => {
-		translations$85 = {
+		translations$87 = {
 			Wk: "Sem.",
 			"Week of": "Semana del"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-aggregate-group/i18n/es.ts
-	var es_exports$21 = /* @__PURE__ */ __exportAll({ translations: () => translations$84 });
-	var translations$84;
+	var es_exports$21 = /* @__PURE__ */ __exportAll({ translations: () => translations$86 });
+	var translations$86;
 	var init_es$21 = __esmMin((() => {
-		translations$84 = {
+		translations$86 = {
 			"Aggregate series": "Series agregadas",
 			"Count changes to a state": "Contar cambios a un estado",
 			"Count all state changes": "Contar todos los cambios de estado",
@@ -4971,10 +5029,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-anomaly-group/i18n/es.ts
-	var es_exports$20 = /* @__PURE__ */ __exportAll({ translations: () => translations$83 });
-	var translations$83;
+	var es_exports$20 = /* @__PURE__ */ __exportAll({ translations: () => translations$85 });
+	var translations$85;
 	var init_es$20 = __esmMin((() => {
-		translations$83 = {
+		translations$85 = {
 			Direction: "Dirección",
 			Both: "Ambos",
 			Above: "Por encima",
@@ -5022,10 +5080,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-delta-group/i18n/es.ts
-	var es_exports$19 = /* @__PURE__ */ __exportAll({ translations: () => translations$82 });
-	var translations$82;
+	var es_exports$19 = /* @__PURE__ */ __exportAll({ translations: () => translations$84 });
+	var translations$84;
 	var init_es$19 = __esmMin((() => {
-		translations$82 = {
+		translations$84 = {
 			"Show delta vs selected date window": "Mostrar delta frente a la ventana de fechas seleccionada",
 			"Select a date window tab to enable delta analysis.": "Selecciona una pestaña de ventana de fechas para habilitar el análisis delta.",
 			"Show delta in tooltip": "Mostrar delta en la información sobre herramientas",
@@ -5034,10 +5092,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-rate-group/i18n/es.ts
-	var es_exports$18 = /* @__PURE__ */ __exportAll({ translations: () => translations$81 });
-	var translations$81;
+	var es_exports$18 = /* @__PURE__ */ __exportAll({ translations: () => translations$83 });
+	var translations$83;
 	var init_es$18 = __esmMin((() => {
-		translations$81 = {
+		translations$83 = {
 			"Show rate of change": "Mostrar tasa de cambio",
 			"Show rate of change crosshairs": "Mostrar guías de la tasa de cambio",
 			"Rate window": "Ventana de tasa",
@@ -5049,10 +5107,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-sample-group/i18n/es.ts
-	var es_exports$17 = /* @__PURE__ */ __exportAll({ translations: () => translations$80 });
-	var translations$80;
+	var es_exports$17 = /* @__PURE__ */ __exportAll({ translations: () => translations$82 });
+	var translations$82;
 	var init_es$17 = __esmMin((() => {
-		translations$80 = {
+		translations$82 = {
 			Downsampling: "Submuestreo",
 			Interval: "Intervalo",
 			Aggregate: "Agregado",
@@ -5084,20 +5142,20 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-summary-group/i18n/es.ts
-	var es_exports$16 = /* @__PURE__ */ __exportAll({ translations: () => translations$79 });
-	var translations$79;
+	var es_exports$16 = /* @__PURE__ */ __exportAll({ translations: () => translations$81 });
+	var translations$81;
 	var init_es$16 = __esmMin((() => {
-		translations$79 = {
+		translations$81 = {
 			"Show min / max / mean": "Mostrar mín. / máx. / media",
 			"Show range shading": "Mostrar sombreado del rango"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-threshold-group/i18n/es.ts
-	var es_exports$15 = /* @__PURE__ */ __exportAll({ translations: () => translations$78 });
-	var translations$78;
+	var es_exports$15 = /* @__PURE__ */ __exportAll({ translations: () => translations$80 });
+	var translations$80;
 	var init_es$15 = __esmMin((() => {
-		translations$78 = {
+		translations$80 = {
 			"Show threshold analysis": "Mostrar análisis de umbral",
 			"Shade threshold area": "Sombrear área del umbral",
 			Threshold: "Umbral",
@@ -5108,10 +5166,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-trend-group/i18n/es.ts
-	var es_exports$14 = /* @__PURE__ */ __exportAll({ translations: () => translations$77 });
-	var translations$77;
+	var es_exports$14 = /* @__PURE__ */ __exportAll({ translations: () => translations$79 });
+	var translations$79;
 	var init_es$14 = __esmMin((() => {
-		translations$77 = {
+		translations$79 = {
 			"Show trend lines": "Mostrar líneas de tendencia",
 			"Show trend crosshairs": "Mostrar guías de tendencia",
 			"Trend method": "Método de tendencia",
@@ -5129,10 +5187,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/anomaly-monitor-wizard/i18n/es.ts
-	var es_exports$13 = /* @__PURE__ */ __exportAll({ translations: () => translations$76 });
-	var translations$76;
+	var es_exports$13 = /* @__PURE__ */ __exportAll({ translations: () => translations$78 });
+	var translations$78;
 	var init_es$13 = __esmMin((() => {
-		translations$76 = {
+		translations$78 = {
 			"Add all series from chart": "Añadir todas las series del gráfico",
 			"Add from current chart": "Añadir desde el gráfico actual",
 			"Create anomaly monitor": "Crear monitor de anomalías",
@@ -5142,10 +5200,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/anomaly-monitors-panel/i18n/es.ts
-	var es_exports$12 = /* @__PURE__ */ __exportAll({ translations: () => translations$75 });
-	var translations$75;
+	var es_exports$12 = /* @__PURE__ */ __exportAll({ translations: () => translations$77 });
+	var translations$77;
 	var init_es$12 = __esmMin((() => {
-		translations$75 = {
+		translations$77 = {
 			Unverified: "Sin verificar",
 			Retry: "Reintentar",
 			"Anomaly activity timed out.": "Se agotó el tiempo de la actividad de anomalías.",
@@ -5166,20 +5224,20 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/comparison-tab-rail/i18n/es.ts
-	var es_exports$11 = /* @__PURE__ */ __exportAll({ translations: () => translations$74 });
-	var translations$74;
+	var es_exports$11 = /* @__PURE__ */ __exportAll({ translations: () => translations$76 });
+	var translations$76;
 	var init_es$11 = __esmMin((() => {
-		translations$74 = {
+		translations$76 = {
 			"Add date window": "Añadir ventana de fechas",
 			"No data yet for this period": "Aún no hay datos para este periodo"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/date-window-dialog/i18n/es.ts
-	var es_exports$10 = /* @__PURE__ */ __exportAll({ translations: () => translations$73 });
-	var translations$73;
+	var es_exports$10 = /* @__PURE__ */ __exportAll({ translations: () => translations$75 });
+	var translations$75;
 	var init_es$10 = __esmMin((() => {
-		translations$73 = {
+		translations$75 = {
 			Name: "Nombre",
 			Start: "Inicio",
 			End: "Fin",
@@ -5206,10 +5264,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/sidebar-options/sections/i18n/es.ts
-	var es_exports$9 = /* @__PURE__ */ __exportAll({ translations: () => translations$72 });
-	var translations$72;
+	var es_exports$9 = /* @__PURE__ */ __exportAll({ translations: () => translations$74 });
+	var translations$74;
 	var init_es$9 = __esmMin((() => {
-		translations$72 = {
+		translations$74 = {
 			Datapoints: "Puntos de datos",
 			"Choose which annotation datapoints appear on the chart.": "Elige qué puntos de datos de anotación aparecen en el gráfico.",
 			"Linked to selected targets": "Vinculados a los objetivos seleccionados",
@@ -5219,10 +5277,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/target-row/i18n/es.ts
-	var es_exports$8 = /* @__PURE__ */ __exportAll({ translations: () => translations$71 });
-	var translations$71;
+	var es_exports$8 = /* @__PURE__ */ __exportAll({ translations: () => translations$73 });
+	var translations$73;
 	var init_es$8 = __esmMin((() => {
-		translations$71 = {
+		translations$73 = {
 			"Analysis configured": "Análisis configurado",
 			"Configure analysis": "Configurar análisis",
 			"Stepped series": "Serie escalonada",
@@ -5234,17 +5292,17 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/target-row-list/i18n/es.ts
-	var es_exports$7 = /* @__PURE__ */ __exportAll({ translations: () => translations$70 });
-	var translations$70;
+	var es_exports$7 = /* @__PURE__ */ __exportAll({ translations: () => translations$72 });
+	var translations$72;
 	var init_es$7 = __esmMin((() => {
-		translations$70 = {};
+		translations$72 = {};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/ai-query-brief-dialog/i18n/es.ts
-	var es_exports$6 = /* @__PURE__ */ __exportAll({ translations: () => translations$69 });
-	var translations$69;
+	var es_exports$6 = /* @__PURE__ */ __exportAll({ translations: () => translations$71 });
+	var translations$71;
 	var init_es$6 = __esmMin((() => {
-		translations$69 = {
+		translations$71 = {
 			"AI query brief": "Resumen de consulta para IA",
 			"This brief is intended for another AI to fetch raw Home Assistant history and hass_datapoints anomaly details. Review it, then copy it into your AI tool of choice.": "Este resumen esta pensado para que otra IA obtenga el historial sin procesar de Home Assistant y los detalles de anomalias de hass_datapoints. Revisalo y luego copialo en la herramienta de IA que prefieras.",
 			"Copy-ready brief": "Resumen listo para copiar",
@@ -5256,10 +5314,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/history-targets/i18n/es.ts
-	var es_exports$5 = /* @__PURE__ */ __exportAll({ translations: () => translations$68 });
-	var translations$68;
+	var es_exports$5 = /* @__PURE__ */ __exportAll({ translations: () => translations$70 });
+	var translations$70;
 	var init_es$5 = __esmMin((() => {
-		translations$68 = {
+		translations$70 = {
 			Targets: "Objetivos",
 			"Each row controls one chart series.": "Cada fila controla una serie del gráfico.",
 			"Add target": "Añadir objetivo",
@@ -5268,10 +5326,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/panel-shell/i18n/es.ts
-	var es_exports$4 = /* @__PURE__ */ __exportAll({ translations: () => translations$67 });
-	var translations$67;
+	var es_exports$4 = /* @__PURE__ */ __exportAll({ translations: () => translations$69 });
+	var translations$69;
 	var init_es$4 = __esmMin((() => {
-		translations$67 = {
+		translations$69 = {
 			"Loading Datapoints…": "Cargando puntos de datos…",
 			Datapoints: "Puntos de datos",
 			"Page options": "Opciones de la página",
@@ -5286,10 +5344,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/range-toolbar/i18n/es.ts
-	var es_exports$3 = /* @__PURE__ */ __exportAll({ translations: () => translations$66 });
-	var translations$66;
+	var es_exports$3 = /* @__PURE__ */ __exportAll({ translations: () => translations$68 });
+	var translations$68;
 	var init_es$3 = __esmMin((() => {
-		translations$66 = {
+		translations$68 = {
 			"Toggle sidebar": "Alternar barra lateral",
 			Start: "Inicio",
 			End: "Fin",
@@ -5314,26 +5372,27 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/series-preview-dialog/i18n/es.ts
-	var es_exports$2 = /* @__PURE__ */ __exportAll({ translations: () => translations$65 });
-	var translations$65;
+	var es_exports$2 = /* @__PURE__ */ __exportAll({ translations: () => translations$67 });
+	var translations$67;
 	var init_es$2 = __esmMin((() => {
-		translations$65 = {
+		translations$67 = {
 			Close: "Cerrar",
 			"Open in chart": "Abrir en el gráfico"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/i18n/es.ts
-	var es_exports$1 = /* @__PURE__ */ __exportAll({ translations: () => translations$64 });
-	var translations$64;
+	var es_exports$1 = /* @__PURE__ */ __exportAll({ translations: () => translations$66 });
+	var translations$66;
 	var init_es$1 = __esmMin((() => {
-		translations$64 = { "Selected range": "Intervalo seleccionado" };
+		translations$66 = { "Selected range": "Intervalo seleccionado" };
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/i18n/locales/es.ts
 	var es_exports = /* @__PURE__ */ __exportAll({ templates: () => templates$2 });
 	var modules$2, merged$2, templates$2;
 	var init_es = __esmMin((() => {
+		init_es$33();
 		init_es$32();
 		init_es$31();
 		init_es$30();
@@ -5367,12 +5426,13 @@
 		init_es$2();
 		init_es$1();
 		modules$2 = /* #__PURE__ */ Object.assign({
-			"../../../cards/action/i18n/es.ts": es_exports$32,
-			"../../../cards/history/history-chart/i18n/es.ts": es_exports$31,
-			"../../../cards/history/i18n/es.ts": es_exports$30,
-			"../../../cards/list/i18n/es.ts": es_exports$29,
-			"../../../cards/quick/i18n/es.ts": es_exports$28,
-			"../../../cards/sensor/i18n/es.ts": es_exports$27,
+			"../../../cards/action/i18n/es.ts": es_exports$33,
+			"../../../cards/history/history-chart/i18n/es.ts": es_exports$32,
+			"../../../cards/history/i18n/es.ts": es_exports$31,
+			"../../../cards/list/i18n/es.ts": es_exports$30,
+			"../../../cards/quick/i18n/es.ts": es_exports$29,
+			"../../../cards/sensor/i18n/es.ts": es_exports$28,
+			"../../../components/annotation-dialog/i18n/es.ts": es_exports$27,
 			"../../chart/i18n/es.ts": es_exports$26,
 			"../../domain/i18n/es.ts": es_exports$25,
 			"../../ha/i18n/es.ts": es_exports$24,
@@ -5406,10 +5466,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/action/i18n/pt.ts
-	var pt_exports$32 = /* @__PURE__ */ __exportAll({ translations: () => translations$63 });
-	var translations$63;
-	var init_pt$32 = __esmMin((() => {
-		translations$63 = {
+	var pt_exports$33 = /* @__PURE__ */ __exportAll({ translations: () => translations$65 });
+	var translations$65;
+	var init_pt$33 = __esmMin((() => {
+		translations$65 = {
 			General: "Geral",
 			"Related items": "Itens relacionados",
 			"Datapoint Appearance": "Aspeto do ponto de dados",
@@ -5426,10 +5486,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/history/history-chart/i18n/pt.ts
-	var pt_exports$31 = /* @__PURE__ */ __exportAll({ translations: () => translations$62 });
-	var translations$62;
-	var init_pt$31 = __esmMin((() => {
-		translations$62 = {
+	var pt_exports$32 = /* @__PURE__ */ __exportAll({ translations: () => translations$64 });
+	var translations$64;
+	var init_pt$32 = __esmMin((() => {
+		translations$64 = {
 			"Date window:": "Janela de datas:",
 			"Actual:": "Real:",
 			"Anomaly detection timed out for part of this chart.": "A deteção de anomalias excedeu o tempo limite em parte deste gráfico.",
@@ -5440,10 +5500,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/history/i18n/pt.ts
-	var pt_exports$30 = /* @__PURE__ */ __exportAll({ translations: () => translations$61 });
-	var translations$61;
-	var init_pt$30 = __esmMin((() => {
-		translations$61 = {
+	var pt_exports$31 = /* @__PURE__ */ __exportAll({ translations: () => translations$63 });
+	var translations$63;
+	var init_pt$31 = __esmMin((() => {
+		translations$63 = {
 			General: "Geral",
 			Entity: "Entidade",
 			"Multiple entities": "Múltiplas entidades",
@@ -5460,10 +5520,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/list/i18n/pt.ts
-	var pt_exports$29 = /* @__PURE__ */ __exportAll({ translations: () => translations$60 });
-	var translations$60;
-	var init_pt$29 = __esmMin((() => {
-		translations$60 = {
+	var pt_exports$30 = /* @__PURE__ */ __exportAll({ translations: () => translations$62 });
+	var translations$62;
+	var init_pt$30 = __esmMin((() => {
+		translations$62 = {
 			"Search datapoints…": "Pesquisar pontos de dados…",
 			"Delete record": "Eliminar registo",
 			Delete: "Eliminar",
@@ -5481,10 +5541,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/quick/i18n/pt.ts
-	var pt_exports$28 = /* @__PURE__ */ __exportAll({ translations: () => translations$59 });
-	var translations$59;
-	var init_pt$28 = __esmMin((() => {
-		translations$59 = {
+	var pt_exports$29 = /* @__PURE__ */ __exportAll({ translations: () => translations$61 });
+	var translations$61;
+	var init_pt$29 = __esmMin((() => {
+		translations$61 = {
 			General: "Geral",
 			"Icon & colour": "Ícone e cor",
 			"Related items": "Itens relacionados",
@@ -5502,10 +5562,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/sensor/i18n/pt.ts
-	var pt_exports$27 = /* @__PURE__ */ __exportAll({ translations: () => translations$58 });
-	var translations$58;
-	var init_pt$27 = __esmMin((() => {
-		translations$58 = {
+	var pt_exports$28 = /* @__PURE__ */ __exportAll({ translations: () => translations$60 });
+	var translations$60;
+	var init_pt$28 = __esmMin((() => {
+		translations$60 = {
 			Entity: "Entidade",
 			Display: "Visualização",
 			"Records list": "Lista de registos",
@@ -5524,11 +5584,24 @@
 		};
 	}));
 	//#endregion
+	//#region custom_components/hass_datapoints/src/components/annotation-dialog/i18n/pt.ts
+	var pt_exports$27 = /* @__PURE__ */ __exportAll({ translations: () => translations$59 });
+	var translations$59;
+	var init_pt$27 = __esmMin((() => {
+		translations$59 = {
+			"End time": "Hora de fim",
+			"Optional. Set it to cover a span of time, shown as a shaded band.": "Opcional. Defina-a para abranger um período, mostrado como uma faixa sombreada.",
+			Tags: "Etiquetas",
+			"Optional. Separate tags with commas.": "Opcional. Separe as etiquetas com vírgulas.",
+			"dishwasher, laundry": "máquina da loiça, roupa"
+		};
+	}));
+	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/chart/i18n/pt.ts
-	var pt_exports$26 = /* @__PURE__ */ __exportAll({ translations: () => translations$57 });
-	var translations$57;
+	var pt_exports$26 = /* @__PURE__ */ __exportAll({ translations: () => translations$58 });
+	var translations$58;
 	var init_pt$26 = __esmMin((() => {
-		translations$57 = {
+		translations$58 = {
 			"Add datapoint at {0}": "Adicionar ponto de dados às {0}",
 			Pinned: "Fixado",
 			"Unpin tooltip": "Desafixar dica",
@@ -5566,10 +5639,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/domain/i18n/pt.ts
-	var pt_exports$25 = /* @__PURE__ */ __exportAll({ translations: () => translations$56 });
-	var translations$56;
+	var pt_exports$25 = /* @__PURE__ */ __exportAll({ translations: () => translations$57 });
+	var translations$57;
 	var init_pt$25 = __esmMin((() => {
-		translations$56 = {
+		translations$57 = {
 			"Previous period": "Período anterior",
 			"Next period": "Período seguinte",
 			"2 periods back": "2 períodos atrás",
@@ -5590,10 +5663,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/ha/i18n/pt.ts
-	var pt_exports$24 = /* @__PURE__ */ __exportAll({ translations: () => translations$55 });
-	var translations$55;
+	var pt_exports$24 = /* @__PURE__ */ __exportAll({ translations: () => translations$56 });
+	var translations$56;
 	var init_pt$24 = __esmMin((() => {
-		translations$55 = {
+		translations$56 = {
 			"Confirm delete": "Confirmar eliminação",
 			"Are you sure you want to delete this item?": "Tem a certeza de que pretende eliminar este item?",
 			Cancel: "Cancelar",
@@ -5608,10 +5681,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/history-page/i18n/pt.ts
-	var pt_exports$23 = /* @__PURE__ */ __exportAll({ translations: () => translations$54 });
-	var translations$54;
+	var pt_exports$23 = /* @__PURE__ */ __exportAll({ translations: () => translations$55 });
+	var translations$55;
 	var init_pt$23 = __esmMin((() => {
-		translations$54 = {
+		translations$55 = {
 			"entity_id={0}": "entity_id={0}",
 			"device_id={0}": "device_id={0}",
 			"area_id={0}": "area_id={0}",
@@ -5709,20 +5782,20 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/timeline/i18n/pt.ts
-	var pt_exports$22 = /* @__PURE__ */ __exportAll({ translations: () => translations$53 });
-	var translations$53;
+	var pt_exports$22 = /* @__PURE__ */ __exportAll({ translations: () => translations$54 });
+	var translations$54;
 	var init_pt$22 = __esmMin((() => {
-		translations$53 = {
+		translations$54 = {
 			Wk: "Sem.",
 			"Week of": "Semana de"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-aggregate-group/i18n/pt.ts
-	var pt_exports$21 = /* @__PURE__ */ __exportAll({ translations: () => translations$52 });
-	var translations$52;
+	var pt_exports$21 = /* @__PURE__ */ __exportAll({ translations: () => translations$53 });
+	var translations$53;
 	var init_pt$21 = __esmMin((() => {
-		translations$52 = {
+		translations$53 = {
 			"Aggregate series": "Séries agregadas",
 			"Count changes to a state": "Contar mudanças para um estado",
 			"Count all state changes": "Contar todas as mudanças de estado",
@@ -5767,10 +5840,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-anomaly-group/i18n/pt.ts
-	var pt_exports$20 = /* @__PURE__ */ __exportAll({ translations: () => translations$51 });
-	var translations$51;
+	var pt_exports$20 = /* @__PURE__ */ __exportAll({ translations: () => translations$52 });
+	var translations$52;
 	var init_pt$20 = __esmMin((() => {
-		translations$51 = {
+		translations$52 = {
 			Direction: "Direção",
 			Both: "Ambos",
 			Above: "Acima",
@@ -5818,10 +5891,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-delta-group/i18n/pt.ts
-	var pt_exports$19 = /* @__PURE__ */ __exportAll({ translations: () => translations$50 });
-	var translations$50;
+	var pt_exports$19 = /* @__PURE__ */ __exportAll({ translations: () => translations$51 });
+	var translations$51;
 	var init_pt$19 = __esmMin((() => {
-		translations$50 = {
+		translations$51 = {
 			"Show delta vs selected date window": "Mostrar delta face à janela de datas selecionada",
 			"Select a date window tab to enable delta analysis.": "Selecione um separador de janela de datas para ativar a análise delta.",
 			"Show delta in tooltip": "Mostrar delta na dica",
@@ -5830,10 +5903,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-rate-group/i18n/pt.ts
-	var pt_exports$18 = /* @__PURE__ */ __exportAll({ translations: () => translations$49 });
-	var translations$49;
+	var pt_exports$18 = /* @__PURE__ */ __exportAll({ translations: () => translations$50 });
+	var translations$50;
 	var init_pt$18 = __esmMin((() => {
-		translations$49 = {
+		translations$50 = {
 			"Show rate of change": "Mostrar taxa de variação",
 			"Show rate of change crosshairs": "Mostrar guias da taxa de variação",
 			"Rate window": "Janela da taxa",
@@ -5845,10 +5918,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-sample-group/i18n/pt.ts
-	var pt_exports$17 = /* @__PURE__ */ __exportAll({ translations: () => translations$48 });
-	var translations$48;
+	var pt_exports$17 = /* @__PURE__ */ __exportAll({ translations: () => translations$49 });
+	var translations$49;
 	var init_pt$17 = __esmMin((() => {
-		translations$48 = {
+		translations$49 = {
 			Downsampling: "Reamostragem",
 			Interval: "Intervalo",
 			Aggregate: "Agregado",
@@ -5880,20 +5953,20 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-summary-group/i18n/pt.ts
-	var pt_exports$16 = /* @__PURE__ */ __exportAll({ translations: () => translations$47 });
-	var translations$47;
+	var pt_exports$16 = /* @__PURE__ */ __exportAll({ translations: () => translations$48 });
+	var translations$48;
 	var init_pt$16 = __esmMin((() => {
-		translations$47 = {
+		translations$48 = {
 			"Show min / max / mean": "Mostrar mín. / máx. / média",
 			"Show range shading": "Mostrar sombreamento do intervalo"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-threshold-group/i18n/pt.ts
-	var pt_exports$15 = /* @__PURE__ */ __exportAll({ translations: () => translations$46 });
-	var translations$46;
+	var pt_exports$15 = /* @__PURE__ */ __exportAll({ translations: () => translations$47 });
+	var translations$47;
 	var init_pt$15 = __esmMin((() => {
-		translations$46 = {
+		translations$47 = {
 			"Show threshold analysis": "Mostrar análise de limiar",
 			"Shade threshold area": "Sombrear área do limiar",
 			Threshold: "Limiar",
@@ -5904,10 +5977,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/analysis-trend-group/i18n/pt.ts
-	var pt_exports$14 = /* @__PURE__ */ __exportAll({ translations: () => translations$45 });
-	var translations$45;
+	var pt_exports$14 = /* @__PURE__ */ __exportAll({ translations: () => translations$46 });
+	var translations$46;
 	var init_pt$14 = __esmMin((() => {
-		translations$45 = {
+		translations$46 = {
 			"Show trend lines": "Mostrar linhas de tendência",
 			"Show trend crosshairs": "Mostrar guias da tendência",
 			"Trend method": "Método de tendência",
@@ -5925,10 +5998,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/anomaly-monitor-wizard/i18n/pt.ts
-	var pt_exports$13 = /* @__PURE__ */ __exportAll({ translations: () => translations$44 });
-	var translations$44;
+	var pt_exports$13 = /* @__PURE__ */ __exportAll({ translations: () => translations$45 });
+	var translations$45;
 	var init_pt$13 = __esmMin((() => {
-		translations$44 = {
+		translations$45 = {
 			"Add all series from chart": "Adicionar todas as séries do gráfico",
 			"Add from current chart": "Adicionar do gráfico atual",
 			"Create anomaly monitor": "Criar monitor de anomalias",
@@ -5938,10 +6011,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/anomaly-monitors-panel/i18n/pt.ts
-	var pt_exports$12 = /* @__PURE__ */ __exportAll({ translations: () => translations$43 });
-	var translations$43;
+	var pt_exports$12 = /* @__PURE__ */ __exportAll({ translations: () => translations$44 });
+	var translations$44;
 	var init_pt$12 = __esmMin((() => {
-		translations$43 = {
+		translations$44 = {
 			Unverified: "Não verificado",
 			Retry: "Tentar novamente",
 			"Anomaly activity timed out.": "A atividade de anomalias excedeu o tempo limite.",
@@ -5962,20 +6035,20 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/comparison-tab-rail/i18n/pt.ts
-	var pt_exports$11 = /* @__PURE__ */ __exportAll({ translations: () => translations$42 });
-	var translations$42;
+	var pt_exports$11 = /* @__PURE__ */ __exportAll({ translations: () => translations$43 });
+	var translations$43;
 	var init_pt$11 = __esmMin((() => {
-		translations$42 = {
+		translations$43 = {
 			"Add date window": "Adicionar janela de datas",
 			"No data yet for this period": "Ainda não há dados para este período"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/date-window-dialog/i18n/pt.ts
-	var pt_exports$10 = /* @__PURE__ */ __exportAll({ translations: () => translations$41 });
-	var translations$41;
+	var pt_exports$10 = /* @__PURE__ */ __exportAll({ translations: () => translations$42 });
+	var translations$42;
 	var init_pt$10 = __esmMin((() => {
-		translations$41 = {
+		translations$42 = {
 			Name: "Nome",
 			Start: "Início",
 			End: "Fim",
@@ -6002,10 +6075,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/sidebar-options/sections/i18n/pt.ts
-	var pt_exports$9 = /* @__PURE__ */ __exportAll({ translations: () => translations$40 });
-	var translations$40;
+	var pt_exports$9 = /* @__PURE__ */ __exportAll({ translations: () => translations$41 });
+	var translations$41;
 	var init_pt$9 = __esmMin((() => {
-		translations$40 = {
+		translations$41 = {
 			Datapoints: "Pontos de dados",
 			"Choose which annotation datapoints appear on the chart.": "Escolha quais os pontos de dados de anotação que aparecem no gráfico.",
 			"Linked to selected targets": "Ligados aos alvos selecionados",
@@ -6015,10 +6088,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/target-row/i18n/pt.ts
-	var pt_exports$8 = /* @__PURE__ */ __exportAll({ translations: () => translations$39 });
-	var translations$39;
+	var pt_exports$8 = /* @__PURE__ */ __exportAll({ translations: () => translations$40 });
+	var translations$40;
 	var init_pt$8 = __esmMin((() => {
-		translations$39 = {
+		translations$40 = {
 			"Analysis configured": "Análise configurada",
 			"Configure analysis": "Configurar análise",
 			"Stepped series": "Série em degraus",
@@ -6030,17 +6103,17 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/molecules/target-row-list/i18n/pt.ts
-	var pt_exports$7 = /* @__PURE__ */ __exportAll({ translations: () => translations$38 });
-	var translations$38;
+	var pt_exports$7 = /* @__PURE__ */ __exportAll({ translations: () => translations$39 });
+	var translations$39;
 	var init_pt$7 = __esmMin((() => {
-		translations$38 = {};
+		translations$39 = {};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/ai-query-brief-dialog/i18n/pt.ts
-	var pt_exports$6 = /* @__PURE__ */ __exportAll({ translations: () => translations$37 });
-	var translations$37;
+	var pt_exports$6 = /* @__PURE__ */ __exportAll({ translations: () => translations$38 });
+	var translations$38;
 	var init_pt$6 = __esmMin((() => {
-		translations$37 = {
+		translations$38 = {
 			"AI query brief": "Resumo de consulta para IA",
 			"This brief is intended for another AI to fetch raw Home Assistant history and hass_datapoints anomaly details. Review it, then copy it into your AI tool of choice.": "Este resumo foi feito para outra IA obter o historico bruto do Home Assistant e os detalhes de anomalias do hass_datapoints. Revise-o e depois copie-o para a ferramenta de IA de sua escolha.",
 			"Copy-ready brief": "Resumo pronto para copiar",
@@ -6052,10 +6125,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/history-targets/i18n/pt.ts
-	var pt_exports$5 = /* @__PURE__ */ __exportAll({ translations: () => translations$36 });
-	var translations$36;
+	var pt_exports$5 = /* @__PURE__ */ __exportAll({ translations: () => translations$37 });
+	var translations$37;
 	var init_pt$5 = __esmMin((() => {
-		translations$36 = {
+		translations$37 = {
 			Targets: "Alvos",
 			"Each row controls one chart series.": "Cada linha controla uma série do gráfico.",
 			"Add target": "Adicionar alvo",
@@ -6064,10 +6137,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/panel-shell/i18n/pt.ts
-	var pt_exports$4 = /* @__PURE__ */ __exportAll({ translations: () => translations$35 });
-	var translations$35;
+	var pt_exports$4 = /* @__PURE__ */ __exportAll({ translations: () => translations$36 });
+	var translations$36;
 	var init_pt$4 = __esmMin((() => {
-		translations$35 = {
+		translations$36 = {
 			"Loading Datapoints…": "A carregar pontos de dados…",
 			Datapoints: "Pontos de dados",
 			"Page options": "Opções da página",
@@ -6082,10 +6155,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/range-toolbar/i18n/pt.ts
-	var pt_exports$3 = /* @__PURE__ */ __exportAll({ translations: () => translations$34 });
-	var translations$34;
+	var pt_exports$3 = /* @__PURE__ */ __exportAll({ translations: () => translations$35 });
+	var translations$35;
 	var init_pt$3 = __esmMin((() => {
-		translations$34 = {
+		translations$35 = {
 			"Toggle sidebar": "Alternar barra lateral",
 			Start: "Início",
 			End: "Fim",
@@ -6110,26 +6183,27 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/components/series-preview-dialog/i18n/pt.ts
-	var pt_exports$2 = /* @__PURE__ */ __exportAll({ translations: () => translations$33 });
-	var translations$33;
+	var pt_exports$2 = /* @__PURE__ */ __exportAll({ translations: () => translations$34 });
+	var translations$34;
 	var init_pt$2 = __esmMin((() => {
-		translations$33 = {
+		translations$34 = {
 			Close: "Fechar",
 			"Open in chart": "Abrir no gráfico"
 		};
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/panels/datapoints/i18n/pt.ts
-	var pt_exports$1 = /* @__PURE__ */ __exportAll({ translations: () => translations$32 });
-	var translations$32;
+	var pt_exports$1 = /* @__PURE__ */ __exportAll({ translations: () => translations$33 });
+	var translations$33;
 	var init_pt$1 = __esmMin((() => {
-		translations$32 = { "Selected range": "Intervalo selecionado" };
+		translations$33 = { "Selected range": "Intervalo selecionado" };
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/i18n/locales/pt.ts
 	var pt_exports = /* @__PURE__ */ __exportAll({ templates: () => templates$1 });
 	var modules$1, merged$1, templates$1;
 	var init_pt = __esmMin((() => {
+		init_pt$33();
 		init_pt$32();
 		init_pt$31();
 		init_pt$30();
@@ -6163,12 +6237,13 @@
 		init_pt$2();
 		init_pt$1();
 		modules$1 = /* #__PURE__ */ Object.assign({
-			"../../../cards/action/i18n/pt.ts": pt_exports$32,
-			"../../../cards/history/history-chart/i18n/pt.ts": pt_exports$31,
-			"../../../cards/history/i18n/pt.ts": pt_exports$30,
-			"../../../cards/list/i18n/pt.ts": pt_exports$29,
-			"../../../cards/quick/i18n/pt.ts": pt_exports$28,
-			"../../../cards/sensor/i18n/pt.ts": pt_exports$27,
+			"../../../cards/action/i18n/pt.ts": pt_exports$33,
+			"../../../cards/history/history-chart/i18n/pt.ts": pt_exports$32,
+			"../../../cards/history/i18n/pt.ts": pt_exports$31,
+			"../../../cards/list/i18n/pt.ts": pt_exports$30,
+			"../../../cards/quick/i18n/pt.ts": pt_exports$29,
+			"../../../cards/sensor/i18n/pt.ts": pt_exports$28,
+			"../../../components/annotation-dialog/i18n/pt.ts": pt_exports$27,
 			"../../chart/i18n/pt.ts": pt_exports$26,
 			"../../domain/i18n/pt.ts": pt_exports$25,
 			"../../ha/i18n/pt.ts": pt_exports$24,
@@ -6202,10 +6277,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/action/i18n/zh-hans.ts
-	var zh_hans_exports$32 = /* @__PURE__ */ __exportAll({ translations: () => translations$31 });
-	var translations$31;
-	var init_zh_hans$32 = __esmMin((() => {
-		translations$31 = {
+	var zh_hans_exports$33 = /* @__PURE__ */ __exportAll({ translations: () => translations$32 });
+	var translations$32;
+	var init_zh_hans$33 = __esmMin((() => {
+		translations$32 = {
 			General: "常规",
 			"Related items": "关联项",
 			"Datapoint Appearance": "数据点外观",
@@ -6222,10 +6297,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/history/history-chart/i18n/zh-hans.ts
-	var zh_hans_exports$31 = /* @__PURE__ */ __exportAll({ translations: () => translations$30 });
-	var translations$30;
-	var init_zh_hans$31 = __esmMin((() => {
-		translations$30 = {
+	var zh_hans_exports$32 = /* @__PURE__ */ __exportAll({ translations: () => translations$31 });
+	var translations$31;
+	var init_zh_hans$32 = __esmMin((() => {
+		translations$31 = {
 			"Date window:": "日期窗口：",
 			"Actual:": "实际：",
 			"Anomaly detection timed out for part of this chart.": "此图表的部分异常检测超时。",
@@ -6236,10 +6311,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/history/i18n/zh-hans.ts
-	var zh_hans_exports$30 = /* @__PURE__ */ __exportAll({ translations: () => translations$29 });
-	var translations$29;
-	var init_zh_hans$30 = __esmMin((() => {
-		translations$29 = {
+	var zh_hans_exports$31 = /* @__PURE__ */ __exportAll({ translations: () => translations$30 });
+	var translations$30;
+	var init_zh_hans$31 = __esmMin((() => {
+		translations$30 = {
 			General: "常规",
 			Entity: "实体",
 			"Multiple entities": "多个实体",
@@ -6256,10 +6331,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/list/i18n/zh-hans.ts
-	var zh_hans_exports$29 = /* @__PURE__ */ __exportAll({ translations: () => translations$28 });
-	var translations$28;
-	var init_zh_hans$29 = __esmMin((() => {
-		translations$28 = {
+	var zh_hans_exports$30 = /* @__PURE__ */ __exportAll({ translations: () => translations$29 });
+	var translations$29;
+	var init_zh_hans$30 = __esmMin((() => {
+		translations$29 = {
 			"Search datapoints…": "搜索数据点…",
 			"Delete record": "删除记录",
 			Delete: "删除",
@@ -6277,10 +6352,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/quick/i18n/zh-hans.ts
-	var zh_hans_exports$28 = /* @__PURE__ */ __exportAll({ translations: () => translations$27 });
-	var translations$27;
-	var init_zh_hans$28 = __esmMin((() => {
-		translations$27 = {
+	var zh_hans_exports$29 = /* @__PURE__ */ __exportAll({ translations: () => translations$28 });
+	var translations$28;
+	var init_zh_hans$29 = __esmMin((() => {
+		translations$28 = {
 			General: "常规",
 			"Icon & colour": "图标和颜色",
 			"Related items": "关联项",
@@ -6298,10 +6373,10 @@
 	}));
 	//#endregion
 	//#region custom_components/hass_datapoints/src/cards/sensor/i18n/zh-hans.ts
-	var zh_hans_exports$27 = /* @__PURE__ */ __exportAll({ translations: () => translations$26 });
-	var translations$26;
-	var init_zh_hans$27 = __esmMin((() => {
-		translations$26 = {
+	var zh_hans_exports$28 = /* @__PURE__ */ __exportAll({ translations: () => translations$27 });
+	var translations$27;
+	var init_zh_hans$28 = __esmMin((() => {
+		translations$27 = {
 			Entity: "实体",
 			Display: "显示",
 			"Records list": "记录列表",
@@ -6317,6 +6392,19 @@
 			"Max records to show (blank = all)": "显示的最大记录数（留空 = 全部）",
 			"Show full message": "显示完整消息",
 			"User will be able to expand the row if hidden": "如果该行被隐藏，用户仍可展开它"
+		};
+	}));
+	//#endregion
+	//#region custom_components/hass_datapoints/src/components/annotation-dialog/i18n/zh-hans.ts
+	var zh_hans_exports$27 = /* @__PURE__ */ __exportAll({ translations: () => translations$26 });
+	var translations$26;
+	var init_zh_hans$27 = __esmMin((() => {
+		translations$26 = {
+			"End time": "结束时间",
+			"Optional. Set it to cover a span of time, shown as a shaded band.": "可选。设置后覆盖一段时间，并显示为阴影带。",
+			Tags: "标签",
+			"Optional. Separate tags with commas.": "可选。用逗号分隔标签。",
+			"dishwasher, laundry": "洗碗机, 洗衣"
 		};
 	}));
 	//#endregion
@@ -6926,6 +7014,7 @@
 	var zh_hans_exports = /* @__PURE__ */ __exportAll({ templates: () => templates });
 	var modules, merged, templates;
 	var init_zh_hans = __esmMin((() => {
+		init_zh_hans$33();
 		init_zh_hans$32();
 		init_zh_hans$31();
 		init_zh_hans$30();
@@ -6959,12 +7048,13 @@
 		init_zh_hans$2();
 		init_zh_hans$1();
 		modules = /* #__PURE__ */ Object.assign({
-			"../../../cards/action/i18n/zh-hans.ts": zh_hans_exports$32,
-			"../../../cards/history/history-chart/i18n/zh-hans.ts": zh_hans_exports$31,
-			"../../../cards/history/i18n/zh-hans.ts": zh_hans_exports$30,
-			"../../../cards/list/i18n/zh-hans.ts": zh_hans_exports$29,
-			"../../../cards/quick/i18n/zh-hans.ts": zh_hans_exports$28,
-			"../../../cards/sensor/i18n/zh-hans.ts": zh_hans_exports$27,
+			"../../../cards/action/i18n/zh-hans.ts": zh_hans_exports$33,
+			"../../../cards/history/history-chart/i18n/zh-hans.ts": zh_hans_exports$32,
+			"../../../cards/history/i18n/zh-hans.ts": zh_hans_exports$31,
+			"../../../cards/list/i18n/zh-hans.ts": zh_hans_exports$30,
+			"../../../cards/quick/i18n/zh-hans.ts": zh_hans_exports$29,
+			"../../../cards/sensor/i18n/zh-hans.ts": zh_hans_exports$28,
+			"../../../components/annotation-dialog/i18n/zh-hans.ts": zh_hans_exports$27,
 			"../../chart/i18n/zh-hans.ts": zh_hans_exports$26,
 			"../../domain/i18n/zh-hans.ts": zh_hans_exports$25,
 			"../../ha/i18n/zh-hans.ts": zh_hans_exports$24,
@@ -10445,8 +10535,19 @@
 		return rowCount * (laneHeight + gap);
 	}
 	/**
-	* Canvas-based chart renderer – grids, lines, annotations.
+	* Return the [start, end] epoch-ms span of a range note, or null for a point
+	* note or an unparseable/backwards range.
 	*/
+	function annotationRangeSpan(event) {
+		if (!event.end_timestamp) return null;
+		const start = new Date(event.timestamp).getTime();
+		const end = new Date(event.end_timestamp).getTime();
+		if (Number.isNaN(start) || Number.isNaN(end) || !(end > start)) return null;
+		return {
+			start,
+			end
+		};
+	}
 	var ChartRenderer = class ChartRenderer {
 		constructor(canvas, cssWidth, cssHeight) {
 			_defineProperty(this, "canvas", void 0);
@@ -11004,6 +11105,64 @@
 				ctx.fillText(options.label, x + ROW_LABEL_X_OFFSET, y + height / 2);
 				ctx.restore();
 			}
+		}
+		/**
+		* Shade the time span of every range note (an event with `end_timestamp`)
+		* as a translucent band across the plot, with solid edges and the note's
+		* message at the top-left of the band. Point notes are ignored. Returns the
+		* clamped pixel extent of each visible band for hit-testing.
+		*/
+		drawAnnotationRanges(events, t0, t1, options = {}) {
+			const { ctx, pad } = this;
+			const alpha = options.alpha ?? .16;
+			const showLabels = options.showLabels !== false;
+			const hits = [];
+			for (const event of events) {
+				const span = annotationRangeSpan(event);
+				if (!span) continue;
+				const start = Math.max(t0, span.start);
+				const end = Math.min(t1, span.end);
+				if (!(start < end)) continue;
+				const x0 = this.xOf(start, t0, t1);
+				const x1 = this.xOf(end, t0, t1);
+				const width = Math.max(1, x1 - x0);
+				const color = event.color || "#03a9f4";
+				ctx.save();
+				ctx.fillStyle = hexToRgba(color, alpha);
+				ctx.fillRect(x0, pad.top, width, this.ch);
+				ctx.strokeStyle = color;
+				ctx.lineWidth = 1;
+				ctx.globalAlpha = .6;
+				ctx.beginPath();
+				if (span.start >= t0) {
+					ctx.moveTo(x0, pad.top);
+					ctx.lineTo(x0, pad.top + this.ch);
+				}
+				if (span.end <= t1) {
+					ctx.moveTo(x1, pad.top);
+					ctx.lineTo(x1, pad.top + this.ch);
+				}
+				ctx.stroke();
+				ctx.restore();
+				if (showLabels && event.message && width > 42) {
+					ctx.save();
+					ctx.beginPath();
+					ctx.rect(x0, pad.top, width, this.ch);
+					ctx.clip();
+					ctx.font = "11px sans-serif";
+					ctx.fillStyle = color;
+					ctx.textAlign = "left";
+					ctx.textBaseline = "top";
+					ctx.fillText(event.message, x0 + 18, pad.top + 4);
+					ctx.restore();
+				}
+				hits.push({
+					event,
+					x0,
+					x1
+				});
+			}
+			return hits;
 		}
 		drawAnnotations(events, t0, t1, options = {}) {
 			const { ctx, pad } = this;
@@ -13240,9 +13399,11 @@
 		let startX = 0;
 		let currentX = 0;
 		let dragging = false;
+		let labelling = false;
 		const hideSelection = () => {
 			selection.hidden = true;
 			selection.classList.remove("visible");
+			selection.classList.remove("labelling");
 		};
 		const clientXToTime = (clientX) => {
 			const localX = clampChartValue(clientX - canvas.getBoundingClientRect().left, renderer.pad.left, renderer.pad.left + renderer.cw);
@@ -13263,8 +13424,10 @@
 			selection.style.height = `${renderer.ch}px`;
 			selection.hidden = false;
 			selection.classList.add("visible");
+			selection.classList.toggle("labelling", labelling);
 		};
 		const emitPreview = () => {
+			if (labelling) return;
 			if (!dragging || Math.abs(currentX - startX) < 8) {
 				options.onPreview?.(null);
 				return;
@@ -13318,7 +13481,11 @@
 			const rectLeft = canvas.getBoundingClientRect().left;
 			const startTime = Math.min(clientXToTime(rectLeft + startX), clientXToTime(rectLeft + endX));
 			const endTime = Math.max(clientXToTime(rectLeft + startX), clientXToTime(rectLeft + endX));
-			options.onZoom?.({
+			if (labelling) options.onRangeSelect?.({
+				startTime,
+				endTime
+			});
+			else options.onZoom?.({
 				startTime,
 				endTime
 			});
@@ -13331,6 +13498,7 @@
 			startX = clampChartValue(ev.clientX - rect.left, renderer.pad.left, renderer.pad.left + renderer.cw);
 			currentX = startX;
 			dragging = false;
+			labelling = ev.shiftKey && typeof options.onRangeSelect === "function";
 			interactionState._chartZoomDragging = false;
 			options.onPreview?.(null);
 			window.addEventListener("pointermove", onPointerMove);
@@ -15956,6 +16124,12 @@
   }
   .chart-zoom-selection.visible {
     opacity: 1;
+  }
+  /* Shift-drag selects a span to label rather than to zoom into. */
+  .chart-zoom-selection.labelling {
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--accent-color, #ff9800) 85%, transparent);
+    background: color-mix(in srgb, var(--accent-color, #ff9800) 16%, transparent);
   }
   .chart-add-annotation {
     position: absolute;
@@ -19096,6 +19270,7 @@
 				this._lastAnomalyRegions = anomalyRegions;
 			} else this._lastAnomalyRegions = [];
 			const effectiveComparisonHoverSeries = comparisonHoverSeries.filter((entry) => !hiddenComparisonEntityIds.has(entry.relatedEntityId || entry.entityId));
+			renderer.drawAnnotationRanges(chartEvents, renderT0, renderT1);
 			renderer.drawAnnotations(chartEvents, renderT0, renderT1, {
 				showLines: this._config.show_event_lines !== false,
 				showMarkers: this._config.show_event_lines !== false
@@ -19163,7 +19338,11 @@
 				attachLineChartRangeZoom(this, canvas, renderer, renderT0, renderT1, {
 					onPreview: (range) => this._dispatchZoomPreview(range),
 					onZoom: ({ startTime, endTime }) => this._applyZoomRange(startTime, endTime),
-					onReset: () => this._clearZoomRange()
+					onReset: () => this._clearZoomRange(),
+					onRangeSelect: this._canAddAnnotation ? ({ startTime, endTime }) => this._handleChartAddAnnotation({
+						timeMs: startTime,
+						endTimeMs: endTime
+					}) : void 0
 				});
 			} else {
 				if (this._chartHoverCleanup) {
@@ -19499,6 +19678,7 @@
 					if (!this._hiddenSeries.has(bgItem.entityId) && bgItem.spans?.length) renderer.drawStateBands(bgItem.spans, renderT0, renderT1, bgItem.color, .1);
 				});
 				if (shouldDrawCorrelatedAnomalySpans && correlatedAnomalySpans.length) renderer.drawStateBands(correlatedAnomalySpans, renderT0, renderT1, "#ef4444", .1);
+				renderer.drawAnnotationRanges(events, renderT0, renderT1);
 				renderer.drawAnnotations(events, renderT0, renderT1, {
 					showLines: this._config.show_event_lines !== false,
 					showMarkers: this._config.show_event_lines !== false
@@ -20290,6 +20470,53 @@
 		return new Set((Array.isArray(hiddenEventIds) ? hiddenEventIds : []).filter(Boolean));
 	}
 	//#endregion
+	//#region custom_components/hass_datapoints/src/lib/domain/annotation-range.ts
+	/**
+	* Helpers for time-range notes created from the annotation dialog.
+	*/
+	var MAX_TAGS = 32;
+	var MAX_TAG_LENGTH = 64;
+	/**
+	* Split a comma-separated tag field into clean tags: trimmed, empties dropped,
+	* de-duplicated case-insensitively (first spelling wins), capped to the limits
+	* the backend accepts.
+	*/
+	function parseTagsInput(value) {
+		const tags = [];
+		const seen = /* @__PURE__ */ new Set();
+		for (const raw of value.split(",")) {
+			const tag = raw.trim().slice(0, MAX_TAG_LENGTH);
+			const key = tag.toLocaleLowerCase();
+			if (!tag || seen.has(key)) continue;
+			seen.add(key);
+			tags.push(tag);
+			if (tags.length >= MAX_TAGS) break;
+		}
+		return tags;
+	}
+	/**
+	* Return ISO start/end strings for a note from two `datetime-local` values.
+	* The end is omitted when blank, unparseable or equal to the start; the two
+	* are swapped when the end comes first so the range always runs forward.
+	*/
+	function resolveRangeDates(startValue, endValue) {
+		const start = parseLocalDateTime(startValue);
+		const end = parseLocalDateTime(endValue);
+		if (!start) return end ? { end_date: end.toISOString() } : {};
+		if (!end || end.getTime() === start.getTime()) return { date: start.toISOString() };
+		const [first, second] = end.getTime() < start.getTime() ? [end, start] : [start, end];
+		return {
+			date: first.toISOString(),
+			end_date: second.toISOString()
+		};
+	}
+	function parseLocalDateTime(value) {
+		const trimmed = value.trim();
+		if (!trimmed) return null;
+		const parsed = new Date(trimmed);
+		return Number.isFinite(parsed.getTime()) ? parsed : null;
+	}
+	//#endregion
 	//#region custom_components/hass_datapoints/src/lib/data/events-api.ts
 	async function fetchEvents(hass, startTime, endTime, entityIds) {
 		try {
@@ -21021,11 +21248,15 @@
 			const payload = { message };
 			const annotation = (annotationEl?.value || "").trim();
 			if (annotation) payload.annotation = annotation;
+			const endDateEl = this._panelEl.querySelector("#chart-context-end-date");
+			const tagsEl = this._panelEl.querySelector("#chart-context-tags");
 			const dateVal = (dateEl?.value || "").trim();
-			if (dateVal) {
-				const parsedDate = new Date(dateVal);
-				payload.date = Number.isFinite(parsedDate.getTime()) ? parsedDate.toISOString() : dateVal;
-			}
+			const range = resolveRangeDates(dateVal, endDateEl?.value || "");
+			if (range.date) payload.date = range.date;
+			else if (dateVal) payload.date = dateVal;
+			if (range.end_date) payload.end_date = range.end_date;
+			const tags = parseTagsInput(tagsEl?.value || "");
+			if (tags.length) payload.tags = tags;
 			const icon = iconPicker?.value;
 			if (icon) payload.icon = icon;
 			payload.color = colorInput?.value || "#03a9f4";
@@ -21072,6 +21303,7 @@
         .context-form-row { display: grid; gap: 16px; align-items: start; }
         .context-form-row-message-date { grid-template-columns: minmax(0, 1fr) 220px; }
         .context-form-row-icon-color { grid-template-columns: 220px auto; }
+        .context-form-row-range-tags { grid-template-columns: 220px minmax(0, 1fr); }
         .context-form-field { display: grid; gap: 6px; min-width: 0; }
         .context-form-label { font-size: 0.9rem; font-weight: 600; color: var(--primary-text-color); }
         .context-form-help { font-size: 0.8rem; color: var(--secondary-text-color); line-height: 1.45; }
@@ -21099,6 +21331,7 @@
         .context-form-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-left: auto; }
         @media (max-width: 600px) {
           .context-form-row-message-date,
+          .context-form-row-range-tags,
           .context-form-row-icon-color { grid-template-columns: minmax(0, 1fr); }
         }
       </style>
@@ -21118,19 +21351,32 @@
                 <input id="chart-context-date" class="context-text-input context-date-input" type="datetime-local" value="${esc(this.formatDate(hover.timeMs))}">
               </div>
             </div>
-            <!-- Row 2: Annotation -->
+            <!-- Row 2: End time (time-range notes) + Tags -->
+            <div class="context-form-row context-form-row-range-tags">
+              <div class="context-form-field">
+                <label class="context-form-label" for="chart-context-end-date">${esc(msg("End time"))}</label>
+                <div class="context-form-help">${esc(msg("Optional. Set it to cover a span of time, shown as a shaded band."))}</div>
+                <input id="chart-context-end-date" class="context-text-input context-date-input" type="datetime-local" value="${hover.endTimeMs ? esc(this.formatDate(hover.endTimeMs)) : ""}">
+              </div>
+              <div class="context-form-field">
+                <label class="context-form-label" for="chart-context-tags">${esc(msg("Tags"))}</label>
+                <div class="context-form-help">${esc(msg("Optional. Separate tags with commas."))}</div>
+                <input id="chart-context-tags" class="context-text-input" type="text" placeholder="${esc(msg("dishwasher, laundry"))}">
+              </div>
+            </div>
+            <!-- Row 3: Annotation -->
             <div class="context-form-field">
               <label class="context-form-label" for="chart-context-annotation">Annotation</label>
               <div class="context-form-help">Add any longer context, outcome, or note you want to keep with this data point.</div>
               <textarea id="chart-context-annotation" class="context-annotation-input" placeholder="Detailed note shown on chart hover..."></textarea>
             </div>
-            <!-- Row 3: Linked targets -->
+            <!-- Row 4: Linked targets -->
             <div class="context-form-field">
               <label class="context-form-label">Linked targets</label>
               <div id="chart-context-linked-targets"></div>
               <ha-selector id="chart-context-target"></ha-selector>
             </div>
-            <!-- Row 4: Icon + Color -->
+            <!-- Row 5: Icon + Color -->
             <div class="context-form-row context-form-row-icon-color">
               <div class="context-form-field">
                 <label class="context-form-label" for="chart-context-icon">Icon</label>
@@ -47644,6 +47890,20 @@
     gap: 8px;
     flex-wrap: wrap;
   }
+  .ev-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--secondary-text-color);
+    background: color-mix(
+      in srgb,
+      var(--secondary-text-color) 12%,
+      transparent
+    );
+  }
 
   .ev-history-link {
     display: inline-flex;
@@ -48112,9 +48372,12 @@
 			const visibilityIcon = isHidden ? "mdi:eye" : "mdi:eye-off";
 			const visibilityLabel = isHidden ? this.context.language.showChartMarker : this.context.language.hideChartMarker;
 			const isEditing = this.context.editing;
+			const isSimple = !annText && !hasRelated;
+			const timeLabel = ev.end_timestamp ? fmtDateTimeRange(ev.timestamp, ev.end_timestamp) : fmtDateTime(ev.timestamp);
+			const tags = Array.isArray(ev.tags) ? ev.tags : [];
 			return b`
       <div
-        class="event-item${isExpandable ? " expandable" : ""}${isHidden ? " is-hidden" : ""}${!annText && !hasRelated ? " simple" : ""}"
+        class="event-item${isExpandable ? " expandable" : ""}${isHidden ? " is-hidden" : ""}${isSimple ? " simple" : ""}"
         data-id=${ev.id}
         @mouseenter=${() => {
 				this._dispatch("dp-hover-event-record", {
@@ -48168,12 +48431,11 @@
 			}}
                 >
                   <ha-icon icon="mdi:history"></ha-icon>
-                  <span
-                    class="ev-time-below"
-                    title=${fmtDateTime(ev.timestamp)}
-                    >${fmtDateTime(ev.timestamp)}</span
+                  <span class="ev-time-below" title=${timeLabel}
+                    >${timeLabel}</span
                   >
                 </button>
+                ${tags.map((tag) => b`<span class="ev-tag">${tag}</span>`)}
               </div>
             </div>
             ${showActions ? b`
@@ -49758,6 +50020,7 @@
 			const range = vMax - vMin;
 			const chartMin = vMin - (range * .03 || .2);
 			const chartMax = vMax + (range * .54 || .8);
+			renderer.drawAnnotationRanges(visibleEvents, t0, t1);
 			for (const s of series) {
 				renderer.drawLine(s.pts, s.color, t0, t1, chartMin, chartMax, { fillAlpha: .18 });
 				if (s.pts.length) {

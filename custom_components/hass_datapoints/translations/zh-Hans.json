@@ -34,6 +34,18 @@
         "color": {
           "name": "颜色",
           "description": "标记的十六进制颜色。"
+        },
+        "date": {
+          "name": "开始时间",
+          "description": "备注的开始时间。默认为现在。未带时区的时间按 Home Assistant 的时区解释。"
+        },
+        "end_date": {
+          "name": "结束时间",
+          "description": "可选。设置后，备注覆盖从开始时间到此时间的时间段。"
+        },
+        "tags": {
+          "name": "标签",
+          "description": "可选的标签列表，例如洗碗机或洗衣。"
         }
       }
     }

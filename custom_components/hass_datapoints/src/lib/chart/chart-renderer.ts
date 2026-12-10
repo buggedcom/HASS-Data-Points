@@ -33,6 +33,9 @@ export type ChartPoint = [number, number];
 export type AnnotationEvent = {
   id?: string;
   timestamp: string;
+  /** Set when the note covers a time range rather than a single moment. */
+  end_timestamp?: Nullable<string>;
+  tags?: string[];
   color?: Nullable<string>;
   chart_value?: Nullable<number | string>;
   chart_unit?: string;
@@ -205,6 +208,28 @@ export function reserveLaneSpace(
 /**
  * Canvas-based chart renderer – grids, lines, annotations.
  */
+
+/** Where a range note's label sits relative to the band's top-left corner. */
+export const RANGE_LABEL_X_OFFSET = 18;
+export const RANGE_LABEL_Y_OFFSET = 4;
+
+/**
+ * Return the [start, end] epoch-ms span of a range note, or null for a point
+ * note or an unparseable/backwards range.
+ */
+export function annotationRangeSpan(
+  event: Pick<AnnotationEvent, "timestamp" | "end_timestamp">
+): Nullable<{ start: number; end: number }> {
+  if (!event.end_timestamp) {
+    return null;
+  }
+  const start = new Date(event.timestamp).getTime();
+  const end = new Date(event.end_timestamp).getTime();
+  if (Number.isNaN(start) || Number.isNaN(end) || !(end > start)) {
+    return null;
+  }
+  return { start, end };
+}
 
 export class ChartRenderer {
   canvas: HTMLCanvasElement;
@@ -1011,6 +1036,80 @@ export class ChartRenderer {
       ctx.fillText(options.label, x + ROW_LABEL_X_OFFSET, y + height / 2);
       ctx.restore();
     }
+  }
+
+  /**
+   * Shade the time span of every range note (an event with `end_timestamp`)
+   * as a translucent band across the plot, with solid edges and the note's
+   * message at the top-left of the band. Point notes are ignored. Returns the
+   * clamped pixel extent of each visible band for hit-testing.
+   */
+  drawAnnotationRanges(
+    events: AnnotationEvent[],
+    t0: number,
+    t1: number,
+    options: { alpha?: number; showLabels?: boolean } = {}
+  ): Array<{ event: AnnotationEvent; x0: number; x1: number }> {
+    const { ctx, pad } = this;
+    const alpha = options.alpha ?? 0.16;
+    const showLabels = options.showLabels !== false;
+    const hits: Array<{ event: AnnotationEvent; x0: number; x1: number }> = [];
+
+    for (const event of events) {
+      const span = annotationRangeSpan(event);
+      if (!span) {
+        continue;
+      }
+      const start = Math.max(t0, span.start);
+      const end = Math.min(t1, span.end);
+      if (!(start < end)) {
+        continue;
+      }
+      const x0 = this.xOf(start, t0, t1);
+      const x1 = this.xOf(end, t0, t1);
+      const width = Math.max(1, x1 - x0);
+      const color = event.color || "#03a9f4";
+
+      ctx.save();
+      ctx.fillStyle = hexToRgba(color, alpha);
+      ctx.fillRect(x0, pad.top, width, this.ch);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = 0.6;
+      ctx.beginPath();
+      if (span.start >= t0) {
+        ctx.moveTo(x0, pad.top);
+        ctx.lineTo(x0, pad.top + this.ch);
+      }
+      if (span.end <= t1) {
+        ctx.moveTo(x1, pad.top);
+        ctx.lineTo(x1, pad.top + this.ch);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      if (showLabels && event.message && width > RANGE_LABEL_X_OFFSET + 24) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x0, pad.top, width, this.ch);
+        ctx.clip();
+        ctx.font = "11px sans-serif";
+        ctx.fillStyle = color;
+        ctx.textAlign = "left";
+        // Top of the band, offset right of the start marker and its icon.
+        ctx.textBaseline = "top";
+        ctx.fillText(
+          event.message,
+          x0 + RANGE_LABEL_X_OFFSET,
+          pad.top + RANGE_LABEL_Y_OFFSET
+        );
+        ctx.restore();
+      }
+
+      hits.push({ event, x0, x1 });
+    }
+
+    return hits;
   }
 
   drawAnnotations(

@@ -5027,6 +5027,7 @@ export class HistoryChart extends HTMLElement {
             (entry as { relatedEntityId?: string; entityId: string }).entityId
         )
     );
+    renderer.drawAnnotationRanges(chartEvents, renderT0, renderT1);
     renderer.drawAnnotations(chartEvents, renderT0, renderT1, {
       showLines:
         (this._config as RecordWithUnknownValues).show_event_lines !== false,
@@ -5164,6 +5165,13 @@ export class HistoryChart extends HTMLElement {
           endTime: number;
         }) => this._applyZoomRange(startTime, endTime),
         onReset: () => this._clearZoomRange(),
+        onRangeSelect: this._canAddAnnotation
+          ? ({ startTime, endTime }: { startTime: number; endTime: number }) =>
+              this._handleChartAddAnnotation({
+                timeMs: startTime,
+                endTimeMs: endTime,
+              })
+          : undefined,
       });
     } else {
       if (this._chartHoverCleanup) {
@@ -6033,7 +6041,13 @@ export class HistoryChart extends HTMLElement {
         );
       }
 
-      // Draw annotation event lines and diamond markers on this row's canvas.
+      // Shade range notes, then draw event lines and diamond markers on this
+      // row's canvas.
+      renderer.drawAnnotationRanges(
+        events as AnnotationEvent[],
+        renderT0,
+        renderT1
+      );
       renderer.drawAnnotations(
         events as AnnotationEvent[],
         renderT0,

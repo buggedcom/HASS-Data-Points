@@ -1,6 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { ChartRenderer, reserveLaneSpace } from "@/lib/chart/chart-renderer";
+import {
+  annotationRangeSpan,
+  ChartRenderer,
+  RANGE_LABEL_X_OFFSET,
+  RANGE_LABEL_Y_OFFSET,
+  reserveLaneSpace,
+} from "@/lib/chart/chart-renderer";
 
 function createRenderer() {
   const ctx = {
@@ -289,6 +295,74 @@ describe("chart-renderer", () => {
         expect.assertions(1);
 
         expect(reserveLaneSpace(0, 20, 6)).toBe(0);
+      });
+    });
+  });
+
+  describe("GIVEN range and point annotation notes", () => {
+    const range = {
+      id: "dishwasher",
+      message: "Dishwasher",
+      color: "#ff5722",
+      timestamp: "1970-01-01T00:00:02.000Z",
+      end_timestamp: "1970-01-01T00:00:04.000Z",
+    };
+    const point = { id: "p", timestamp: "1970-01-01T00:00:03.000Z" };
+
+    describe("WHEN annotationRangeSpan is called", () => {
+      it("THEN it returns the span for ranges and null for points or backwards ranges", () => {
+        expect.assertions(3);
+
+        expect(annotationRangeSpan(range)).toEqual({ start: 2000, end: 4000 });
+        expect(annotationRangeSpan(point)).toBeNull();
+        expect(
+          annotationRangeSpan({
+            timestamp: range.end_timestamp,
+            end_timestamp: range.timestamp,
+          })
+        ).toBeNull();
+      });
+    });
+
+    describe("WHEN drawAnnotationRanges is called over a window containing the range", () => {
+      it("THEN it shades only the range and labels it", () => {
+        expect.assertions(4);
+
+        const { ctx, renderer } = createRenderer();
+        const hits = renderer.drawAnnotationRanges([range, point], 0, 10000);
+
+        expect(hits).toHaveLength(1);
+        expect(hits[0].x0).toBe(renderer.xOf(2000, 0, 10000));
+        expect(ctx.fillRect).toHaveBeenCalledTimes(1);
+        expect(ctx.fillText).toHaveBeenCalledWith(
+          "Dishwasher",
+          hits[0].x0 + RANGE_LABEL_X_OFFSET,
+          renderer.pad.top + RANGE_LABEL_Y_OFFSET
+        );
+      });
+    });
+
+    describe("WHEN the window starts inside the range", () => {
+      it("THEN the band is clamped to the window start", () => {
+        expect.assertions(2);
+
+        const { renderer } = createRenderer();
+        const hits = renderer.drawAnnotationRanges([range], 3000, 5000);
+
+        expect(hits[0].x0).toBe(renderer.xOf(3000, 3000, 5000));
+        expect(hits[0].x1).toBe(renderer.xOf(4000, 3000, 5000));
+      });
+    });
+
+    describe("WHEN the range lies outside the window", () => {
+      it("THEN nothing is drawn", () => {
+        expect.assertions(2);
+
+        const { ctx, renderer } = createRenderer();
+        const hits = renderer.drawAnnotationRanges([range], 5000, 9000);
+
+        expect(hits).toHaveLength(0);
+        expect(ctx.fillRect).not.toHaveBeenCalled();
       });
     });
   });

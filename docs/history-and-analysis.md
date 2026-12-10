@@ -294,9 +294,12 @@ On Home Assistant 2026.11 or later, enable the [Model Context Protocol integrati
 | `hass_datapoints__list_events`           | Recorded annotations with optional entity and time filters                                                                      |
 | `hass_datapoints__list_monitors`         | Active monitor summaries and latest scan times                                                                                  |
 | `hass_datapoints__get_monitor_anomalies` | Saved findings and dismissal windows for a monitor                                                                              |
-| `hass_datapoints__record`                | Creates an annotation through the existing Data Points action                                                                   |
+| `hass_datapoints__find_usage_bumps`      | Bursts of use in one entity's history (meter steps or power spikes) with start, end, duration and amount                        |
+| `hass_datapoints__record`                | Creates an annotation through the existing Data Points action, optionally as a tagged time range                                |
 
 `analyze_chart` accepts per-series settings for up to five rows over a requested window. Choose any of the five trend methods (rolling average, linear, EMA, quadratic, and LOWESS). Supply a comparison entity and time window to align a prior period or another entity. The default alignment matches the start of the two windows. Request additional baselines in separate rows or calls. Anomaly methods include comparison-window and similar-entity baselines, with temporal overlap reported across distinct entities.
+
+`find_usage_bumps` treats cumulative meters as counters: state class `total` or `total_increasing`, or, for sensors without a state class, a gas, energy, water or volume device class. It groups increases that are no more than `gap_minutes` apart (10 by default), ignores meter resets and brief drops to zero, and reports the amount used. A level stops at an unavailable or unknown reading rather than carrying across the gap. Other sensors are treated as levels. It finds stretches above a threshold, derived from a low-percentile baseline unless you supply one, and reports the peak and the area above the baseline in unit-hours. Pass `around_time` to list the bumps nearest that moment first. Without `start_time` and `end_time` it scans the last 3 hours and lists the most recent bump first.
 
 `aggregate_entity` supports calendar intervals from minute to month, with Home Assistant's time zone by default. It returns coverage, partial-period flags, and meter-reset notes. Supply a zoom range and enable reset on zoom to calculate a cumulative aggregate from the start of that window.
 

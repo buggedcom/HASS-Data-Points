@@ -27,6 +27,8 @@ interface RendererLike {
 
   drawLine(...args: unknown[]): void;
 
+  drawAnnotationRanges(events: unknown[], t0: number, t1: number): unknown[];
+
   drawAnnotationsOnLine(
     events: unknown[],
     series: unknown[],
@@ -355,6 +357,9 @@ export class SensorChart extends LitElement {
     const range = vMax - vMin;
     const chartMin = vMin - (range * 0.03 || 0.2);
     const chartMax = vMax + (range * 0.54 || 0.8);
+
+    // Range notes sit behind the line so the reading stays legible.
+    renderer.drawAnnotationRanges(visibleEvents, t0, t1);
 
     for (const s of series) {
       renderer.drawLine(s.pts, s.color, t0, t1, chartMin, chartMax, {
