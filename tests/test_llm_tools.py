@@ -221,6 +221,35 @@ class DescribeFindUsageBumps:
         assert bump["amount"] == 18
         assert bump["amount_unit"] == "ft³"
 
+    async def test_GIVEN_power_reading_before_an_outage_WHEN_scanned_THEN_bump_ends_at_outage(
+        self, hass, monkeypatch
+    ):
+        minute = 60000
+        samples = [
+            {"time": T0, "value": 0, "state": "0"},
+            {"time": T0 + 10 * minute, "value": 0, "state": "0"},
+            {"time": T0 + 20 * minute, "value": 2000, "state": "2000"},
+            {"time": T0 + 25 * minute, "state": "unavailable"},
+            {"time": T0 + 170 * minute, "value": 0, "state": "0"},
+        ]
+
+        async def fetch(_hass, entity_id, start, end, statistics=True):
+            return {"samples": samples, "statistics": []}
+
+        monkeypatch.setattr(llm_tools, "async_fetch_analysis_data", fetch)
+        hass.config.time_zone = "UTC"
+        hass.states.get.return_value = SimpleNamespace(
+            attributes={"state_class": "measurement", "unit_of_measurement": "W"}
+        )
+        result = await call(
+            hass,
+            "find_usage_bumps",
+            {"entity_id": "sensor.power", "start_time": START, "end_time": END},
+        )
+        (bump,) = result["bumps"]
+        assert bump["duration_minutes"] == 5
+        assert result["samples"] == 4
+
 
 class DescribeRecordRange:
     async def test_GIVEN_range_and_tags_WHEN_recorded_THEN_service_receives_them(

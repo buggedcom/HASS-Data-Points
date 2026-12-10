@@ -27,19 +27,38 @@ COUNTER_DEVICE_CLASSES = {"gas", "energy", "water", "volume"}
 
 
 def detect_mode(attributes: dict[str, Any]) -> str:
-    """Return ``counter`` for cumulative meters, otherwise ``level``."""
-    if attributes.get("state_class") in COUNTER_STATE_CLASSES:
+    """Return ``counter`` for cumulative meters, otherwise ``level``.
+
+    The state class decides when it is set, so a ``measurement`` sensor (a tank
+    level, say) is a level even with a water or volume device class. The device
+    class is only a fallback for sensors without a state class.
+    """
+    state_class = attributes.get("state_class")
+    if state_class in COUNTER_STATE_CLASSES:
         return "counter"
+    if state_class:
+        return "level"
     if attributes.get("device_class") in COUNTER_DEVICE_CLASSES:
         return "counter"
     return "level"
 
 
-def _clean(points: list[list[float]] | list[tuple[float, float]]) -> list[tuple]:
+def _clean(
+    points: list[list[float]] | list[tuple[float, float]], keep_gaps: bool = False
+) -> list[tuple]:
+    """Return sorted (time, value) pairs.
+
+    With ``keep_gaps`` a point whose value is None (unavailable or unknown) is
+    kept as ``(time, None)`` so callers can stop holding a value across it.
+    """
     cleaned = []
     for point in points:
         try:
-            t, v = float(point[0]), float(point[1])
+            t = float(point[0])
+            if keep_gaps and point[1] is None:
+                cleaned.append((t, None))
+                continue
+            v = float(point[1])
         except (TypeError, ValueError, IndexError):
             continue
         if v != v:  # NaN
@@ -57,11 +76,23 @@ def counter_bumps(
     gap_ms = gap_minutes * 60_000
     bumps: list[dict[str, Any]] = []
     current: dict[str, Any] | None = None
+    # Value before the latest drop. A meter that glitches to 0 and comes back
+    # to about where it was has not been reset, so usage is measured from here.
+    dropped_from: float | None = None
     for (t0, v0), (t1, v1) in zip(pts, pts[1:], strict=False):
         delta = v1 - v0
-        if delta <= 0:
-            # No usage, or a meter reset (decrease) which is not usage.
+        if delta < 0:
+            # A meter reset or a glitch; neither is usage.
+            dropped_from = v0 if dropped_from is None else max(dropped_from, v0)
             continue
+        if delta == 0:
+            continue
+        if dropped_from is not None:
+            if v1 >= dropped_from * 0.99:
+                delta = v1 - dropped_from
+            dropped_from = None
+            if delta <= 0:
+                continue
         # The run starts at the previous reading when that reading is recent;
         # otherwise the usage happened at an unknown point in a long gap, so
         # attribute it to the moment the new reading arrived.
@@ -110,10 +141,10 @@ def level_bumps(
     min_amount: float = 0,
 ) -> list[dict[str, Any]]:
     """Find runs above a threshold in an instantaneous series."""
-    pts = _clean(points)
-    if len(pts) < 2:
+    pts = _clean(points, keep_gaps=True)
+    values = [v for _, v in pts if v is not None]
+    if len(values) < 2:
         return []
-    values = [v for _, v in pts]
     baseline, auto_threshold = default_threshold(values)
     limit = auto_threshold if threshold is None else threshold
     if threshold is not None:
@@ -124,6 +155,13 @@ def level_bumps(
     current: dict[str, Any] | None = None
     for i, (t, v) in enumerate(pts):
         next_t = pts[i + 1][0] if i + 1 < len(pts) else t
+        if v is None:
+            # Unavailable: nothing is known until the next reading, so a bump
+            # in progress ends here rather than holding its last value.
+            if current is not None:
+                bumps.append(current)
+                current = None
+            continue
         if v > limit:
             # Area of this step (sample holds until the next one) above baseline.
             area = (v - baseline) * max(0.0, next_t - t) / _MS_PER_HOUR

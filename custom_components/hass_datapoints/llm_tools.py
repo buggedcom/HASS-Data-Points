@@ -160,10 +160,12 @@ async def _find_bumps(hass, args, context):
     data = await async_fetch_analysis_data(
         hass, args["entity_id"], args["start_time"], args["end_time"], statistics=False
     )
+    # Samples without a value (unavailable/unknown) are kept as None so level
+    # mode does not hold the last reading across an outage.
     points = [
-        [s["time"], s["value"]]
+        [s["time"], s.get("value")]
         for s in data["samples"]
-        if "value" in s and bounds["start"] <= s["time"] <= bounds["end"]
+        if bounds["start"] <= s["time"] <= bounds["end"]
     ]
     bumps = find_bumps(
         points,
@@ -196,7 +198,7 @@ async def _find_bumps(hass, args, context):
         "entity_id": args["entity_id"],
         "mode": mode,
         "unit": unit,
-        "samples": len(points),
+        "samples": sum(1 for _, value in points if value is not None),
         "bumps": items,
         "total_found": len(bumps),
         "note": "To label one, confirm with the user, then call record with its start as date, end as end_date, tags and the entity_id.",

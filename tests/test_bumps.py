@@ -157,3 +157,48 @@ class DescribeCounterBumpsSparseReadings:
             (_at(0), _at(1), 2),
             (_at(9), _at(10), 9),
         ]
+
+
+class DescribeLevelBumpsAcrossGaps:
+    def test_GIVEN_reading_then_unavailable_gap_WHEN_scanned_THEN_bump_stops_at_gap(
+        self,
+    ):
+        points = [
+            [_at(0), 0],
+            [_at(10), 0],
+            [_at(20), 2000],
+            [_at(25), None],
+            [_at(385), 0],
+            [_at(400), 0],
+        ]
+        (bump,) = level_bumps(points)
+        assert bump["start"] == _at(20)
+        assert bump["end"] == _at(25)
+        assert round(bump["amount"], 1) == round(2000 * 5 / 60, 1)
+
+
+class DescribeCounterBumpsGlitch:
+    def test_GIVEN_meter_glitches_to_zero_and_back_WHEN_scanned_THEN_only_real_usage_counts(
+        self,
+    ):
+        points = [[_at(0), 1000], [_at(1), 0], [_at(2), 1000.5]]
+        (bump,) = counter_bumps(points, gap_minutes=5)
+        assert bump["amount"] == 0.5
+
+    def test_GIVEN_real_reset_WHEN_scanned_THEN_usage_after_reset_counts(self):
+        points = [[_at(0), 1000], [_at(1), 0], [_at(2), 3]]
+        (bump,) = counter_bumps(points, gap_minutes=5)
+        assert bump["amount"] == 3
+
+
+class DescribeDetectModeStateClass:
+    def test_GIVEN_measurement_state_class_with_volume_device_class_WHEN_detected_THEN_level(
+        self,
+    ):
+        assert (
+            detect_mode({"device_class": "volume", "state_class": "measurement"})
+            == "level"
+        )
+
+    def test_GIVEN_device_class_without_state_class_WHEN_detected_THEN_counter(self):
+        assert detect_mode({"device_class": "water"}) == "counter"
