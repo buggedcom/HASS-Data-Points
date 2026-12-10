@@ -14,6 +14,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.helpers import config_validation as cv
+from homeassistant.util import dt as dt_util
 
 from . import websocket_api as ws_api
 from .anomaly_cache import AnomalyCache
@@ -49,7 +50,7 @@ from .const import (
 )
 from .detection_runner import DetectionRunner
 from .monitor_device_sync import async_setup_monitor_device_name_sync
-from .store import MAX_TAG_LENGTH, MAX_TAGS, DatapointsStore
+from .store import MAX_TAG_LENGTH, MAX_TAGS, DatapointsStore, localize_naive
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -223,6 +224,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: DatapointsConfigEntry) -
             color = "#{:02x}{:02x}{:02x}".format(*color)
 
         automation_id = _find_automation_id(hass, call.context)
+        home_zone = dt_util.get_default_time_zone()
 
         # For user-initiated calls, filter entity_ids to those the caller is
         # permitted to read.  Automation / system calls (no user_id) bypass
@@ -244,8 +246,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: DatapointsConfigEntry) -
             label_ids=call.data.get(ATTR_LABEL_IDS),
             icon=call.data.get(ATTR_ICON),
             color=color,
-            date=call.data.get(ATTR_DATE),
-            end_date=call.data.get(ATTR_END_DATE),
+            # The action UI's datetime picker sends local time with no offset.
+            date=localize_naive(call.data.get(ATTR_DATE), home_zone),
+            end_date=localize_naive(call.data.get(ATTR_END_DATE), home_zone),
             tags=call.data.get(ATTR_TAGS),
             dev=call.data.get(ATTR_DEV, False),
             automation_id=automation_id,

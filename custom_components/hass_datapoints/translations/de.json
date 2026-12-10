@@ -37,7 +37,7 @@
         },
         "date": {
           "name": "Startzeit",
-          "description": "Beginn der Notiz (ISO-Datum und -Uhrzeit). Standard ist jetzt."
+          "description": "Beginn der Notiz. Standard ist jetzt. Eine Uhrzeit ohne Zeitzone gilt in der Zeitzone von Home Assistant."
         },
         "end_date": {
           "name": "Endzeit",

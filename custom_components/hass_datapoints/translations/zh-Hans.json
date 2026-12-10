@@ -37,7 +37,7 @@
         },
         "date": {
           "name": "开始时间",
-          "description": "备注的开始时间（ISO 日期和时间）。默认为现在。"
+          "description": "备注的开始时间。默认为现在。未带时区的时间按 Home Assistant 的时区解释。"
         },
         "end_date": {
           "name": "结束时间",

@@ -37,7 +37,7 @@
         },
         "date": {
           "name": "Hora de inicio",
-          "description": "Cuándo empieza la nota (fecha y hora ISO). Por defecto, ahora."
+          "description": "Cuándo empieza la nota. Por defecto, ahora. Una hora sin zona horaria usa la zona horaria de Home Assistant."
         },
         "end_date": {
           "name": "Hora de fin",

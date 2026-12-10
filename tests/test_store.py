@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from zoneinfo import ZoneInfo
+
 import pytest
 
-from custom_components.hass_datapoints.store import _overlap_where
+from custom_components.hass_datapoints.store import _overlap_where, localize_naive
 
 # ---------------------------------------------------------------------------
 # async_load
@@ -806,3 +808,22 @@ class DescribeSchemaUpgrade:
         assert event["message"] == "kept"
         assert event["end_timestamp"] is None
         assert event["tags"] == []
+
+
+class DescribeLocalizeNaive:
+    def test_GIVEN_naive_picker_value_WHEN_localized_THEN_home_time_zone_is_applied(
+        self,
+    ):
+        value = localize_naive("2026-12-09 17:21:00", ZoneInfo("America/Chicago"))
+        assert value == "2026-12-09T17:21:00-06:00"
+
+    def test_GIVEN_value_with_offset_WHEN_localized_THEN_it_is_unchanged(self):
+        value = localize_naive("2026-12-09T17:21:00+01:00", ZoneInfo("America/Chicago"))
+        assert value == "2026-12-09T17:21:00+01:00"
+
+    def test_GIVEN_missing_or_unparseable_value_WHEN_localized_THEN_it_is_unchanged(
+        self,
+    ):
+        zone = ZoneInfo("America/Chicago")
+        assert localize_naive(None, zone) is None
+        assert localize_naive("soon", zone) == "soon"

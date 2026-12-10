@@ -37,7 +37,7 @@
         },
         "date": {
           "name": "Alkamisaika",
-          "description": "Milloin merkintä alkaa (ISO-päivämäärä ja -aika). Oletuksena nyt."
+          "description": "Milloin merkintä alkaa. Oletuksena nyt. Aika ilman aikavyöhykettä tulkitaan Home Assistantin aikavyöhykkeessä."
         },
         "end_date": {
           "name": "Päättymisaika",

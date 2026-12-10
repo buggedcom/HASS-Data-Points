@@ -37,7 +37,7 @@
         },
         "date": {
           "name": "Start time",
-          "description": "When the note starts (ISO date and time). Defaults to now."
+          "description": "When the note starts. Defaults to now. A time without a timezone uses Home Assistant's time zone."
         },
         "end_date": {
           "name": "End time",

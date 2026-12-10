@@ -37,7 +37,7 @@
         },
         "date": {
           "name": "Heure de début",
-          "description": "Début de la note (date et heure ISO). Par défaut, maintenant."
+          "description": "Début de la note. Par défaut, maintenant. Une heure sans fuseau horaire utilise le fuseau horaire de Home Assistant."
         },
         "end_date": {
           "name": "Heure de fin",

@@ -10,7 +10,7 @@ import sqlite3
 import threading
 import uuid
 from collections.abc import Callable
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta, tzinfo
 from functools import partial
 from typing import Any
 
@@ -99,6 +99,24 @@ def normalize_tags(tags: Any) -> list[str]:
         if len(result) >= MAX_TAGS:
             break
     return result
+
+
+def localize_naive(value: str | None, zone: tzinfo) -> str | None:
+    """Give a datetime string without an offset the home time zone.
+
+    Home Assistant's datetime selector sends local wall-clock time with no
+    offset (for example ``2026-12-09 17:21:00``). Values that already carry an
+    offset, and anything unparseable, are returned unchanged.
+    """
+    if not value:
+        return value
+    try:
+        dt = datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        return value
+    if dt.tzinfo is not None:
+        return value
+    return dt.replace(tzinfo=zone).isoformat()
 
 
 def _overlap_where(start: str | None, end: str | None) -> tuple[str, list[Any]]:

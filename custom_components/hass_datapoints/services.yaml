@@ -51,8 +51,8 @@ record:
     date:
       name: Start time
       description: >
-        When the note starts, as an ISO date and time (for example
-        2026-12-09T17:21:00-06:00). Defaults to now.
+        When the note starts. Defaults to now. A time without a timezone is
+        read in Home Assistant's time zone.
       required: false
       example: "2026-12-09T17:21:00-06:00"
       selector:
