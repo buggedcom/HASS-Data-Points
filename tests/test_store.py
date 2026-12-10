@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import pytest
 
+from custom_components.hass_datapoints.store import _overlap_where
+
 # ---------------------------------------------------------------------------
 # async_load
 # ---------------------------------------------------------------------------
@@ -659,13 +661,32 @@ class DescribeGetEventsOverlappingRange:
         )
         assert events == []
 
-    async def test_GIVEN_range_overlapping_window_WHEN_counted_THEN_it_is_counted(
+    async def test_GIVEN_range_started_before_window_WHEN_counted_THEN_it_is_not_counted(
         self,
     ):
         count = await self.store.async_get_events_count_in_range(
             "2026-12-09T11:00:00+00:00", "2026-12-09T13:00:00+00:00"
         )
+        assert count == 0
+
+    async def test_GIVEN_range_starting_in_window_WHEN_counted_THEN_it_is_counted(
+        self,
+    ):
+        count = await self.store.async_get_events_count_in_range(
+            "2026-12-09T09:00:00+00:00", "2026-12-09T11:00:00+00:00"
+        )
         assert count == 1
+
+    def test_GIVEN_window_start_WHEN_overlap_query_planned_THEN_it_uses_both_indexes(
+        self,
+    ):
+        where, params = _overlap_where("2026-12-09T11:00:00+00:00", None)
+        plan = self.store._event_db._conn.execute(
+            f"EXPLAIN QUERY PLAN SELECT * FROM events {where}", params
+        ).fetchall()
+        details = " ".join(row[-1] for row in plan)
+        assert "idx_events_end_timestamp" in details
+        assert "SCAN events" not in details
 
 
 class DescribeRecordWithOffset:

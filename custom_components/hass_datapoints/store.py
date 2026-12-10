@@ -101,6 +101,26 @@ def normalize_tags(tags: Any) -> list[str]:
     return result
 
 
+def _overlap_where(start: str | None, end: str | None) -> tuple[str, list[Any]]:
+    """Return a WHERE clause and params for events overlapping a window.
+
+    A range note overlaps when it ends at/after the window start and begins
+    at/before its end; a point note has no end_timestamp and uses timestamp.
+    The start bound is written as an OR of the two indexed columns (not
+    COALESCE) so SQLite can answer it from idx_events_timestamp and
+    idx_events_end_timestamp instead of scanning the table.
+    """
+    clauses: list[str] = []
+    params: list[Any] = []
+    if start is not None:
+        clauses.append("(timestamp >= ? OR end_timestamp >= ?)")
+        params.extend([start, start])
+    if end is not None:
+        clauses.append("timestamp <= ?")
+        params.append(end)
+    return ("WHERE " + " AND ".join(clauses)) if clauses else "", params
+
+
 def _parse_event_time(value: str | None) -> datetime | None:
     """Parse an ISO timestamp into an aware UTC datetime, or None if invalid."""
     if not value:
@@ -252,15 +272,8 @@ class _EventDb:
         table is never materialised. With an entity filter the JSON-array
         intersection has to run in Python, so pagination is applied after it.
         """
-        sql = [
-            "SELECT * FROM events",
-            # Range notes overlap the window when they end at/after its start
-            # and begin at/before its end; point notes use timestamp for both.
-            "WHERE (? IS NULL OR COALESCE(end_timestamp, timestamp) >= ?)",
-            "AND   (? IS NULL OR timestamp <= ?)",
-            "ORDER BY timestamp ASC",
-        ]
-        params: list[Any] = [start, start, end, end]
+        where, params = _overlap_where(start, end)
+        sql = ["SELECT * FROM events", where, "ORDER BY timestamp ASC"]
         push_pagination = entity_ids is None
         if push_pagination and (limit is not None or offset):
             # SQLite uses LIMIT -1 to mean "no limit" when only an offset is set.
@@ -297,12 +310,14 @@ class _EventDb:
             return row[0]
 
     def count_in_range(self, start: str, end: str | None) -> int:
-        """Return event count within a time range."""
+        """Return the number of events recorded (starting) within a time range.
+
+        This feeds the "recorded today/this week" sensors, so a range note that
+        started before the window is not counted even if it ends inside it.
+        """
         with self._lock:
             row = self._conn.execute(
-                "SELECT COUNT(*) FROM events "
-                "WHERE COALESCE(end_timestamp, timestamp) >= ? "
-                "AND (? IS NULL OR timestamp <= ?)",
+                "SELECT COUNT(*) FROM events WHERE timestamp >= ? AND (? IS NULL OR timestamp <= ?)",
                 (start, end, end),
             ).fetchone()
             return row[0]
