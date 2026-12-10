@@ -167,12 +167,17 @@ async def _find_bumps(hass, args, context):
         for s in data["samples"]
         if bounds["start"] <= s["time"] <= bounds["end"]
     ]
-    bumps = find_bumps(
+    _check_size([point for point in points if point[1] is not None])
+    bumps = await _compute(
+        hass,
+        partial(
+            find_bumps,
+            mode=mode,
+            gap_minutes=args["gap_minutes"],
+            threshold=args.get("threshold"),
+            around_ms=around,
+        ),
         points,
-        mode,
-        gap_minutes=args["gap_minutes"],
-        threshold=args.get("threshold"),
-        around_ms=around,
     )
     zone = ZoneInfo(hass.config.time_zone)
 

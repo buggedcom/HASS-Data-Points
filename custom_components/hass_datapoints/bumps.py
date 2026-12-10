@@ -191,8 +191,15 @@ def find_bumps(
     threshold: float | None = None,
     around_ms: float | None = None,
     min_amount: float = 0,
+    cancel: Any = None,
 ) -> list[dict[str, Any]]:
-    """Return bumps, nearest to ``around_ms`` first (else largest first)."""
+    """Return bumps, nearest to ``around_ms`` first (else largest first).
+
+    ``cancel`` is the runner's cancellation token. The scan is a single linear
+    pass, so it is checked once before the work starts.
+    """
+    if cancel is not None and cancel.is_set():
+        raise TimeoutError
     if mode == "counter":
         bumps = counter_bumps(points, gap_minutes, min_amount)
     else:

@@ -250,6 +250,47 @@ class DescribeFindUsageBumps:
         assert bump["duration_minutes"] == 5
         assert result["samples"] == 4
 
+    async def test_GIVEN_more_than_5000_readings_WHEN_scanned_THEN_it_is_refused(
+        self, hass, monkeypatch
+    ):
+        samples = [{"time": T0 + i * 1000, "value": i} for i in range(5001)]
+
+        async def fetch(_hass, entity_id, start, end, statistics=True):
+            return {"samples": samples, "statistics": []}
+
+        monkeypatch.setattr(llm_tools, "async_fetch_analysis_data", fetch)
+        hass.config.time_zone = "UTC"
+        with pytest.raises(ValueError, match="5000"):
+            await llm_tools._find_bumps(
+                hass,
+                {
+                    "entity_id": "sensor.meter",
+                    "start_time": START,
+                    "end_time": END,
+                    "gap_minutes": 10,
+                    "limit": 10,
+                },
+                SimpleNamespace(context=None),
+            )
+
+    async def test_GIVEN_readings_WHEN_scanned_THEN_work_runs_as_a_runner_job(
+        self, hass, monkeypatch
+    ):
+        async def fetch(_hass, entity_id, start, end, statistics=True):
+            return {"samples": [{"time": T0, "value": 1}], "statistics": []}
+
+        monkeypatch.setattr(llm_tools, "async_fetch_analysis_data", fetch)
+        hass.config.time_zone = "UTC"
+        runner = hass.data[DOMAIN]["runner"]
+        submit = runner.submit
+        runner.submit = AsyncMock(side_effect=submit)
+        await call(
+            hass,
+            "find_usage_bumps",
+            {"entity_id": "sensor.meter", "start_time": START, "end_time": END},
+        )
+        runner.submit.assert_awaited_once()
+
 
 class DescribeRecordRange:
     async def test_GIVEN_range_and_tags_WHEN_recorded_THEN_service_receives_them(
