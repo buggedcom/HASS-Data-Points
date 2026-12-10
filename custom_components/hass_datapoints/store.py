@@ -458,7 +458,9 @@ class DatapointsStore:
                 # Reject implausible years — avoids out-of-range storage / display bugs
                 if not (1970 <= dt.year <= 2100):
                     dt = datetime.now(UTC)
-            ts = dt.isoformat()
+            # Queries compare timestamps as strings, so every note is stored in
+            # UTC whatever offset the caller used.
+            ts = dt.astimezone(UTC).isoformat()
         else:
             ts = datetime.now(UTC).isoformat()
 

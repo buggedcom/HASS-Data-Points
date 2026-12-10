@@ -668,6 +668,27 @@ class DescribeGetEventsOverlappingRange:
         assert count == 1
 
 
+class DescribeRecordWithOffset:
+    @pytest.fixture(autouse=True)
+    def setup(self, mock_store):
+        self.store = mock_store
+
+    async def test_GIVEN_point_with_local_offset_WHEN_recorded_THEN_stored_in_utc(
+        self,
+    ):
+        event = await self.store.async_record("local", date="2026-12-09T17:21:00-06:00")
+        assert event["timestamp"] == "2026-12-09T23:21:00+00:00"
+
+    async def test_GIVEN_point_with_local_offset_WHEN_utc_window_queried_THEN_it_is_found(
+        self,
+    ):
+        await self.store.async_record("local", date="2026-12-09T17:21:00-06:00")
+        events = await self.store.async_get_events(
+            start="2026-12-09T20:00:00.000Z", end="2026-12-10T00:00:00.000Z"
+        )
+        assert [e["message"] for e in events] == ["local"]
+
+
 class DescribeAsyncUpdateEventTimeRange:
     @pytest.fixture(autouse=True)
     async def setup(self, mock_store):
